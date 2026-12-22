@@ -178,7 +178,7 @@ header h1{white-space:nowrap}
 </head>
 <body>
 <header>
-  <h1><span>Insignia Library</span> · Canvas Assembly Studio</h1>
+  <h1><span>Insignia Library</span> · Canvas Assembly Studio <span id="studioVer" style="font-size:11px;font-family:monospace;color:#C9A449;border:1px solid rgba(201,164,73,.45);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle;font-weight:600">v.1a 12/26</span></h1>
   <span class="sub">House-style raster pieces · assemble on a predetermined canvas · tracing reference</span>
   <span class="spacer"></span>
   <span class="tokens"><span class="sw" style="background:#C9A449"></span>fill #C9A449 <span class="sw" style="background:#1B150A"></span>stroke #1B150A</span>
@@ -4737,6 +4737,7 @@ function recipe() {
   const d = canvasDims();
   const o = {
     schema: 'insignia-assembly/v1',
+    studioVersion: 'v.1a 12/26',
     library: 'sergioSHKLR/insignia-library',
     preset: state.preset,
     canvas: { width_in: d.wIn, height_in: d.hIn, unit: 'W', W_in: d.wIn, height_W: r4(d.hIn / d.wIn), origin: 'center; +x right, +y up', background: state.bg },
