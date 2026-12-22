@@ -324,11 +324,20 @@ header h1{white-space:nowrap}
 
 
 <dialog id="genDlg">
-  <div class="dlg-h"><h2>Generate Element · Gemini image (bring your own key)</h2><button data-close>Close</button></div>
+  <div class="dlg-h"><h2>Generate Element · free AI image generation (Gemini optional)</h2><button data-close>Close</button></div>
   <div class="dlg-b">
     <div class="genWrap">
       <div class="genCol">
         <div class="grp">
+          <b>Provider</b>
+          <select id="gemProvider">
+            <option value="klein" selected>FLUX.2 Klein 4B · free, no key · text + reference images (default)</option>
+            <option value="gemini">Google Gemini · your own API key (BYOK)</option>
+          </select>
+          <div class="muted" id="gemProviderNote" style="font-size:11px"></div>
+          <div class="muted" id="gemRefNote" style="font-size:11px;color:#f0c36b" hidden></div>
+        </div>
+        <div class="grp" id="gemKeyGrp" hidden>
           <b>Gemini API key (BYOK)</b>
           <div class="row"><input type="password" id="gemKey" placeholder="Paste Google AI Studio API key" autocomplete="off" spellcheck="false" style="flex:1"><button id="gemClearKey">Clear Key</button></div>
           <div class="muted" style="font-size:11px"><span id="gemKeyState"></span> Stored only in this browser's localStorage; sent only to Google's API. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a key ↗</a></div>
@@ -2657,6 +2666,24 @@ function bindSpecs() {
 
 /* ================= Generate Element (Gemini image API, BYOK) ================= */
 const GEM = { keyName: 'insignia_studio_gemini_key', ref: null, result: null, styleRef: null, busy: false };
+const KLEIN_SPACE = 'https://black-forest-labs-flux-2-klein-4b.hf.space';
+const PROVIDERS = {
+  klein: { label: 'FLUX.2 Klein 4B (free)', refs: true, modelName: () => 'FLUX.2 Klein 4B (Hugging Face Space, free)',
+    note: 'Free, no signup or key. Runs on the public black-forest-labs/FLUX.2-klein-4B Hugging Face Space. Supports text prompts and reference images (uploads are sent to that Space).' },
+  pollinations: { label: 'Pollinations (free)', refs: false, modelName: () => 'Pollinations (free, text-to-image)',
+    note: 'Free, no key, text-to-image only. Anonymous free tier is limited to about 1 image per 45 seconds and currently adds a small Pollinations watermark in a corner (trim it with Crop Trim). Style is less consistent than FLUX.2 Klein.' },
+  gemini: { label: 'Google Gemini (BYOK)', refs: true, modelName: () => gemModel(),
+    note: 'Uses your own Google AI Studio key. Image models may require a billing-enabled key (HTTP 429 otherwise).' },
+};
+function syncProviderUI() {
+  const p = $('gemProvider').value, P = PROVIDERS[p] || PROVIDERS.klein;
+  $('gemKeyGrp').hidden = p !== 'gemini';
+  $('gemProviderNote').textContent = P.note;
+  const hasRef = !!GEM.ref || $('gemUseCanvas').checked;
+  $('gemRefNote').hidden = !(!P.refs && hasRef);
+  $('gemRefNote').textContent = 'Reference image upload is used with FLUX.2 Klein and Gemini; ' + P.label + ' uses your text prompt + house-style spec only.';
+  try { localStorage.setItem('insignia_studio_gen_provider', p); } catch (e) {}
+}
 const FINISHES = { gold: ['Gold', '#C9A449'], silver: ['Silver', '#D4D7DC'], bronze: ['Bronze', '#9C6B3C'], navy: ['Navy Blue', '#1C2E4A'], crimson: ['Crimson', '#9E1B32'] };
 
 function gemKey() { try { return localStorage.getItem(GEM.keyName) || ''; } catch (e) { return ''; } }
@@ -2684,85 +2711,172 @@ async function setRefFile(file) {
   GEM.ref = { dataUrl: url, name: file.name || 'pasted image' };
   $('gemRefPrev').src = url; $('gemRefBox').hidden = false; $('gemRefName').textContent = GEM.ref.name;
   gemStatus('Reference image attached.', 'ok');
+  syncProviderUI();
 }
-function clearRef() { GEM.ref = null; $('gemRefBox').hidden = true; $('gemRefInput').value = ''; }
+function clearRef() { GEM.ref = null; $('gemRefBox').hidden = true; $('gemRefInput').value = ''; syncProviderUI(); }
 
-function buildGemPrompt() {
+async function blobToPngDataUrl(blob) {
+  const url = URL.createObjectURL(blob);
+  try {
+    const im = await dataUrlToImage(url);
+    const cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight;
+    cv.getContext('2d').drawImage(im, 0, 0);
+    return { dataUrl: cv.toDataURL('image/png'), w: cv.width, h: cv.height }; // blob: URLs are same-origin, so no taint
+  } finally { URL.revokeObjectURL(url); }
+}
+async function dataUrlToBlob(u) { return await (await fetch(u)).blob(); }
+function currentCanvasPngBlob() {
+  const cv = exportCanvas(100, false);
+  const flat = document.createElement('canvas'); flat.width = cv.width; flat.height = cv.height;
+  const fx = flat.getContext('2d'); fx.fillStyle = '#fff'; fx.fillRect(0, 0, flat.width, flat.height); fx.drawImage(cv, 0, 0);
+  return dataUrlToBlob(flat.toDataURL('image/png'));
+}
+
+/* ---- FLUX.2 Klein 4B on Hugging Face Spaces (free, no key; text-to-image + reference images) ---- */
+async function kleinUpload(blob, filename) {
+  const fd = new FormData();
+  fd.append('files', blob, filename);
+  const r = await fetch(KLEIN_SPACE + '/gradio_api/upload', { method: 'POST', body: fd });
+  if (!r.ok) throw new Error('Reference upload failed (HTTP ' + r.status + ')');
+  const paths = await r.json();
+  if (!paths || !paths[0]) throw new Error('Reference upload returned no file');
+  return { image: { path: paths[0], meta: { _type: 'gradio.FileData' } }, caption: null };
+}
+function parseSSE(txt) {
+  let ev = null, data = null, err = null;
+  for (const line of txt.split(/\r?\n/)) {
+    if (line.startsWith('event:')) ev = line.slice(6).trim();
+    else if (line.startsWith('data:')) data = line.slice(5).trim();
+  }
+  return { ev, data };
+}
+async function generateKlein(prompt) {
+  const gallery = [];
+  if ($('gemStyleLock').checked) {
+    const sr = await fetch('./shared-motifs/style-reference.jpg');
+    if (sr.ok) gallery.push(await kleinUpload(await sr.blob(), 'style-reference.jpg'));
+  }
+  if (GEM.ref) { const p = splitDataUrl(GEM.ref.dataUrl); gallery.push(await kleinUpload(await dataUrlToBlob(GEM.ref.dataUrl), 'reference.' + (p && p.mimeType === 'image/png' ? 'png' : 'jpg'))); }
+  if ($('gemUseCanvas').checked) gallery.push(await kleinUpload(await currentCanvasPngBlob(), 'canvas.png'));
+  const seed = Math.floor(Math.random() * 2147483647);
+  const data = [prompt, gallery.length ? gallery : null, 'Distilled (4 steps)', seed, false, 768, 768, 4, 1.0, false];
+  const post = await fetch(KLEIN_SPACE + '/gradio_api/call/infer', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data }) });
+  if (!post.ok) throw new Error('FLUX.2 Klein Space rejected the request (HTTP ' + post.status + ')' + (post.status === 429 ? ' — free quota busy, retry shortly or switch provider.' : ''));
+  const ev = (await post.json()).event_id;
+  gemStatus('Generating with FLUX.2 Klein 4B (free)… usually 20–60 s', '');
+  const sse = await fetch(KLEIN_SPACE + '/gradio_api/call/infer/' + ev);
+  if (!sse.ok) throw new Error('FLUX.2 Klein Space result failed (HTTP ' + sse.status + ')');
+  const txt = await sse.text();
+  if (/event:\s*error/.test(txt)) throw new Error('FLUX.2 Klein Space returned an error (it may be sleeping or over quota). Try again or switch provider.');
+  const m = /"url":\s*"([^"]+)"/.exec(txt);
+  if (!m) throw new Error('FLUX.2 Klein Space returned no image.');
+  const img = await fetch(m[1]);
+  if (!img.ok) throw new Error('Could not download the generated image (HTTP ' + img.status + ')');
+  return Object.assign(await blobToPngDataUrl(await img.blob()), { text: '', refs: gallery.length });
+}
+
+/* ---- Pollinations classic endpoint (free, no key; text-to-image only; watermarked) ---- */
+async function generatePollinations(prompt) {
+  const seed = Math.floor(Math.random() * 1000000);
+  const url = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt) + '?width=768&height=768&nologo=true&seed=' + seed;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const r = await fetch(url);
+    if (r.status === 402 && attempt < 2) {
+      let wait = parseInt(r.headers.get('Retry-After') || '45', 10); if (!isFinite(wait)) wait = 45;
+      wait = Math.min(Math.max(wait, 5), 60);
+      for (let s = wait; s > 0; s--) { gemStatus('Pollinations free limit: 1 image per 45 s. Retrying in ' + s + ' s…', ''); await new Promise(res => setTimeout(res, 1000)); }
+      continue;
+    }
+    if (!r.ok) { let msg = 'HTTP ' + r.status; try { const j = await r.json(); msg = (j.error && j.error.message) || msg; } catch (e) {} throw new Error('Pollinations: ' + msg); }
+    const blob = await r.blob();
+    if (!/^image\//.test(blob.type)) throw new Error('Pollinations did not return an image.');
+    return Object.assign(await blobToPngDataUrl(blob), { text: '' });
+  }
+  throw new Error('Pollinations free limit still active; try again in a minute.');
+}
+
+/* ---- Gemini (BYOK) ---- */
+async function generateGemini(prompt) {
+  const key = gemKey();
+  const model = gemModel();
+  const parts = [];
+  if ($('gemStyleLock').checked) { const s = await styleRefInline(); parts.push({ inlineData: { mimeType: s.mimeType, data: s.data } }); }
+  if (GEM.ref) { const r = splitDataUrl(GEM.ref.dataUrl); parts.push({ inlineData: { mimeType: r.mimeType, data: r.data } }); }
+  if ($('gemUseCanvas').checked) { const r = splitDataUrl(await blobToDataUrl(await currentCanvasPngBlob())); parts.push({ inlineData: { mimeType: 'image/png', data: r.data } }); }
+  parts.push({ text: prompt });
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
+  const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseModalities: ['IMAGE', 'TEXT'] } }) });
+  let json = null;
+  try { json = await res.json(); } catch (e) {}
+  if (!res.ok) {
+    const msg = json && json.error ? json.error.message : ('HTTP ' + res.status);
+    if (res.status === 400 && /API key/i.test(msg)) throw new Error('Invalid API key: ' + msg);
+    if (res.status === 403) throw new Error('Key not authorized: ' + msg);
+    if (res.status === 404) throw new Error('Model "' + model + '" not found: ' + msg);
+    if (res.status === 429) throw new Error('Quota / rate limit reached (HTTP 429; Gemini image models need a billing-enabled key): ' + msg);
+    throw new Error(msg);
+  }
+  const cand = json && json.candidates && json.candidates[0];
+  const outParts = (cand && cand.content && cand.content.parts) || [];
+  const imgPart = outParts.find(p => (p.inlineData || p.inline_data));
+  const text = outParts.filter(p => p.text).map(p => p.text).join(' ').trim();
+  if (!imgPart) {
+    const why = (cand && cand.finishReason) || (json && json.promptFeedback && json.promptFeedback.blockReason) || 'no image returned';
+    throw new Error('No image in response (' + why + ')' + (text ? ': ' + text : ''));
+  }
+  const inl = imgPart.inlineData || imgPart.inline_data;
+  const mime = inl.mimeType || inl.mime_type || 'image/png';
+  const im = await dataUrlToImage('data:' + mime + ';base64,' + inl.data);
+  const cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight;
+  cv.getContext('2d').drawImage(im, 0, 0);
+  return { dataUrl: cv.toDataURL('image/png'), w: cv.width, h: cv.height, text };
+}
+
+function buildGenPrompt(provider) {
   const user = $('gemPrompt').value.trim();
   const lock = $('gemStyleLock').checked;
   const [fname, fhex] = FINISHES[$('gemFinish').value] || FINISHES.gold;
+  const P = PROVIDERS[provider];
+  const refs = !!GEM.ref || $('gemUseCanvas').checked;
   const parts = [];
   if (lock) {
-    parts.push('Create one flat-fill heraldic illustration in exactly the house style of the attached style reference image (style-reference.jpg).');
-    parts.push('Style rules: flat ' + fname.toLowerCase() + ' ' + fhex + ' fill; uniform dark ink #1B150A outline of consistent weight (about 0.009 of the element width); zero gradients, zero 3D shading, zero highlights, zero drop shadows, zero texture; no text, letters, numbers or labels anywhere.');
+    if (provider === 'gemini') parts.push('Create one flat-fill heraldic illustration in exactly the house style of the attached style reference image (style-reference.jpg).');
+    else if (provider === 'klein' && $('gemStyleLock').checked) parts.push('Flat-fill heraldic illustration in exactly the flat house style of the attached style reference image(s).');
+    else parts.push('Flat vector icon, flat-fill heraldic illustration of a single military insignia element.');
+    parts.push('Style rules: flat ' + fname.toLowerCase() + ' ' + fhex + ' fill; uniform dark ink #1B150A outline of consistent weight (about 0.009 of the element width); zero gradients, zero 3D shading, zero highlights, zero drop shadows, zero texture; no text, letters, numbers, labels or watermarks anywhere.');
     parts.push('Composition: centered orthographic front view on a pure solid white #FFFFFF background, a clean single isolated element with generous white margin, ready for white-background knockout.');
   } else {
     parts.push('Finish: ' + fname + ' ' + fhex + '.');
   }
-  if (GEM.ref) parts.push('Convert the attached reference image into this style, keeping its recognizable shape, proportions and details accurate.');
-  if ($('gemUseCanvas').checked) parts.push('The attached image of the current assembly canvas is context: match its style and scale conventions.');
-  parts.push(user ? 'Subject: ' + user : 'Subject: a clean house-style version of the attached reference image.');
+  if (GEM.ref) parts.push(P.refs ? 'Convert the reference image into this style, keeping its recognizable shape, proportions and details accurate.' : 'Base the element on this description.');
+  if ($('gemUseCanvas').checked && P.refs) parts.push('The current assembly canvas image is context: match its style and scale conventions.');
+  parts.push(user ? 'Subject: ' + user : 'Subject: a clean house-style version of the reference image.');
   return parts.join('\n');
 }
 
 async function generateElement() {
   if (GEM.busy) return;
-  const key = gemKey();
-  if (!key) { gemStatus('Add your Google AI Studio Gemini API key first (stored only in this browser).', 'err'); $('gemKey').focus(); return; }
+  const provider = $('gemProvider').value;
+  const P = PROVIDERS[provider] || PROVIDERS.klein;
+  if (provider === 'gemini' && !gemKey()) { gemStatus('Add your Google AI Studio Gemini API key first (stored only in this browser), or pick a free provider.', 'err'); $('gemKey').focus(); return; }
   if (!$('gemPrompt').value.trim() && !GEM.ref && !$('gemUseCanvas').checked) { gemStatus('Enter a text prompt and/or attach a reference image.', 'err'); return; }
-  const model = gemModel();
+  if (!$('gemPrompt').value.trim() && !P.refs) { gemStatus(P.label + ' is text-only: describe the element in the prompt.', 'err'); return; }
   GEM.busy = true; $('gemGo').disabled = true; $('gemSpinner').hidden = false;
-  gemStatus('Generating with ' + model + '…', '');
+  gemStatus('Generating with ' + P.label + '…', '');
   try {
-    const parts = [];
-    if ($('gemStyleLock').checked) { const s = await styleRefInline(); parts.push({ inlineData: { mimeType: s.mimeType, data: s.data } }); }
-    if (GEM.ref) { const r = splitDataUrl(GEM.ref.dataUrl); parts.push({ inlineData: { mimeType: r.mimeType, data: r.data } }); }
-    if ($('gemUseCanvas').checked) {
-      const cv = exportCanvas(100, false);
-      // flatten transparent background onto white so the model sees the assembly
-      const flat = document.createElement('canvas'); flat.width = cv.width; flat.height = cv.height;
-      const fx = flat.getContext('2d'); fx.fillStyle = '#fff'; fx.fillRect(0, 0, flat.width, flat.height); fx.drawImage(cv, 0, 0);
-      const r = splitDataUrl(flat.toDataURL('image/png')); parts.push({ inlineData: { mimeType: 'image/png', data: r.data } });
-    }
-    const prompt = buildGemPrompt();
-    parts.push({ text: prompt });
-    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
-    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseModalities: ['IMAGE', 'TEXT'] } }) });
-    let json = null;
-    try { json = await res.json(); } catch (e) {}
-    if (!res.ok) {
-      const msg = json && json.error ? json.error.message : ('HTTP ' + res.status);
-      if (res.status === 400 && /API key/i.test(msg)) throw new Error('Invalid API key: ' + msg);
-      if (res.status === 403) throw new Error('Key not authorized: ' + msg);
-      if (res.status === 404) throw new Error('Model "' + model + '" not found: ' + msg);
-      if (res.status === 429) throw new Error('Quota / rate limit reached: ' + msg);
-      throw new Error(msg);
-    }
-    const cand = json && json.candidates && json.candidates[0];
-    const outParts = (cand && cand.content && cand.content.parts) || [];
-    const imgPart = outParts.find(p => (p.inlineData || p.inline_data));
-    const text = outParts.filter(p => p.text).map(p => p.text).join(' ').trim();
-    if (!imgPart) {
-      const why = (cand && cand.finishReason) || (json && json.promptFeedback && json.promptFeedback.blockReason) || 'no image returned';
-      throw new Error('No image in response (' + why + ')' + (text ? ': ' + text : ''));
-    }
-    const inl = imgPart.inlineData || imgPart.inline_data;
-    const mime = inl.mimeType || inl.mime_type || 'image/png';
-    // normalize to PNG
-    const im = await dataUrlToImage('data:' + mime + ';base64,' + inl.data);
-    const cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight;
-    cv.getContext('2d').drawImage(im, 0, 0);
+    const prompt = buildGenPrompt(provider);
+    const out = provider === 'gemini' ? await generateGemini(prompt) : provider === 'pollinations' ? await generatePollinations(prompt) : await generateKlein(prompt);
     const name = ($('gemName').value.trim() || $('gemPrompt').value.trim().split(/[,.]/)[0] || 'Generated element').slice(0, 80);
-    GEM.result = { dataUrl: cv.toDataURL('image/png'), name, prompt: $('gemPrompt').value.trim(), model, category: $('gemCategory').value, w: cv.width, h: cv.height, savedId: null };
+    GEM.result = { dataUrl: out.dataUrl, name, prompt: $('gemPrompt').value.trim(), model: P.modelName(provider), category: $('gemCategory').value, w: out.w, h: out.h, savedId: null };
     $('gemResultImg').src = GEM.result.dataUrl;
     $('gemResultName').value = GEM.result.name;
     $('gemResult').hidden = false;
     updateCatalogSnippet();
-    gemStatus('Done · ' + cv.width + '×' + cv.height + ' px' + (text ? ' · ' + text.slice(0, 160) : ''), 'ok');
+    gemStatus('Done · ' + P.label + ' · ' + out.w + '×' + out.h + ' px' + (out.text ? ' · ' + out.text.slice(0, 160) : ''), 'ok');
   } catch (e) {
     const m = String(e && e.message || e);
-    gemStatus(/Failed to fetch|NetworkError/i.test(m) ? 'Network error reaching the Gemini API (offline, blocked, or CORS). ' + m : m, 'err');
+    gemStatus(/Failed to fetch|NetworkError|Load failed/i.test(m) ? 'Network error reaching ' + P.label + ' (offline, blocked, or CORS). Try another provider. ' + m : m, 'err');
   } finally {
     GEM.busy = false; $('gemGo').disabled = false; $('gemSpinner').hidden = true;
   }
@@ -2775,7 +2889,7 @@ function catalogSnippet() {
   const slug = slugify(name);
   return JSON.stringify({ id: 'house.' + (cat === 'shared-motifs' ? '' : cat.replace(/s$/, '').replace('shoulder-patche', 'patch') + '.') + slug,
     name, category: cat, sheet: 'generated/' + slug + '.png', cell: { row: 1, col: 1, label: 'r1c1' },
-    uses: GEM.result.prompt || '', status: 'generated_for_tracing', origin: 'Gemini ' + GEM.result.model + ' (house-style), review before tracing' }, null, 2);
+    uses: GEM.result.prompt || '', status: 'generated_for_tracing', origin: GEM.result.model + ' (house-style), review before tracing' }, null, 2);
 }
 function updateCatalogSnippet() { $('gemSnippet').value = catalogSnippet(); }
 
@@ -2833,6 +2947,10 @@ function bindGenerate() {
   keyInp.addEventListener('change', () => { try { if (keyInp.value.trim()) localStorage.setItem(GEM.keyName, keyInp.value.trim()); } catch (e) {} $('gemKeyState').textContent = gemKey() ? 'Key saved in this browser.' : 'No key saved.'; });
   $('gemClearKey').onclick = () => { try { localStorage.removeItem(GEM.keyName); } catch (e) {} keyInp.value = ''; $('gemKeyState').textContent = 'Key cleared.'; };
   $('gemModel').onchange = () => { $('gemCustomWrap').hidden = $('gemModel').value !== 'custom'; };
+  try { const saved = localStorage.getItem('insignia_studio_gen_provider'); if (saved && PROVIDERS[saved]) $('gemProvider').value = saved; } catch (e) {}
+  $('gemProvider').onchange = syncProviderUI;
+  $('gemUseCanvas').addEventListener('change', syncProviderUI);
+  syncProviderUI();
   $('gemRefInput').onchange = () => setRefFile($('gemRefInput').files[0]);
   $('gemRefClear').onclick = clearRef;
   const dz = $('gemDrop');
