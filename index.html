@@ -12,6 +12,15 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
+.finishes{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.finishes button{display:flex;align-items:center;gap:5px;font-size:11.5px;padding:3px 7px}
+.finishes button.on{outline:2px solid var(--gold);outline-offset:1px}
+.finishes .sw2{display:inline-flex;width:18px;height:14px;border-radius:3px;overflow:hidden;border:1px solid #666}
+.finishes .sw2 i{display:block;height:100%}
+.colorRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.colorRow .fld .crow{display:flex;align-items:center;gap:6px}
+.colorRow input[type=color]{width:42px;height:28px;padding:0;border:1px solid var(--line);border-radius:5px;background:#111317;cursor:pointer}
+.colorRow .hex{font-family:var(--mono);font-size:12px}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--txt);font:13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
 button,select,input{font:inherit;color:inherit}
@@ -253,6 +262,15 @@ header h1{white-space:nowrap}
           <button data-align="mh">Match Canvas Height</button>
           <button data-align="r0">Reset Rotation</button>
         </div>
+      </div>
+      <div class="rsec" id="finishSec">
+        <h2><span>Finish · Fill &amp; Stroke</span><span id="finishState" class="mono"></span></h2>
+        <div class="finishes" id="finishPresets"></div>
+        <div class="colorRow">
+          <div class="fld"><label>Fill</label><div class="crow"><input type="color" id="pFill" value="#c9a449"><span class="hex" id="pFillHex">#C9A449</span></div></div>
+          <div class="fld"><label>Stroke</label><div class="crow"><input type="color" id="pStroke" value="#1b150a"><span class="hex" id="pStrokeHex">#1B150A</span></div></div>
+        </div>
+        <div class="muted" style="font-size:11px;margin-top:6px">Recolor maps the dark linework to Stroke and the flat fill to Fill, blending anti-aliased edge pixels smoothly. <b>Original</b> keeps the exact source colors (e.g. multi-color shields).</div>
       </div>
       <div class="rsec">
         <h2>Element Spec</h2>
@@ -1713,13 +1731,53 @@ function knockoutWhite(ctx, w, h, thr) {
   ctx.putImageData(id, 0, 0);
 }
 
-/* Returns a canvas holding the (trimmed, optionally knocked-out) raster crop of an element. */
-function getPiece(elId, trim, knockout, thr) {
-  if (isGen(elId)) return getGenPiece(elId, trim, knockout, thr);
+/* Luminance tone mapping: dark ink -> strokeColor, flat fill -> fillColor, smooth blend between.
+   Alpha (including the soft knockout ramp) is preserved, so edges stay anti-aliased. */
+const RECOLOR_INK_L = 0.16, RECOLOR_FILL_L = 0.52;
+const FINISHES_LAYER = {
+  original: { label: 'Original', fill: null, stroke: null },
+  gold:     { label: 'Gold',    fill: '#C9A449', stroke: '#1B150A' },
+  silver:   { label: 'Silver',  fill: '#D4D7DC', stroke: '#1E232A' },
+  bronze:   { label: 'Bronze',  fill: '#9C6B3C', stroke: '#1F140B' },
+  crimson:  { label: 'Crimson', fill: '#9E1B32', stroke: '#1B150A' },
+  navy:     { label: 'Navy',    fill: '#1C2E4A', stroke: '#0D1420' },
+  white:    { label: 'White',   fill: '#F4F4F0', stroke: '#1B150A' },
+  black:    { label: 'Black',   fill: '#1A1A1A', stroke: '#000000' },
+  custom:   { label: 'Custom',  fill: null, stroke: null },
+};
+function defaultRecolor() { return { enabled: false, preset: 'original', fill: '#C9A449', stroke: '#1B150A' }; }
+function normRecolor(r) {
+  const d = defaultRecolor();
+  if (!r || typeof r !== 'object') return d;
+  const hex = (v, fb) => (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v.trim())) ? v.trim().toUpperCase() : fb;
+  const preset = (typeof r.preset === 'string' && r.preset in FINISHES_LAYER) ? r.preset : (r.enabled ? 'custom' : 'original');
+  return { enabled: !!r.enabled && preset !== 'original', preset: r.enabled ? preset : 'original', fill: hex(r.fill, d.fill), stroke: hex(r.stroke, d.stroke) };
+}
+function hexRgb(hex) { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function recolorTones(ctx, w, h, fill, stroke) {
+  const F = hexRgb(fill), S = hexRgb(stroke);
+  const id = ctx.getImageData(0, 0, w, h), d = id.data;
+  const span = RECOLOR_FILL_L - RECOLOR_INK_L;
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] === 0) continue;
+    const L = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
+    let t = (L - RECOLOR_INK_L) / span;
+    t = t < 0 ? 0 : t > 1 ? 1 : t;
+    d[i] = Math.round(S[0] + (F[0] - S[0]) * t);
+    d[i + 1] = Math.round(S[1] + (F[1] - S[1]) * t);
+    d[i + 2] = Math.round(S[2] + (F[2] - S[2]) * t);
+  }
+  ctx.putImageData(id, 0, 0);
+}
+function recolorKey(rc) { return rc && rc.enabled ? '1|' + rc.fill + '|' + rc.stroke : '0'; }
+
+/* Returns a canvas holding the (trimmed, optionally knocked-out, optionally recolored) raster crop of an element. */
+function getPiece(elId, trim, knockout, thr, recolor) {
+  if (isGen(elId)) return getGenPiece(elId, trim, knockout, thr, recolor);
   const el = state.byId.get(elId);
   if (!el) return Promise.reject(new Error('Unknown element ' + elId));
   const t = trim || { t: 0, r: 0, b: 0, l: 0 };
-  const key = [elId, t.t, t.r, t.b, t.l, knockout ? 1 : 0, thr].join('|');
+  const key = [elId, t.t, t.r, t.b, t.l, knockout ? 1 : 0, thr, recolorKey(recolor)].join('|');
   if (state.pieceCache.has(key)) return state.pieceCache.get(key);
   const p = (async () => {
     const img = await loadImage(el.sheet);
@@ -1731,6 +1789,7 @@ function getPiece(elId, trim, knockout, thr) {
     const ctx = cv.getContext('2d', { willReadFrequently: true });
     ctx.drawImage(img, x, y, w, h, 0, 0, cv.width, cv.height);
     if (knockout) { try { knockoutWhite(ctx, cv.width, cv.height, thr); } catch (e) { state.tainted = true; } }
+    if (recolor && recolor.enabled) { try { recolorTones(ctx, cv.width, cv.height, recolor.fill, recolor.stroke); } catch (e) { state.tainted = true; } }
     return cv;
   })();
   state.pieceCache.set(key, p);
@@ -1774,11 +1833,11 @@ function newGenId(name) {
   return id;
 }
 
-function getGenPiece(elId, trim, knockout, thr) {
+function getGenPiece(elId, trim, knockout, thr, recolor) {
   const item = gen.items.get(elId);
   if (!item) return Promise.reject(new Error('Unknown generated element ' + elId));
   const t = trim || { t: 0, r: 0, b: 0, l: 0 };
-  const key = [elId, t.t, t.r, t.b, t.l, knockout ? 1 : 0, thr].join('|');
+  const key = [elId, t.t, t.r, t.b, t.l, knockout ? 1 : 0, thr, recolorKey(recolor)].join('|');
   if (state.pieceCache.has(key)) return state.pieceCache.get(key);
   const p = (async () => {
     const img = await dataUrlToImage(item.dataUrl);
@@ -1790,6 +1849,7 @@ function getGenPiece(elId, trim, knockout, thr) {
     const ctx = cv.getContext('2d', { willReadFrequently: true });
     ctx.drawImage(img, x, y, w, h, 0, 0, cv.width, cv.height);
     if (knockout) { try { knockoutWhite(ctx, cv.width, cv.height, thr); } catch (e) { state.tainted = true; } }
+    if (recolor && recolor.enabled) { try { recolorTones(ctx, cv.width, cv.height, recolor.fill, recolor.stroke); } catch (e) { state.tainted = true; } }
     return cv;
   })();
   state.pieceCache.set(key, p);
@@ -1830,12 +1890,12 @@ function newLayer(elId) {
   const a = aspect();
   return { uid: uid++, elementId: elId, x: 0, y: 0, scale: Math.min(0.6, a * 0.6), rotation: 0,
     flipX: false, flipY: false, opacity: 1, knockout: true, knockoutThreshold: 235,
-    trim: { t: 0, r: 0, b: 0, l: 0 }, visible: true, locked: false, piece: null };
+    trim: { t: 0, r: 0, b: 0, l: 0 }, recolor: defaultRecolor(), visible: true, locked: false, piece: null };
 }
 function selLayer() { return state.layers.find(l => l.uid === state.selected) || null; }
 
 async function refreshPiece(layer) {
-  try { layer.piece = await getPiece(layer.elementId, layer.trim, layer.knockout, layer.knockoutThreshold); }
+  try { layer.piece = await getPiece(layer.elementId, layer.trim, layer.knockout, layer.knockoutThreshold, layer.recolor); }
   catch (e) { layer.piece = null; console.warn(e); }
   render();
 }
@@ -1843,7 +1903,7 @@ async function refreshPiece(layer) {
 function serializeLayer(l) {
   return { elementId: l.elementId, x: r4(l.x), y: r4(l.y), scale: r4(l.scale), rotation: r4(l.rotation),
     flipX: l.flipX, flipY: l.flipY, opacity: r4(l.opacity), knockout: l.knockout, knockoutThreshold: l.knockoutThreshold,
-    trim: { ...l.trim }, visible: l.visible, locked: l.locked };
+    trim: { ...l.trim }, recolor: { ...(l.recolor || defaultRecolor()) }, visible: l.visible, locked: l.locked };
 }
 function snapshot() {
   return JSON.stringify({ preset: state.preset, customW: state.customW, customH: state.customH, bg: state.bg,
@@ -1852,7 +1912,7 @@ function snapshot() {
 async function restore(s) {
   const o = JSON.parse(s);
   state.preset = o.preset; state.customW = o.customW; state.customH = o.customH; state.bg = o.bg;
-  state.layers = o.layers.map(d => Object.assign(newLayer(d.elementId), d, { trim: { ...d.trim } }));
+  state.layers = o.layers.map(d => Object.assign(newLayer(d.elementId), d, { trim: { ...d.trim }, recolor: normRecolor(d.recolor) }));
   state.selected = state.layers.some(l => l.uid === o.selected) ? o.selected : null;
   syncToolbar();
   await Promise.all(state.layers.map(refreshPiece));
@@ -2215,7 +2275,7 @@ function layerAction(act) {
   pushUndo();
   if (act === 'up' && i < state.layers.length - 1) { state.layers.splice(i, 1); state.layers.splice(i + 1, 0, l); }
   if (act === 'down' && i > 0) { state.layers.splice(i, 1); state.layers.splice(i - 1, 0, l); }
-  if (act === 'dup') { const c = Object.assign(newLayer(l.elementId), serializeLayer(l), { trim: { ...l.trim }, piece: l.piece }); c.x += 0.05; c.y -= 0.05; state.layers.splice(i + 1, 0, c); state.selected = c.uid; }
+  if (act === 'dup') { const c = Object.assign(newLayer(l.elementId), serializeLayer(l), { trim: { ...l.trim }, recolor: { ...(l.recolor || defaultRecolor()) }, piece: l.piece }); c.x += 0.05; c.y -= 0.05; state.layers.splice(i + 1, 0, c); state.selected = c.uid; }
   if (act === 'hide') l.visible = !l.visible;
   if (act === 'lock') l.locked = !l.locked;
   if (act === 'del') { state.layers.splice(i, 1); state.selected = null; }
@@ -2240,9 +2300,10 @@ function specHtml(el) {
 }
 function syncProps() {
   const l = selLayer();
-  const ids = ['pX', 'pY', 'pScale', 'pRot', 'pOpacity', 'pThr', 'pFlipX', 'pFlipY', 'pKnock', 'pTrimT', 'pTrimB', 'pTrimL', 'pTrimR'];
+  const ids = ['pX', 'pY', 'pScale', 'pRot', 'pOpacity', 'pThr', 'pFlipX', 'pFlipY', 'pKnock', 'pTrimT', 'pTrimB', 'pTrimL', 'pTrimR', 'pFill', 'pStroke'];
   for (const id of ids) $(id).disabled = !l;
-  document.querySelectorAll('[data-align],[data-lact],#btnTraceSel').forEach(b => b.disabled = !l);
+  document.querySelectorAll('[data-align],[data-lact],#btnTraceSel,#finishPresets button').forEach(b => b.disabled = !l);
+  syncFinishUI(l);
   if (!l) { $('selInfo').textContent = 'Select a layer on the canvas or in the list.'; $('elemSpec').innerHTML = '<dd class="muted">—</dd>'; return; }
   $('selInfo').innerHTML = '<span class="mono">' + esc(l.elementId) + '</span>' + (l.locked ? ' · 🔒 locked' : '');
   if (document.activeElement !== $('pX')) $('pX').value = r4(l.x);
@@ -2256,6 +2317,53 @@ function syncProps() {
   const el = state.byId.get(l.elementId);
   $('elemSpec').innerHTML = el ? specHtml(el) : '';
 }
+function buildFinishUI() {
+  const host = $('finishPresets');
+  host.innerHTML = '';
+  for (const [key, f] of Object.entries(FINISHES_LAYER)) {
+    if (key === 'custom') continue;
+    const b = document.createElement('button');
+    b.dataset.finish = key;
+    const fill = f.fill || '#C9A449', stroke = f.stroke || '#1B150A';
+    b.innerHTML = key === 'original'
+      ? '<span class="sw2"><i style="flex:1;background:linear-gradient(90deg,#C9A449 50%,#1B150A 50%)"></i></span>Original'
+      : '<span class="sw2"><i style="flex:2;background:' + fill + '"></i><i style="flex:1;background:' + stroke + '"></i></span>' + f.label;
+    b.title = key === 'original' ? 'Exact source sheet colors' : f.label + ': fill ' + fill + ', stroke ' + stroke;
+    b.onclick = async () => {
+      const l = selLayer(); if (!l) return;
+      pushUndo();
+      if (key === 'original') l.recolor = Object.assign(defaultRecolor(), { fill: l.recolor.fill, stroke: l.recolor.stroke });
+      else l.recolor = { enabled: true, preset: key, fill: f.fill, stroke: f.stroke };
+      await refreshPiece(l); renderAll();
+    };
+    host.appendChild(b);
+  }
+}
+function syncFinishUI(l) {
+  const rc = l ? (l.recolor || defaultRecolor()) : defaultRecolor();
+  document.querySelectorAll('#finishPresets button').forEach(b => b.classList.toggle('on', !!l && (rc.enabled ? b.dataset.finish === rc.preset : b.dataset.finish === 'original')));
+  $('pFill').value = rc.fill.toLowerCase(); $('pFillHex').textContent = rc.fill.toUpperCase();
+  $('pStroke').value = rc.stroke.toLowerCase(); $('pStrokeHex').textContent = rc.stroke.toUpperCase();
+  $('finishState').textContent = l ? (rc.enabled ? (FINISHES_LAYER[rc.preset] || FINISHES_LAYER.custom).label : 'Original') : '';
+}
+function bindFinishUI() {
+  buildFinishUI();
+  for (const [id, key] of [['pFill', 'fill'], ['pStroke', 'stroke']]) {
+    let pushed = false;
+    $(id).addEventListener('pointerdown', () => { pushed = false; });
+    $(id).addEventListener('focus', () => { pushed = false; });
+    $(id).addEventListener('input', async () => {
+      const l = selLayer(); if (!l) return;
+      if (!pushed) { pushUndo(); pushed = true; }
+      const rc = Object.assign({}, l.recolor || defaultRecolor());
+      rc[key] = $(id).value.toUpperCase();
+      rc.enabled = true; rc.preset = 'custom';
+      l.recolor = rc;
+      await refreshPiece(l); renderLayers(); syncFinishUI(l);
+    });
+  }
+}
+
 function bindProps() {
   const num = (id, fn, refresh) => {
     $(id).addEventListener('change', async () => {
@@ -2421,6 +2529,7 @@ async function loadRecipeObject(o) {
       flipX: !!d.flipX, flipY: !!d.flipY, opacity: d.opacity == null ? 1 : +d.opacity,
       knockout: d.knockout == null ? true : !!d.knockout, knockoutThreshold: d.knockoutThreshold || 235,
       trim: Object.assign({ t: 0, r: 0, b: 0, l: 0 }, d.trim || {}),
+      recolor: normRecolor(d.recolor),
       visible: d.visible !== false, locked: !!d.locked,
     });
     out.push(l);
@@ -2981,7 +3090,7 @@ async function init() {
   $('btnSheets').onclick = () => { renderSheets(); $('sheetsDlg').showModal(); };
   $('btnSpecs').onclick = openSpecs;
   $('search').oninput = () => { state.query = $('search').value.trim(); renderLibrary(); };
-  buildToolbar(); bindProps(); bindTrace(); bindSpecs(); bindGenerate();
+  buildToolbar(); bindProps(); bindFinishUI(); bindTrace(); bindSpecs(); bindGenerate();
   try { state.catalog = await loadCatalog(); }
   catch (e) { banner('Could not load catalog.json: ' + esc(e.message)); return; }
   state.elements = state.catalog.elements || [];
