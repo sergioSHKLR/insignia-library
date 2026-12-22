@@ -66,6 +66,24 @@ aside{background:var(--panel);min-height:0;display:flex;flex-direction:column}
 .card .acts{display:flex;gap:4px}
 .card .acts button{flex:1;font-size:11px;padding:2px 4px}
 .flagnote{font-size:10.5px;color:#f0c36b}
+.triBtns{display:flex;gap:4px}
+.triBtns button{flex:1;font-size:10.5px;padding:2px 4px}
+.triBtns button.regen.on{background:#b8860b;border-color:#e0a020;color:#fff}
+.triBtns button.delete.on{background:#8e1f2f;border-color:#d2455a;color:#fff}
+.triBadge{align-self:flex-start;font-size:10px;font-weight:700;letter-spacing:.06em;padding:1px 6px;border-radius:4px;color:#fff}
+.triBadge.regen{background:#b8860b}
+.triBadge.delete{background:#a3243a}
+.card.tri-regen{border-color:#e0a020}
+.card.tri-delete{border-color:#d2455a}
+.triNote{width:100%;box-sizing:border-box;font-size:11px;background:#111317;border:1px solid var(--line);border-radius:4px;padding:3px 5px;color:inherit}
+.triPanel{margin-top:6px;display:flex;flex-direction:column;gap:4px}
+#triageBar{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;align-items:center}
+#triageBar button{font-size:11px;padding:2px 6px}
+#triageBar button.on{outline:2px solid var(--gold);outline-offset:1px}
+.sizeRow{display:flex;align-items:center;gap:4px;margin-top:6px}
+.sizeRow input[type=range]{flex:1;min-width:0}
+.sizeRow button{font-size:11px;padding:2px 6px}
+.sizeRow .lbl{font-size:11px;color:var(--muted)}
 #center{display:flex;flex-direction:column;min-height:0;min-width:0;background:
   linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/24px 24px,
   linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/24px 24px,#181a1f}
@@ -198,16 +216,23 @@ header h1{white-space:nowrap}
   <div class="sep"></div>
   <div class="tb"><label for="dpi">DPI</label><select id="dpi"><option>150</option><option selected>300</option><option>600</option></select>
     <label class="chk"><input type="checkbox" id="expGuides">with guides</label>
-    <button id="btnExportPng" class="primary">Export PNG</button></div>
+    <button id="btnExportPng" class="primary">Export PNG</button><button id="btnExportSvg" title="Export the artboard as SVG: imported SVG layers stay vector paths, raster layers are embedded as PNG">Export SVG</button></div>
   <div class="tb"><button id="btnExportJson">Export JSON Recipe</button><button id="btnImportJson">Import JSON Recipe</button><input type="file" id="importFile" accept="application/json,.json" hidden></div>
 </div>
 
 <main>
   <aside id="left">
     <div class="pane-h">
-      <h2>Element Library <span id="libCount" class="mono"></span></h2>
+      <h2><span>Element Library <span id="libCount" class="mono"></span></span><button id="btnImportFile" style="font-size:10.5px;padding:1px 6px" title="Import a local .svg or .png from your computer into the Session Library">+ Import File</button></h2>
+      <input type="file" id="importFileInput" accept=".svg,.png,image/svg+xml,image/png" multiple hidden>
       <div class="row"><input type="search" id="search" placeholder="Search ID, name, use…"></div>
       <div class="tabs" id="catTabs"></div>
+      <div id="triageBar" title="Catalog triage: mark elements for regeneration or deletion">
+        <button id="triFilter" title="Show only elements marked Regen or Delete">Flagged (0)</button>
+        <button id="triCopy" title="Copy a readable REGEN / DELETE review list to the clipboard">Copy Review List</button>
+        <button id="triExport" title="Download the triage list as JSON">Export JSON</button>
+        <button id="triClear" title="Clear all Regen / Delete marks">Clear Flags</button>
+      </div>
     </div>
     <div class="scroll"><div id="libList"></div>
     <div id="genSection" hidden><h2><span>Generated · Session Library <span id="genCount" class="mono"></span></span><button id="gemExportLib" style="font-size:10px;padding:1px 5px" title="Download all generated items as JSON">Export</button></h2><div id="genList"></div></div></div>
@@ -240,6 +265,16 @@ header h1{white-space:nowrap}
           <div class="fld"><label>Y (W) · + is up</label><input type="number" id="pY" step="0.01"></div>
           <div class="fld"><label>Scale (W) · piece width</label><input type="number" id="pScale" step="0.01" min="0.01"></div>
           <div class="fld"><label>Rotation (°) · clockwise</label><input type="number" id="pRot" step="1"></div>
+        </div>
+        <div class="sizeRow" title="Size = Scale (W): the layer's width in canvas-width units">
+          <span class="lbl">Size</span>
+          <button id="sizeMinus" title="Smaller by 0.05 W">−</button>
+          <input type="range" id="pSize" min="0.05" max="1.60" step="0.01" aria-label="Size (Scale W)">
+          <button id="sizePlus" title="Larger by 0.05 W">+</button>
+          <button id="size50" title="Scale 0.50 W">50%</button>
+          <button id="size100" title="Scale 1.00 W (full canvas width)">100%</button>
+        </div>
+        <div class="grid2" style="margin-top:6px">
           <div class="fld"><label>Opacity</label><input type="range" id="pOpacity" min="0" max="1" step="0.01"></div>
           <div class="fld"><label>White knockout threshold <span id="pThrVal" class="mono"></span></label><input type="range" id="pThr" min="150" max="255" step="1"></div>
         </div>
@@ -247,6 +282,7 @@ header h1{white-space:nowrap}
           <label class="chk"><input type="checkbox" id="pFlipX">Flip H</label>
           <label class="chk"><input type="checkbox" id="pFlipY">Flip V</label>
           <label class="chk"><input type="checkbox" id="pKnock">White knockout</label>
+          <label class="chk" title="Crop the layer to the tight artwork bounds (2 px pad) so Scale (W) is the artwork width"><input type="checkbox" id="pAutoTrim" checked>Auto-trim bounds</label>
         </div>
         <div class="grid2" style="margin-top:6px">
           <div class="fld"><label>Crop trim top %</label><input type="number" id="pTrimT" step="0.5" min="0" max="90"></div>
@@ -280,6 +316,7 @@ header h1{white-space:nowrap}
       <div class="rsec">
         <h2>Element Spec</h2>
         <dl class="kv" id="elemSpec"><dd class="muted">—</dd></dl>
+        <div id="elemTriage" class="triPanel"></div>
         <div class="btns"><button id="btnTraceSel">Open in Tracing Inspector</button></div>
       </div>
       <div class="rsec">
@@ -317,7 +354,7 @@ header h1{white-space:nowrap}
             <label class="chk"><input type="checkbox" class="tang" data-a="45" checked>45°</label>
           </div>
         </div>
-        <div class="grp"><b>Element spec</b><dl class="kv" id="traceSpec"></dl></div>
+        <div class="grp"><b>Element spec</b><dl class="kv" id="traceSpec"></dl><div id="traceTriage" class="triPanel"></div></div>
         <div class="grp">
           <button id="traceAdd" class="primary">+ Add this piece to canvas</button>
           <a id="traceFull" target="_blank" rel="noopener">Open full sheet (PNG/JPG) ↗</a>
@@ -451,7 +488,8 @@ header h1{white-space:nowrap}
     "shoulder-patches": "Enlisted chevrons, rockers, stripes and cavity inserts",
     "collar-devices": "Officer, warrant and enlisted collar/rank devices",
     "ribbon-devices": "Ribbon attachment devices",
-    "medal-obverses": "Medal planchets and eagle obverse references (crops of shared-motif sheets)"
+    "medal-obverses": "Medal planchets and eagle obverse references (crops of shared-motif sheets)",
+    "imported-svgs": "Rank insignia SVGs imported from Sergio's nametag repository (sergioSHKLR/nametag)"
   },
   "modular_contracts": {
     "house.eagle": {
@@ -1599,6 +1637,1686 @@ header h1{white-space:nowrap}
       },
       "uses": "SSI / plaque frame",
       "status": "rendered_for_tracing"
+    },
+    {
+      "id": "nametag.usa.e-2",
+      "name": "U.S. Army E-2 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_e-2.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army E-2 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.e-3",
+      "name": "U.S. Army E-3 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_e-3.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army E-3 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.e-4",
+      "name": "U.S. Army E-4 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_e-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army E-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.e-5",
+      "name": "U.S. Army E-5 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_e-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army E-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.e-6",
+      "name": "U.S. Army E-6 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_e-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army E-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.e-7",
+      "name": "U.S. Army E-7 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_e-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army E-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.e-8",
+      "name": "U.S. Army E-8 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_e-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army E-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.e-9",
+      "name": "U.S. Army E-9 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_e-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army E-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.o-1",
+      "name": "U.S. Army O-1 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_o-1.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army O-1 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.o-10",
+      "name": "U.S. Army O-10 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_o-10.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army O-10 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.o-2",
+      "name": "U.S. Army O-2 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_o-2.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army O-2 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.o-3",
+      "name": "U.S. Army O-3 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_o-3.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army O-3 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.o-4",
+      "name": "U.S. Army O-4 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_o-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army O-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.o-5",
+      "name": "U.S. Army O-5 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_o-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army O-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.o-6",
+      "name": "U.S. Army O-6 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_o-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army O-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.o-7",
+      "name": "U.S. Army O-7 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_o-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army O-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.o-8",
+      "name": "U.S. Army O-8 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_o-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army O-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.o-9",
+      "name": "U.S. Army O-9 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_o-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army O-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.e-2",
+      "name": "U.S. Air Force E-2 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_e-2.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force E-2 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.e-3",
+      "name": "U.S. Air Force E-3 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_e-3.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force E-3 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.e-4",
+      "name": "U.S. Air Force E-4 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_e-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force E-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.e-5",
+      "name": "U.S. Air Force E-5 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_e-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force E-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.e-6",
+      "name": "U.S. Air Force E-6 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_e-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force E-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.e-7",
+      "name": "U.S. Air Force E-7 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_e-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force E-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.e-8",
+      "name": "U.S. Air Force E-8 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_e-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force E-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.e-9",
+      "name": "U.S. Air Force E-9 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_e-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force E-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.o-1",
+      "name": "U.S. Air Force O-1 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_o-1.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force O-1 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.o-10",
+      "name": "U.S. Air Force O-10 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_o-10.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force O-10 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.o-2",
+      "name": "U.S. Air Force O-2 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_o-2.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force O-2 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.o-3",
+      "name": "U.S. Air Force O-3 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_o-3.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force O-3 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.o-4",
+      "name": "U.S. Air Force O-4 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_o-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force O-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.o-5",
+      "name": "U.S. Air Force O-5 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_o-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force O-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.o-6",
+      "name": "U.S. Air Force O-6 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_o-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force O-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.o-7",
+      "name": "U.S. Air Force O-7 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_o-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force O-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.o-8",
+      "name": "U.S. Air Force O-8 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_o-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force O-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.o-9",
+      "name": "U.S. Air Force O-9 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_o-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force O-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.e-4",
+      "name": "U.S. Coast Guard E-4 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_e-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard E-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.e-5",
+      "name": "U.S. Coast Guard E-5 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_e-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard E-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.e-6",
+      "name": "U.S. Coast Guard E-6 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_e-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard E-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.e-7",
+      "name": "U.S. Coast Guard E-7 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_e-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard E-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.e-8",
+      "name": "U.S. Coast Guard E-8 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_e-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard E-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.e-9",
+      "name": "U.S. Coast Guard E-9 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_e-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard E-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.o-1",
+      "name": "U.S. Coast Guard O-1 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_o-1.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard O-1 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.o-10",
+      "name": "U.S. Coast Guard O-10 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_o-10.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard O-10 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.o-2",
+      "name": "U.S. Coast Guard O-2 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_o-2.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard O-2 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.o-3",
+      "name": "U.S. Coast Guard O-3 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_o-3.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard O-3 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.o-4",
+      "name": "U.S. Coast Guard O-4 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_o-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard O-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.o-5",
+      "name": "U.S. Coast Guard O-5 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_o-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard O-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.o-6",
+      "name": "U.S. Coast Guard O-6 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_o-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard O-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.o-7",
+      "name": "U.S. Coast Guard O-7 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_o-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard O-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.o-8",
+      "name": "U.S. Coast Guard O-8 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_o-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard O-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.o-9",
+      "name": "U.S. Coast Guard O-9 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_o-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard O-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.e-2",
+      "name": "U.S. Marine Corps E-2 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_e-2.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps E-2 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.e-3",
+      "name": "U.S. Marine Corps E-3 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_e-3.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps E-3 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.e-4",
+      "name": "U.S. Marine Corps E-4 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_e-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps E-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.e-5",
+      "name": "U.S. Marine Corps E-5 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_e-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps E-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.e-6",
+      "name": "U.S. Marine Corps E-6 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_e-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps E-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.e-7",
+      "name": "U.S. Marine Corps E-7 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_e-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps E-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.e-8",
+      "name": "U.S. Marine Corps E-8 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_e-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps E-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.e-9",
+      "name": "U.S. Marine Corps E-9 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_e-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps E-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.o-1",
+      "name": "U.S. Marine Corps O-1 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_o-1.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps O-1 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.o-10",
+      "name": "U.S. Marine Corps O-10 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_o-10.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps O-10 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.o-2",
+      "name": "U.S. Marine Corps O-2 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_o-2.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps O-2 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.o-3",
+      "name": "U.S. Marine Corps O-3 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_o-3.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps O-3 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.o-4",
+      "name": "U.S. Marine Corps O-4 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_o-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps O-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.o-5",
+      "name": "U.S. Marine Corps O-5 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_o-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps O-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.o-6",
+      "name": "U.S. Marine Corps O-6 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_o-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps O-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.o-7",
+      "name": "U.S. Marine Corps O-7 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_o-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps O-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.o-8",
+      "name": "U.S. Marine Corps O-8 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_o-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps O-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.o-9",
+      "name": "U.S. Marine Corps O-9 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_o-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps O-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.e-4",
+      "name": "U.S. Navy E-4 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_e-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy E-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.e-5",
+      "name": "U.S. Navy E-5 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_e-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy E-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.e-6",
+      "name": "U.S. Navy E-6 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_e-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy E-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.e-7",
+      "name": "U.S. Navy E-7 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_e-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy E-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.e-8",
+      "name": "U.S. Navy E-8 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_e-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy E-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.e-9",
+      "name": "U.S. Navy E-9 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_e-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy E-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.o-1",
+      "name": "U.S. Navy O-1 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_o-1.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy O-1 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.o-10",
+      "name": "U.S. Navy O-10 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_o-10.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy O-10 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.o-2",
+      "name": "U.S. Navy O-2 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_o-2.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy O-2 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.o-3",
+      "name": "U.S. Navy O-3 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_o-3.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy O-3 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.o-4",
+      "name": "U.S. Navy O-4 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_o-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy O-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.o-5",
+      "name": "U.S. Navy O-5 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_o-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy O-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.o-6",
+      "name": "U.S. Navy O-6 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_o-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy O-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.o-7",
+      "name": "U.S. Navy O-7 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_o-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy O-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.o-8",
+      "name": "U.S. Navy O-8 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_o-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy O-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.o-9",
+      "name": "U.S. Navy O-9 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_o-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy O-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.e-1",
+      "name": "U.S. Space Force E-1 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_e-1.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force E-1 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.e-2",
+      "name": "U.S. Space Force E-2 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_e-2.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force E-2 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.e-3",
+      "name": "U.S. Space Force E-3 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_e-3.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force E-3 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.e-4",
+      "name": "U.S. Space Force E-4 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_e-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force E-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.e-5",
+      "name": "U.S. Space Force E-5 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_e-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force E-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.e-6",
+      "name": "U.S. Space Force E-6 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_e-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force E-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.e-7",
+      "name": "U.S. Space Force E-7 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_e-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force E-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.e-8",
+      "name": "U.S. Space Force E-8 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_e-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force E-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.e-9",
+      "name": "U.S. Space Force E-9 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_e-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force E-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.o-1",
+      "name": "U.S. Space Force O-1 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_o-1.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force O-1 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.o-10",
+      "name": "U.S. Space Force O-10 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_o-10.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force O-10 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.o-2",
+      "name": "U.S. Space Force O-2 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_o-2.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force O-2 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.o-3",
+      "name": "U.S. Space Force O-3 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_o-3.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force O-3 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.o-4",
+      "name": "U.S. Space Force O-4 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_o-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force O-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.o-5",
+      "name": "U.S. Space Force O-5 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_o-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force O-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.o-6",
+      "name": "U.S. Space Force O-6 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_o-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force O-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.o-7",
+      "name": "U.S. Space Force O-7 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_o-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force O-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.o-8",
+      "name": "U.S. Space Force O-8 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_o-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force O-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.o-9",
+      "name": "U.S. Space Force O-9 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_o-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force O-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
     }
   ],
   "notes": [
@@ -1626,6 +3344,7 @@ const CATS = [
   ['collar-devices', 'Collar Devices'],
   ['ribbon-devices', 'Ribbon Devices'],
   ['medal-obverses', 'Medal Obverses'],
+  ['imported-svgs', 'Imported SVGs'],
 ];
 const CAT_LABEL = Object.fromEntries(CATS);
 
@@ -1705,6 +3424,56 @@ function gridDims(sheetFile) {
   return { rows: R, cols: C };
 }
 
+/* ---- SVG sources (imported from sergioSHKLR/nametag or local files) ----
+   SVGs are rasterized onto the offscreen canvas at >= SVG_TARGET_W px wide so they stay
+   crisp when scaled up and exported at 300/600 DPI. The SVG text is rewritten with explicit
+   pixel width/height (from width/height or viewBox) before loading, because some browsers
+   otherwise rasterize at a small intrinsic size. */
+const SVG_TARGET_W = 1024;
+function isSvgPath(p) { return typeof p === 'string' && (/\.svg(\?|#|$)/i.test(p) || /^data:image\/svg\+xml/i.test(p)); }
+function svgSizedText(txt, targetW) {
+  try {
+    const doc = new DOMParser().parseFromString(txt, 'image/svg+xml');
+    const svg = doc.documentElement;
+    if (!svg || svg.nodeName.toLowerCase() !== 'svg' || doc.querySelector('parsererror')) return { txt, w: 0, h: 0 };
+    const num = v => { const m = /^\s*([0-9.]+)\s*(px)?\s*$/.exec(v || ''); return m ? parseFloat(m[1]) : 0; };
+    let w = num(svg.getAttribute('width')), h = num(svg.getAttribute('height'));
+    const vb = (svg.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number);
+    if ((!w || !h) && vb.length === 4 && vb[2] > 0 && vb[3] > 0) { w = vb[2]; h = vb[3]; }
+    if (!w || !h) { w = w || 512; h = h || 512; }
+    if (!(vb.length === 4 && vb[2] > 0)) svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    const scale = Math.max(1, targetW / w);
+    const W = Math.round(w * scale), H = Math.max(1, Math.round(h * scale));
+    svg.setAttribute('width', String(W)); svg.setAttribute('height', String(H));
+    return { txt: new XMLSerializer().serializeToString(svg), w: W, h: H };
+  } catch (e) { return { txt, w: 0, h: 0 }; }
+}
+function svgUrlToImage(url) {
+  return new Promise((resolve, reject) => { const im = new Image(); im.onload = () => resolve(im); im.onerror = () => reject(new Error('Could not load SVG')); im.src = url; });
+}
+function loadSvgHiRes(path) {
+  if (!state.svgImages) state.svgImages = new Map();
+  if (!state.svgImages.has(path)) {
+    state.svgImages.set(path, (async () => {
+      let txt = null;
+      try {
+        if (/^data:/i.test(path)) {
+          const comma = path.indexOf(','), meta = path.slice(0, comma), body = path.slice(comma + 1);
+          txt = /;base64/i.test(meta) ? new TextDecoder().decode(Uint8Array.from(atob(body), c => c.charCodeAt(0))) : decodeURIComponent(body);
+        } else {
+          const res = await fetch(path);
+          if (res.ok) txt = await res.text();
+        }
+      } catch (e) { txt = null; }
+      if (txt == null) return loadImage(path); // fallback: draw the SVG at its intrinsic size
+      const sized = svgSizedText(txt, SVG_TARGET_W);
+      const url = URL.createObjectURL(new Blob([sized.txt], { type: 'image/svg+xml' }));
+      try { return await svgUrlToImage(url); } finally { setTimeout(() => URL.revokeObjectURL(url), 10000); }
+    })());
+  }
+  return state.svgImages.get(path);
+}
+
 function loadImage(path) {
   if (!state.images.has(path)) {
     state.images.set(path, new Promise((resolve, reject) => {
@@ -1778,6 +3547,7 @@ function finishContextFor(el, elementId) {
   const id = String((el && el.id) || elementId || '').toLowerCase();
   const name = String((el && el.name) || '').toLowerCase();
   const hay = id + ' ' + name;
+  if (id === 'house.collar.usmc-ega') return 'collar';
   if (hay.includes('eagle')) return 'eagle';
   if (/group[- ]rate|seaman|fireman|airman|constructionman/.test(hay) || (/diagonal[- ]stripe/.test(hay) && !/service[- ]stripe/.test(hay))) return 'groupRate';
   if ((el && el.generated) || id.startsWith('gen.')) return 'generated';
@@ -1820,17 +3590,48 @@ function recolorTones(ctx, w, h, fill, stroke) {
 }
 function recolorKey(rc) { return rc && rc.enabled ? '1|' + rc.fill + '|' + rc.stroke : '0'; }
 
-/* Returns a canvas holding the (trimmed, optionally knocked-out, optionally recolored) raster crop of an element. */
-function getPiece(elId, trim, knockout, thr, recolor) {
-  if (isGen(elId)) return getGenPiece(elId, trim, knockout, thr, recolor);
+const AUTO_TRIM_PAD = 2;
+/* Tight artwork bounds of a processed piece. Content = alpha > 12; when knockout is OFF, also
+   non-white pixels (r, g or b < 245). Adds a 2 px pad so anti-aliased edges never clip. */
+function contentBounds(cv, knockout) {
+  const d = cv.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, cv.width, cv.height).data;
+  let x0 = cv.width, y0 = cv.height, x1 = -1, y1 = -1;
+  for (let y = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++) {
+    const i = (y * cv.width + x) * 4;
+    if (d[i + 3] <= 12) continue;
+    if (!knockout && !(d[i] < 245 || d[i + 1] < 245 || d[i + 2] < 245)) continue;
+    if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+  }
+  if (x1 < 0) return { x: 0, y: 0, w: cv.width, h: cv.height };
+  const pad = AUTO_TRIM_PAD;
+  x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(cv.width - 1, x1 + pad); y1 = Math.min(cv.height - 1, y1 + pad);
+  return { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+}
+function autoTrimCanvas(cv, knockout) {
+  try {
+    const b = contentBounds(cv, knockout);
+    if (b.x === 0 && b.y === 0 && b.w === cv.width && b.h === cv.height) return cv;
+    const out = document.createElement('canvas');
+    out.width = b.w; out.height = b.h;
+    out.getContext('2d').drawImage(cv, b.x, b.y, b.w, b.h, 0, 0, b.w, b.h);
+    out._crop = { srcW: cv.width, srcH: cv.height, x: b.x, y: b.y, w: b.w, h: b.h };
+    return out;
+  } catch (e) { state.tainted = true; return cv; }
+}
+
+/* Returns a canvas holding the (trimmed, optionally knocked-out, optionally recolored, optionally auto-trimmed) raster crop of an element. */
+function getPiece(elId, trim, knockout, thr, recolor, autoTrim) {
+  autoTrim = autoTrim !== false;
+  if (isGen(elId)) return getGenPiece(elId, trim, knockout, thr, recolor, autoTrim);
   const el = state.byId.get(elId);
   if (!el) return Promise.reject(new Error('Unknown element ' + elId));
   const t = trim || { t: 0, r: 0, b: 0, l: 0 };
-  const key = [elId, t.t, t.r, t.b, t.l, knockout ? 1 : 0, thr, recolorKey(recolor)].join('|');
+  const key = [elId, t.t, t.r, t.b, t.l, knockout ? 1 : 0, thr, recolorKey(recolor), autoTrim ? 'at' : 'raw'].join('|');
   if (state.pieceCache.has(key)) return state.pieceCache.get(key);
   const p = (async () => {
-    const img = await loadImage(el.sheet);
-    const c = cellRect(el, img);
+    const svg = el.format === 'svg' || isSvgPath(el.sheet);
+    const img = svg ? await loadSvgHiRes(el.sheet) : await loadImage(el.sheet);
+    const c = svg ? { sx: 0, sy: 0, sw: img.naturalWidth || img.width, sh: img.naturalHeight || img.height } : cellRect(el, img);
     const x = c.sx + c.sw * (t.l / 100), y = c.sy + c.sh * (t.t / 100);
     const w = Math.max(1, c.sw * (1 - (t.l + t.r) / 100)), h = Math.max(1, c.sh * (1 - (t.t + t.b) / 100));
     const cv = document.createElement('canvas');
@@ -1839,7 +3640,10 @@ function getPiece(elId, trim, knockout, thr, recolor) {
     ctx.drawImage(img, x, y, w, h, 0, 0, cv.width, cv.height);
     if (knockout) { try { knockoutWhite(ctx, cv.width, cv.height, thr); } catch (e) { state.tainted = true; } }
     if (recolor && recolor.enabled) { try { recolorTones(ctx, cv.width, cv.height, recolor.fill, recolor.stroke); } catch (e) { state.tainted = true; } }
-    return cv;
+    if (!autoTrim) { cv._crop = { srcW: cv.width, srcH: cv.height, x: 0, y: 0, w: cv.width, h: cv.height }; return cv; }
+    const out = autoTrimCanvas(cv, knockout);
+    if (!out._crop) out._crop = { srcW: cv.width, srcH: cv.height, x: 0, y: 0, w: cv.width, h: cv.height };
+    return out;
   })();
   state.pieceCache.set(key, p);
   return p;
@@ -1882,15 +3686,16 @@ function newGenId(name) {
   return id;
 }
 
-function getGenPiece(elId, trim, knockout, thr, recolor) {
+function getGenPiece(elId, trim, knockout, thr, recolor, autoTrim) {
+  autoTrim = autoTrim !== false;
   const item = gen.items.get(elId);
   if (!item) return Promise.reject(new Error('Unknown generated element ' + elId));
   const t = trim || { t: 0, r: 0, b: 0, l: 0 };
-  const key = [elId, t.t, t.r, t.b, t.l, knockout ? 1 : 0, thr, recolorKey(recolor)].join('|');
+  const key = [elId, t.t, t.r, t.b, t.l, knockout ? 1 : 0, thr, recolorKey(recolor), autoTrim ? 'at' : 'raw'].join('|');
   if (state.pieceCache.has(key)) return state.pieceCache.get(key);
   const p = (async () => {
-    const img = await dataUrlToImage(item.dataUrl);
-    const W = img.naturalWidth, H = img.naturalHeight;
+    const img = isSvgPath(item.dataUrl) ? await loadSvgHiRes(item.dataUrl) : await dataUrlToImage(item.dataUrl);
+    const W = img.naturalWidth || img.width, H = img.naturalHeight || img.height;
     const x = W * (t.l / 100), y = H * (t.t / 100);
     const w = Math.max(1, W * (1 - (t.l + t.r) / 100)), h = Math.max(1, H * (1 - (t.t + t.b) / 100));
     const cv = document.createElement('canvas');
@@ -1899,7 +3704,10 @@ function getGenPiece(elId, trim, knockout, thr, recolor) {
     ctx.drawImage(img, x, y, w, h, 0, 0, cv.width, cv.height);
     if (knockout) { try { knockoutWhite(ctx, cv.width, cv.height, thr); } catch (e) { state.tainted = true; } }
     if (recolor && recolor.enabled) { try { recolorTones(ctx, cv.width, cv.height, recolor.fill, recolor.stroke); } catch (e) { state.tainted = true; } }
-    return cv;
+    if (!autoTrim) { cv._crop = { srcW: cv.width, srcH: cv.height, x: 0, y: 0, w: cv.width, h: cv.height }; return cv; }
+    const out = autoTrimCanvas(cv, knockout);
+    if (!out._crop) out._crop = { srcW: cv.width, srcH: cv.height, x: 0, y: 0, w: cv.width, h: cv.height };
+    return out;
   })();
   state.pieceCache.set(key, p);
   return p;
@@ -1915,23 +3723,48 @@ function aspect() { const d = canvasDims(); return d.hIn / d.wIn; }
 
 const stage = $('stage');
 const sctx = stage.getContext('2d');
-let view = { pxPerW: 100, w: 100, h: 100, dpr: 1 };
 
+const PASTEBOARD_CSS = 56; // outer workspace margin (CSS px) around the preset artboard, so handles stay reachable
+let view = { pxPerW: 100, w: 100, h: 100, dpr: 1, pad: 56, artW: 100, artH: 100 };
+
+/* Pasteboard margin in device px: the base 56 CSS px, grown symmetrically if the selected
+   layer's resize / rotation handles would otherwise fall outside the stage. */
+function neededPad(dpr) {
+  const base = PASTEBOARD_CSS * dpr;
+  const l = selLayer();
+  if (!l || !l.visible || !l.piece || l.locked || !view.artW) return base;
+  const hp = handlePositions(l);
+  const m = 12 * dpr;
+  let need = base;
+  for (const p of hp.corners.concat([hp.rotate])) {
+    const ax = p.x - view.pad, ay = p.y - view.pad;
+    need = Math.max(need, -ax + m, ax - view.artW + m, -ay + m, ay - view.artH + m);
+  }
+  return need;
+}
 function layoutStage() {
   const wrap = $('stageWrap');
   const d = canvasDims();
   const a = d.hIn / d.wIn;
-  const availW = Math.max(100, wrap.clientWidth - 60), availH = Math.max(100, wrap.clientHeight - 60);
+  const pb = PASTEBOARD_CSS * 2;
+  const availW = Math.max(100, wrap.clientWidth - 48 - pb), availH = Math.max(100, wrap.clientHeight - 48 - pb);
   const fit = Math.min(availW, availH / a);
   const cssW = fit * state.zoom, cssH = cssW * a;
   const dpr = window.devicePixelRatio || 1;
-  stage.style.width = cssW + 'px'; stage.style.height = cssH + 'px';
-  stage.width = Math.round(cssW * dpr); stage.height = Math.round(cssH * dpr);
-  view = { pxPerW: stage.width, w: stage.width, h: stage.height, dpr, cssW, cssH };
+  const artW = Math.round(cssW * dpr), artH = Math.round(cssH * dpr);
+  const setPad = (pad) => {
+    stage.style.width = (cssW + 2 * pad / dpr) + 'px'; stage.style.height = (cssH + 2 * pad / dpr) + 'px';
+    stage.width = artW + 2 * Math.round(pad); stage.height = artH + 2 * Math.round(pad);
+    const px = Math.round(pad);
+    view = { pxPerW: artW, w: stage.width, h: stage.height, dpr, cssW, cssH, pad: px, artW, artH };
+  };
+  setPad(PASTEBOARD_CSS * dpr);
+  const want = neededPad(dpr);
+  if (want > view.pad + 0.5) setPad(want);
   render();
 }
-const toPx = (x, y) => ({ x: view.w / 2 + x * view.pxPerW, y: view.h / 2 - y * view.pxPerW });
-const toW = (px, py) => ({ x: (px - view.w / 2) / view.pxPerW, y: -(py - view.h / 2) / view.pxPerW });
+const toPx = (x, y) => ({ x: view.pad + view.artW / 2 + x * view.pxPerW, y: view.pad + view.artH / 2 - y * view.pxPerW });
+const toW = (px, py) => ({ x: (px - view.pad - view.artW / 2) / view.pxPerW, y: -(py - view.pad - view.artH / 2) / view.pxPerW });
 
 /* ---------------- layers ---------------- */
 let uid = 1;
@@ -1939,20 +3772,20 @@ function newLayer(elId) {
   const a = aspect();
   return { uid: uid++, elementId: elId, x: 0, y: 0, scale: Math.min(0.6, a * 0.6), rotation: 0,
     flipX: false, flipY: false, opacity: 1, knockout: true, knockoutThreshold: 235,
-    trim: { t: 0, r: 0, b: 0, l: 0 }, recolor: defaultRecolor(), visible: true, locked: false, piece: null };
+    trim: { t: 0, r: 0, b: 0, l: 0 }, autoTrim: true, recolor: defaultRecolor(), visible: true, locked: false, piece: null };
 }
 function selLayer() { return state.layers.find(l => l.uid === state.selected) || null; }
 
 async function refreshPiece(layer) {
-  try { layer.piece = await getPiece(layer.elementId, layer.trim, layer.knockout, layer.knockoutThreshold, layer.recolor); }
+  try { layer.piece = await getPiece(layer.elementId, layer.trim, layer.knockout, layer.knockoutThreshold, layer.recolor, layer.autoTrim !== false); }
   catch (e) { layer.piece = null; console.warn(e); }
   render();
 }
 
 function serializeLayer(l) {
-  return { elementId: l.elementId, x: r4(l.x), y: r4(l.y), scale: r4(l.scale), rotation: r4(l.rotation),
+  return { uid: l.uid, elementId: l.elementId, x: r4(l.x), y: r4(l.y), scale: r4(l.scale), rotation: r4(l.rotation),
     flipX: l.flipX, flipY: l.flipY, opacity: r4(l.opacity), knockout: l.knockout, knockoutThreshold: l.knockoutThreshold,
-    trim: { ...l.trim }, recolor: { ...(l.recolor || defaultRecolor()) }, visible: l.visible, locked: l.locked };
+    trim: { ...l.trim }, autoTrim: l.autoTrim !== false, recolor: { ...(l.recolor || defaultRecolor()) }, visible: l.visible, locked: l.locked };
 }
 function snapshot() {
   return JSON.stringify({ preset: state.preset, customW: state.customW, customH: state.customH, bg: state.bg,
@@ -1963,6 +3796,7 @@ async function restore(s) {
   state.preset = o.preset; state.customW = o.customW; state.customH = o.customH; state.bg = o.bg;
   state.layers = o.layers.map(d => Object.assign(newLayer(d.elementId), d, { trim: { ...d.trim }, recolor: normRecolor(d.recolor) }));
   state.selected = state.layers.some(l => l.uid === o.selected) ? o.selected : null;
+  for (const l of state.layers) if (l.uid >= uid) uid = l.uid + 1;
   syncToolbar();
   await Promise.all(state.layers.map(refreshPiece));
   layoutStage();
@@ -2124,14 +3958,36 @@ function drawSelection(l) {
   ctx.restore();
 }
 function render() {
-  const { w, h, dpr, pxPerW } = view;
+  const { w, h, dpr, pxPerW, pad, artW, artH } = view;
   sctx.setTransform(1, 0, 0, 1, 0, 0);
   sctx.clearRect(0, 0, w, h);
-  drawBackground(sctx, w, h, state.bg, pxPerW);
+  // pasteboard (workspace) — never part of the PNG export
+  sctx.fillStyle = '#23262c'; sctx.fillRect(0, 0, w, h);
+  sctx.save();
+  sctx.shadowColor = 'rgba(0,0,0,.55)'; sctx.shadowBlur = 18 * dpr; sctx.shadowOffsetY = 4 * dpr;
+  sctx.fillStyle = '#ffffff'; sctx.fillRect(pad, pad, artW, artH);
+  sctx.restore();
+  sctx.save();
+  sctx.translate(pad, pad);
+  drawBackground(sctx, artW, artH, state.bg, pxPerW);
+  sctx.restore();
+  // layers may spill onto the pasteboard while arranging; export clips to the artboard
   drawLayers(sctx, pxPerW, w, h);
-  drawGuides(sctx, w, h, pxPerW, state.guides, dpr);
+  sctx.save();
+  sctx.translate(pad, pad);
+  drawGuides(sctx, artW, artH, pxPerW, state.guides, dpr);
+  sctx.restore();
+  sctx.save();
+  sctx.strokeStyle = 'rgba(255,255,255,.28)'; sctx.lineWidth = Math.max(1, dpr);
+  sctx.strokeRect(pad - 0.5 * dpr, pad - 0.5 * dpr, artW + dpr, artH + dpr);
+  sctx.restore();
   const l = selLayer();
   if (l && l.visible) drawSelection(l);
+}
+/* Re-layout when the selection's handles need more pasteboard (cheap no-op otherwise). */
+function ensureHandlesVisible() {
+  const want = neededPad(view.dpr);
+  if (Math.abs(want - view.pad) > 0.5 && !(want < view.pad && view.pad === Math.round(PASTEBOARD_CSS * view.dpr))) layoutStage();
 }
 
 /* ---------------- pointer interaction ---------------- */
@@ -2189,8 +4045,9 @@ stage.addEventListener('pointermove', (e) => {
     l.rotation = ang;
   }
   render(); syncProps(); updateStatus();
+  queuePadCheck();
 });
-function endDrag() { if (drag) { drag = null; renderAll(); } }
+function endDrag() { if (drag) { drag = null; renderAll(); ensureHandlesVisible(); } }
 stage.addEventListener('pointerup', endDrag);
 stage.addEventListener('pointercancel', endDrag);
 
@@ -2211,6 +4068,165 @@ window.addEventListener('keydown', (e) => {
   const mv = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] }[e.key];
   if (mv) { e.preventDefault(); pushUndo(); l.x += mv[0]; l.y += mv[1]; renderAll(); }
 });
+
+
+/* ---------------- catalog triage (Regen / Delete) ---------------- */
+const TRIAGE_KEY = 'insignia_studio_triage_v1';
+const triageState = { items: {}, filter: false };
+function loadTriage() {
+  try {
+    const o = JSON.parse(localStorage.getItem(TRIAGE_KEY) || '{}');
+    triageState.items = {};
+    for (const [id, v] of Object.entries(o || {})) {
+      if (v && (v.status === 'regen' || v.status === 'delete')) triageState.items[id] = { status: v.status, note: typeof v.note === 'string' ? v.note : '' };
+    }
+  } catch (e) { triageState.items = {}; }
+}
+function saveTriage() { try { localStorage.setItem(TRIAGE_KEY, JSON.stringify(triageState.items)); } catch (e) { console.warn(e); } }
+function triageOf(id) { return triageState.items[id] || null; }
+function catalogNote(id) { return FLAGS[id] ? FLAGS[id].replace(/^Review:\s*/, '') : ''; }
+function setTriage(id, status) {
+  const cur = triageOf(id);
+  if (!status || (cur && cur.status === status)) delete triageState.items[id];
+  else {
+    const note = cur ? cur.note : '';
+    triageState.items[id] = { status, note };
+    if (!note && catalogNote(id)) triageState.items[id].note = catalogNote(id);
+  }
+  saveTriage();
+  refreshTriageViews();
+}
+function setTriageNote(id, note) {
+  const cur = triageOf(id); if (!cur) return;
+  cur.note = note; saveTriage(); updateTriageBar();
+}
+function triageCounts() {
+  let regen = 0, del = 0;
+  for (const v of Object.values(triageState.items)) { if (v.status === 'regen') regen++; else if (v.status === 'delete') del++; }
+  return { regen, del, total: regen + del };
+}
+function updateTriageBar() {
+  const c = triageCounts();
+  const b = $('triFilter');
+  b.textContent = 'Flagged (' + c.total + ')' + (c.total ? ' · ' + c.regen + ' regen · ' + c.del + ' delete' : '');
+  b.classList.toggle('on', triageState.filter);
+  $('triCopy').disabled = $('triExport').disabled = $('triClear').disabled = !c.total;
+}
+function refreshTriageViews() {
+  updateTriageBar();
+  renderLibrary();
+  renderGeneratedSection();
+  const l = selLayer();
+  const el = l ? state.byId.get(l.elementId) : null;
+  renderTriagePanel($('elemTriage'), el ? el.id : null);
+  if ($('traceDlg').open && trace.el) renderTriagePanel($('traceTriage'), trace.el.id);
+}
+/* Builds Regen / Delete toggles (+ badge and note when marked) into a host element. */
+function renderTriagePanel(host, id) {
+  if (!host) return;
+  if (host.contains(document.activeElement) && document.activeElement.classList.contains('triNote')) return; // don't clobber typing
+  host.innerHTML = '';
+  if (!id) return;
+  const cur = triageOf(id);
+  const row = document.createElement('div'); row.className = 'triBtns';
+  for (const st of ['regen', 'delete']) {
+    const b = document.createElement('button');
+    b.className = st + (cur && cur.status === st ? ' on' : '');
+    b.dataset.tri = st; b.dataset.id = id;
+    b.textContent = st === 'regen' ? '↻ Regen' : '✕ Delete';
+    b.title = (st === 'regen' ? 'Mark for regeneration' : 'Mark for deletion') + ' (click again to clear)';
+    b.onclick = () => setTriage(id, st);
+    row.appendChild(b);
+  }
+  host.appendChild(row);
+  if (cur) {
+    const badge = document.createElement('span');
+    badge.className = 'triBadge ' + cur.status;
+    badge.textContent = cur.status === 'regen' ? 'REGEN' : 'DELETE';
+    host.appendChild(badge);
+    const inp = document.createElement('input');
+    inp.type = 'text'; inp.className = 'triNote'; inp.placeholder = 'Note (e.g. flat top, wrong shape)';
+    inp.value = cur.note || '';
+    inp.oninput = () => setTriageNote(id, inp.value);
+    inp.onchange = () => setTriageNote(id, inp.value);
+    host.appendChild(inp);
+  }
+}
+function triageReviewText() {
+  const groups = { regen: [], delete: [] };
+  const order = state.elements.map(e => e.id).concat([...gen.items.keys()]);
+  const ids = Object.keys(triageState.items).sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  for (const id of ids) {
+    const t = triageState.items[id];
+    const el = state.byId.get(id);
+    let line = '- ' + id;
+    if (el) line += ' — ' + el.name + ' [' + (el.generated ? 'generated in studio' : el.sheet + ' · ' + el.cell.label) + ']';
+    else line += ' — (not in current catalog)';
+    if (t.note) line += ' — note: ' + t.note;
+    groups[t.status].push(line);
+  }
+  const out = ['Insignia library review list (' + new Date().toISOString().slice(0, 10) + ')'];
+  out.push('', 'REGEN:' + (groups.regen.length ? '' : ' (none)'), ...groups.regen);
+  out.push('', 'DELETE:' + (groups.delete.length ? '' : ' (none)'), ...groups.delete);
+  return out.join('\n');
+}
+async function copyText(txt) {
+  try { await navigator.clipboard.writeText(txt); return true; } catch (e) {}
+  const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove(); return ok;
+}
+
+/* ---- "+ Import File": local .svg / .png into the Session Library (stored in this browser only) ---- */
+function readFileAsDataUrl(file) {
+  return new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = () => reject(r.error); r.readAsDataURL(file); });
+}
+async function importLocalFiles(files) {
+  let ok = 0; const bad = [];
+  for (const file of files) {
+    const isSvg = /\.svg$/i.test(file.name) || file.type === 'image/svg+xml';
+    const isPng = /\.png$/i.test(file.name) || file.type === 'image/png';
+    if (!isSvg && !isPng) { bad.push(file.name); continue; }
+    try {
+      let dataUrl;
+      if (isSvg) {
+        const txt = await file.text();
+        if (txt.toLowerCase().indexOf('<' + 'svg') < 0) throw new Error('not svg');
+        const bytes = new TextEncoder().encode(txt); let bin = '';
+        for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+        dataUrl = 'data:image/svg+xml;base64,' + btoa(bin);
+        await loadSvgHiRes(dataUrl);
+      } else {
+        dataUrl = await readFileAsDataUrl(file);
+        await dataUrlToImage(dataUrl);
+      }
+      const base = file.name.replace(/\.(svg|png)$/i, '');
+      const item = { id: newGenId(base), name: base, category: 'shared-motifs', prompt: 'Imported file: ' + file.name, dataUrl, imported: true, format: isSvg ? 'svg' : 'png', created: new Date().toISOString() };
+      registerGenerated(item);
+      await idbPut(item);
+      ok++;
+    } catch (e) { bad.push(file.name); }
+  }
+  renderGeneratedSection();
+  flash('Imported ' + ok + ' file' + (ok === 1 ? '' : 's') + ' into the Session Library' + (bad.length ? ' · skipped: ' + bad.join(', ') : ''));
+}
+function bindImportFile() {
+  const inp = $('importFileInput');
+  $('btnImportFile').onclick = () => inp.click();
+  inp.onchange = async () => { const fs = [...inp.files]; inp.value = ''; if (fs.length) await importLocalFiles(fs); };
+}
+
+function bindTriage() {
+  loadTriage();
+  $('triFilter').onclick = () => { triageState.filter = !triageState.filter; updateTriageBar(); renderLibrary(); };
+  $('triCopy').onclick = async () => { const txt = triageReviewText(); const ok = await copyText(txt); flash(ok ? 'Review list copied to clipboard' : 'Copy failed — use Export JSON'); };
+  $('triExport').onclick = () => {
+    const items = Object.entries(triageState.items).map(([id, t]) => { const el = state.byId.get(id); return { id, status: t.status, note: t.note, name: el ? el.name : null, sheet: el ? el.sheet : null, cell: el ? el.cell.label : null }; });
+    download(new Blob([JSON.stringify({ schema: 'insignia-triage/v1', exported: new Date().toISOString(), items }, null, 2)], { type: 'application/json' }), 'insignia-triage.json');
+  };
+  $('triClear').onclick = () => { if (!confirm('Clear all Regen / Delete marks and their notes?')) return; triageState.items = {}; saveTriage(); triageState.filter = false; refreshTriageViews(); };
+  updateTriageBar();
+}
 
 /* ---------------- library panel ---------------- */
 function buildCatTabs() {
@@ -2246,8 +4262,8 @@ function alphaBounds(cv) {
   return { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
 }
 async function thumbCanvas(elId) {
-  const piece = await getPiece(elId, null, true, 235);
-  const bb = alphaBounds(piece);
+  const piece = await getPiece(elId, null, true, 235, null, true);
+  const bb = { x: 0, y: 0, w: piece.width, h: piece.height };
   const cv = document.createElement('canvas');
   const s = Math.min(220 / bb.w, 180 / bb.h, 1);
   cv.width = Math.max(1, Math.round(bb.w * s)); cv.height = Math.max(1, Math.round(bb.h * s));
@@ -2256,6 +4272,7 @@ async function thumbCanvas(elId) {
 }
 /* file:// fallback thumbnail: crop the sheet cell with CSS background positioning (no pixel reads). */
 async function spriteThumb(e) {
+  if (e.format === 'svg' || isSvgPath(e.sheet)) { const im = document.createElement('img'); im.src = e.sheet; im.style.maxWidth = '100%'; im.style.maxHeight = '100%'; return im; }
   const img = await loadImage(e.sheet);
   const c = cellRect(e, img);
   const box = 84, s = Math.min(120 / c.sw, box / c.sh);
@@ -2270,13 +4287,14 @@ async function spriteThumb(e) {
 
 async function renderLibrary() {
   const list = $('libList');
-  const items = state.elements.filter(e => (state.cat === 'all' || e.category === state.cat) && matches(e, state.query));
+  const items = state.elements.filter(e => (state.cat === 'all' || e.category === state.cat) && matches(e, state.query) && (!triageState.filter || !!triageOf(e.id)));
   $('libCount').textContent = '(' + items.length + ')';
   list.innerHTML = '';
   if (!items.length) { list.innerHTML = '<div class="muted">No elements match.</div>'; return; }
   for (const e of items) {
     const card = document.createElement('div');
-    card.className = 'card' + (FLAGS[e.id] ? ' flag' : '');
+    const tri = triageOf(e.id);
+    card.className = 'card' + (FLAGS[e.id] ? ' flag' : '') + (tri ? ' tri-' + tri.status : '');
     card.dataset.id = e.id;
     const th = document.createElement('div'); th.className = 'thumb'; th.title = 'Click to open in the Tracing Inspector';
     th.onclick = () => openTrace(e.id);
@@ -2284,6 +4302,9 @@ async function renderLibrary() {
     const id = document.createElement('div'); id.className = 'id'; id.textContent = e.id + ' · ' + e.cell.label;
     card.append(th, nm, id);
     if (FLAGS[e.id]) { const f = document.createElement('div'); f.className = 'flagnote'; f.textContent = '⚠ ' + FLAGS[e.id]; card.appendChild(f); }
+    const tp = document.createElement('div'); tp.className = 'triPanel'; tp.style.marginTop = '0';
+    renderTriagePanel(tp, e.id);
+    card.appendChild(tp);
     const acts = document.createElement('div'); acts.className = 'acts';
     const add = document.createElement('button'); add.className = 'primary addBtn'; add.textContent = '+ Add'; add.onclick = () => addElement(e.id);
     const tr = document.createElement('button'); tr.textContent = 'Trace'; tr.title = 'Open tracing inspector'; tr.onclick = () => openTrace(e.id);
@@ -2324,7 +4345,7 @@ function layerAction(act) {
   pushUndo();
   if (act === 'up' && i < state.layers.length - 1) { state.layers.splice(i, 1); state.layers.splice(i + 1, 0, l); }
   if (act === 'down' && i > 0) { state.layers.splice(i, 1); state.layers.splice(i - 1, 0, l); }
-  if (act === 'dup') { const c = Object.assign(newLayer(l.elementId), serializeLayer(l), { trim: { ...l.trim }, recolor: { ...(l.recolor || defaultRecolor()) }, piece: l.piece }); c.x += 0.05; c.y -= 0.05; state.layers.splice(i + 1, 0, c); state.selected = c.uid; }
+  if (act === 'dup') { const c = Object.assign(newLayer(l.elementId), serializeLayer(l), { trim: { ...l.trim }, recolor: { ...(l.recolor || defaultRecolor()) }, autoTrim: l.autoTrim !== false, piece: l.piece }); c.x += 0.05; c.y -= 0.05; state.layers.splice(i + 1, 0, c); state.selected = c.uid; }
   if (act === 'hide') l.visible = !l.visible;
   if (act === 'lock') l.locked = !l.locked;
   if (act === 'del') { state.layers.splice(i, 1); state.selected = null; }
@@ -2349,11 +4370,11 @@ function specHtml(el) {
 }
 function syncProps() {
   const l = selLayer();
-  const ids = ['pX', 'pY', 'pScale', 'pRot', 'pOpacity', 'pThr', 'pFlipX', 'pFlipY', 'pKnock', 'pTrimT', 'pTrimB', 'pTrimL', 'pTrimR', 'pFill', 'pStroke'];
+  const ids = ['pX', 'pY', 'pScale', 'pRot', 'pOpacity', 'pThr', 'pFlipX', 'pFlipY', 'pKnock', 'pAutoTrim', 'pSize', 'sizeMinus', 'sizePlus', 'size50', 'size100', 'pTrimT', 'pTrimB', 'pTrimL', 'pTrimR', 'pFill', 'pStroke'];
   for (const id of ids) $(id).disabled = !l;
   document.querySelectorAll('[data-align],[data-lact],#btnTraceSel,#finishPresets button').forEach(b => b.disabled = !l);
   syncFinishUI(l);
-  if (!l) { $('selInfo').textContent = 'Select a layer on the canvas or in the list.'; $('elemSpec').innerHTML = '<dd class="muted">—</dd>'; return; }
+  if (!l) { $('selInfo').textContent = 'Select a layer on the canvas or in the list.'; $('elemSpec').innerHTML = '<dd class="muted">—</dd>'; $('elemTriage').innerHTML = ''; return; }
   $('selInfo').innerHTML = '<span class="mono">' + esc(l.elementId) + '</span>' + (l.locked ? ' · 🔒 locked' : '');
   if (document.activeElement !== $('pX')) $('pX').value = r4(l.x);
   if (document.activeElement !== $('pY')) $('pY').value = r4(l.y);
@@ -2362,9 +4383,12 @@ function syncProps() {
   $('pOpacity').value = l.opacity;
   $('pThr').value = l.knockoutThreshold; $('pThrVal').textContent = l.knockoutThreshold;
   $('pFlipX').checked = l.flipX; $('pFlipY').checked = l.flipY; $('pKnock').checked = l.knockout;
+  $('pAutoTrim').checked = l.autoTrim !== false;
+  if (!sizeSliderDragging) $('pSize').value = clamp(l.scale, 0.05, 1.6);
   $('pTrimT').value = l.trim.t; $('pTrimB').value = l.trim.b; $('pTrimL').value = l.trim.l; $('pTrimR').value = l.trim.r;
   const el = state.byId.get(l.elementId);
   $('elemSpec').innerHTML = el ? specHtml(el) : '';
+  renderTriagePanel($('elemTriage'), el ? el.id : null);
 }
 let finishUIKey = null;
 function buildFinishUI(ctxKey, l) {
@@ -2428,6 +4452,31 @@ function bindFinishUI() {
   }
 }
 
+/* Size slider: live updates while dragging; one undo entry per gesture (recorded on pointer-up / change). */
+/* Size slider: live updates while dragging; one undo entry per gesture (recorded on pointer-up / change). */
+let sizeSliderDragging = false;
+function bindSizeSlider() {
+  const sl = $('pSize');
+  let pushed = false, changed = false;
+  const apply = (v) => {
+    const l = selLayer(); if (!l || l.locked) return;
+    if (!pushed) { pushUndo(); pushed = true; }
+    l.scale = Math.max(0.01, v); changed = true;
+    render(); syncProps(); updateStatus();
+    queuePadCheck();
+  };
+  sl.addEventListener('pointerdown', () => { pushed = false; changed = false; sizeSliderDragging = true; });
+  sl.addEventListener('input', () => apply(parseFloat(sl.value)));
+  const end = () => { pushed = false; sizeSliderDragging = false; if (changed) { changed = false; renderAll(); } };
+  sl.addEventListener('pointerup', end);
+  sl.addEventListener('change', end);
+  const setScale = (fn) => { const l = selLayer(); if (!l || l.locked) return; pushUndo(); l.scale = Math.max(0.01, fn(l.scale)); renderAll(); };
+  $('sizeMinus').onclick = () => setScale(v => Math.round((v - 0.05) * 100) / 100);
+  $('sizePlus').onclick = () => setScale(v => Math.round((v + 0.05) * 100) / 100);
+  $('size50').onclick = () => setScale(() => 0.5);
+  $('size100').onclick = () => setScale(() => 1);
+}
+
 function bindProps() {
   const num = (id, fn, refresh) => {
     $(id).addEventListener('change', async () => {
@@ -2455,6 +4504,8 @@ function bindProps() {
     l.knockoutThreshold = parseInt($('pThr').value, 10); $('pThrVal').textContent = l.knockoutThreshold;
     clearTimeout(thrTimer); thrTimer = setTimeout(() => refreshPiece(l).then(renderLayers), 60);
   });
+  $('pAutoTrim').addEventListener('change', async () => { const l = selLayer(); if (!l) return; pushUndo(); l.autoTrim = $('pAutoTrim').checked; await refreshPiece(l); renderAll(); });
+  bindSizeSlider();
   for (const [id, key] of [['pFlipX', 'flipX'], ['pFlipY', 'flipY'], ['pKnock', 'knockout']]) {
     $(id).addEventListener('change', async () => { const l = selLayer(); if (!l) return; pushUndo(); l[key] = $(id).checked; if (key === 'knockout') await refreshPiece(l); renderAll(); });
   }
@@ -2495,7 +4546,9 @@ function updateStatus() {
   const l = selLayer();
   $('stSel').textContent = l ? l.elementId + '  x=' + r4(l.x) + 'W  y=' + r4(l.y) + 'W  scale=' + r4(l.scale) + 'W  rot=' + (Math.round(l.rotation * 10) / 10) + '°' : 'No layer selected';
 }
-function renderAll() { render(); renderLayers(); syncProps(); renderCanvasSpec(); updateStatus(); updateUndoButtons(); }
+function renderAll() { render(); renderLayers(); syncProps(); renderCanvasSpec(); updateStatus(); updateUndoButtons(); ensureHandlesVisible(); }
+let padCheckQueued = false;
+function queuePadCheck() { if (padCheckQueued) return; padCheckQueued = true; requestAnimationFrame(() => { padCheckQueued = false; if (!drag) ensureHandlesVisible(); }); }
 
 /* ---------------- toolbar ---------------- */
 function syncToolbar() {
@@ -2524,6 +4577,7 @@ function buildToolbar() {
   $('btnUndo').onclick = undo; $('btnRedo').onclick = redo;
   $('btnClear').onclick = () => { if (!state.layers.length) return; if (confirm('Clear all layers from the canvas?')) { pushUndo(); state.layers = []; state.selected = null; renderAll(); } };
   $('btnExportPng').onclick = exportPng;
+  $('btnExportSvg').onclick = exportSvg;
   $('btnExportJson').onclick = exportJson;
   $('btnImportJson').onclick = () => $('importFile').click();
   $('importFile').onchange = importJson;
@@ -2545,6 +4599,133 @@ function exportCanvas(dpi, withGuides) {
   if (withGuides) drawGuides(ctx, W, H, W, state.guides, Math.max(1, dpi / 150));
   return cv;
 }
+
+/* ---------------- Export SVG ----------------
+   Artboard-sized standalone SVG. Imported/uploaded SVG layers are kept as real vector markup
+   (Sergio's own files, never generated); raster layers are embedded as processed PNG <image>s. */
+const svgTextCache = new Map();
+function decodeSvgDataUrl(u) {
+  const comma = u.indexOf(','), meta = u.slice(0, comma), body = u.slice(comma + 1);
+  return /;base64/i.test(meta) ? new TextDecoder().decode(Uint8Array.from(atob(body), c => c.charCodeAt(0))) : decodeURIComponent(body);
+}
+async function svgSourceText(l) {
+  if (isGen(l.elementId)) {
+    const item = gen.items.get(l.elementId);
+    return item && isSvgPath(item.dataUrl) ? decodeSvgDataUrl(item.dataUrl) : null;
+  }
+  const el = state.byId.get(l.elementId);
+  if (!el || !(el.format === 'svg' || isSvgPath(el.sheet))) return null;
+  if (!svgTextCache.has(el.sheet)) {
+    svgTextCache.set(el.sheet, fetch(el.sheet).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).catch(e => { svgTextCache.delete(el.sheet); throw e; }));
+  }
+  return svgTextCache.get(el.sheet);
+}
+function xmlEscapeAttr(v) { return String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+function prefixSvgIds(root, prefix) {
+  const map = new Map();
+  root.querySelectorAll('[id]').forEach(n => { const old = n.getAttribute('id'); const nu = prefix + old; map.set(old, nu); n.setAttribute('id', nu); });
+  if (!map.size) return;
+  const fixUrl = v => v.replace(/url\(\s*(['"]?)#([^'")\s]+)\1\s*\)/g, (m, q, id) => map.has(id) ? 'url(' + q + '#' + map.get(id) + q + ')' : m);
+  root.querySelectorAll('*').forEach(n => {
+    for (const a of [...n.attributes]) {
+      let v = a.value;
+      if ((a.localName === 'href') && v.startsWith('#') && map.has(v.slice(1))) v = '#' + map.get(v.slice(1));
+      else if (v.includes('url(')) v = fixUrl(v);
+      if (v !== a.value) n.setAttribute(a.name, v);
+    }
+    if (n.localName === 'style' && n.textContent.includes('url(')) n.textContent = fixUrl(n.textContent);
+  });
+}
+const SVG_SHAPE_SEL = 'path,rect,circle,ellipse,polygon,polyline,line,text,tspan,g,use';
+function recolorSvgMarkup(root, fill, stroke) {
+  const setProp = (n, prop, val) => {
+    if (n.hasAttribute(prop) && n.getAttribute(prop).trim() === 'none') return;
+    const st = n.getAttribute('style');
+    if (st && new RegExp('(^|;)\\s*' + prop + '\\s*:\\s*none').test(st)) return;
+    if (st) n.setAttribute('style', st.replace(new RegExp('(^|;)\\s*' + prop + '\\s*:[^;]*', 'g'), '$1'));
+    n.setAttribute(prop, val);
+  };
+  // root-level presentation defaults (e.g. <g fill="none" stroke="...">) are handled on the group itself
+  root.querySelectorAll(SVG_SHAPE_SEL).forEach(n => {
+    if (n.closest('clipPath,mask,marker')) return;
+    const hadFill = n.hasAttribute('fill') || /fill\s*:/.test(n.getAttribute('style') || '');
+    const hadStroke = n.hasAttribute('stroke') || /stroke\s*:/.test(n.getAttribute('style') || '');
+    if (n.localName === 'g' || n.localName === 'svg') { if (hadFill) setProp(n, 'fill', fill); if (hadStroke) setProp(n, 'stroke', stroke); return; }
+    setProp(n, 'fill', fill);           // default fill is black (visible) unless 'none'
+    if (hadStroke) setProp(n, 'stroke', stroke);
+  });
+}
+function svgViewBox(root) {
+  const num = v => { const m = /^\s*([0-9.+-eE]+)\s*(px)?\s*$/.exec(v || ''); return m ? parseFloat(m[1]) : 0; };
+  const vb = (root.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number);
+  if (vb.length === 4 && vb[2] > 0 && vb[3] > 0) return { x: vb[0], y: vb[1], w: vb[2], h: vb[3] };
+  const w = num(root.getAttribute('width')) || 512, h = num(root.getAttribute('height')) || 512;
+  return { x: 0, y: 0, w, h };
+}
+const f3 = v => (Math.round(v * 1000) / 1000).toString();
+async function buildSvgExport() {
+  const d = canvasDims();
+  const U = 100; // viewBox units per inch
+  const VW = d.wIn * U, VH = d.hIn * U;
+  const parts = [];
+  parts.push('<?xml version="1.0" encoding="UTF-8" standalone="no"?>');
+  parts.push('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="' + (+d.wIn.toFixed(4)) + 'in" height="' + (+d.hIn.toFixed(4)) + 'in" viewBox="0 0 ' + f3(VW) + ' ' + f3(VH) + '">');
+  parts.push('  <title>Insignia assembly \u00b7 ' + xmlEscapeAttr(d.p.name) + '</title>');
+  parts.push('  <desc>Commemorative / design assembly exported from the Insignia Assembly Studio. Imported SVG layers are preserved as vector paths; raster layers are embedded as PNG images.</desc>');
+  if (state.bg !== 'checker') parts.push('  <rect x="0" y="0" width="' + f3(VW) + '" height="' + f3(VH) + '" fill="' + (BACKGROUNDS[state.bg] || '#FFFFFF') + '"/>');
+  let idx = 0;
+  for (const l of state.layers) {
+    if (!l.visible || !l.piece) continue;
+    const i = idx++;
+    const lw = l.scale * VW, lh = lw * l.piece.height / l.piece.width;
+    const cx = VW / 2 + l.x * VW, cy = VH / 2 - l.y * VW;
+    const tf = 'translate(' + f3(cx) + ' ' + f3(cy) + ')' + (l.rotation ? ' rotate(' + f3(l.rotation) + ')' : '') + ((l.flipX || l.flipY) ? ' scale(' + (l.flipX ? -1 : 1) + ' ' + (l.flipY ? -1 : 1) + ')' : '');
+    const op = l.opacity < 1 ? ' opacity="' + f3(l.opacity) + '"' : '';
+    let src = null;
+    try { src = await svgSourceText(l); } catch (e) { src = null; }
+    if (src) {
+      const doc = new DOMParser().parseFromString(src, 'image/svg+xml');
+      const root = doc.documentElement;
+      if (root && root.localName === 'svg' && !doc.querySelector('parsererror')) {
+        root.querySelectorAll('script,foreignObject').forEach(n => n.remove());
+        prefixSvgIds(root, 'l' + i + '_');
+        const rc = l.recolor;
+        if (rc && rc.enabled) recolorSvgMarkup(root, rc.fill, rc.stroke);
+        const vb = svgViewBox(root);
+        const t = l.trim || { t: 0, r: 0, b: 0, l: 0 };
+        const mx = vb.x + vb.w * (t.l / 100), my = vb.y + vb.h * (t.t / 100);
+        const mw = vb.w * (1 - (t.l + t.r) / 100), mh = vb.h * (1 - (t.t + t.b) / 100);
+        const cr = l.piece._crop || { srcW: l.piece.width, srcH: l.piece.height, x: 0, y: 0, w: l.piece.width, h: l.piece.height };
+        const vx = mx + mw * cr.x / cr.srcW, vy = my + mh * cr.y / cr.srcH;
+        const vw = mw * cr.w / cr.srcW, vh = mh * cr.h / cr.srcH;
+        // carry root presentation attributes (fill/stroke defaults) onto an inner group
+        const rootAttrs = [...root.attributes].filter(a => !/^(xmlns|xmlns:.*|width|height|viewBox|version|x|y|id|style)$/.test(a.name) || a.name === 'style')
+          .map(a => ' ' + a.name + '="' + xmlEscapeAttr(a.value) + '"').join('');
+        const inner = [...root.childNodes].map(n => new XMLSerializer().serializeToString(n)).join('');
+        parts.push('  <g id="layer' + i + '" data-element="' + xmlEscapeAttr(l.elementId) + '" transform="' + tf + '"' + op + '>');
+        parts.push('    <svg x="' + f3(-lw / 2) + '" y="' + f3(-lh / 2) + '" width="' + f3(lw) + '" height="' + f3(lh) + '" viewBox="' + f3(vx) + ' ' + f3(vy) + ' ' + f3(vw) + ' ' + f3(vh) + '" overflow="hidden"' + (root.getAttribute('preserveAspectRatio') ? ' preserveAspectRatio="' + xmlEscapeAttr(root.getAttribute('preserveAspectRatio')) + '"' : '') + '>');
+        parts.push('      <g' + rootAttrs + '>' + inner + '</g>');
+        parts.push('    </svg>');
+        parts.push('  </g>');
+        continue;
+      }
+    }
+    const href = l.piece.toDataURL('image/png');
+    parts.push('  <g id="layer' + i + '" data-element="' + xmlEscapeAttr(l.elementId) + '" transform="' + tf + '"' + op + '>');
+    parts.push('    <image x="' + f3(-lw / 2) + '" y="' + f3(-lh / 2) + '" width="' + f3(lw) + '" height="' + f3(lh) + '" preserveAspectRatio="none" href="' + href + '" xlink:href="' + href + '"/>');
+    parts.push('  </g>');
+  }
+  parts.push('</svg>');
+  return parts.join('\n') + '\n';
+}
+async function exportSvg() {
+  try {
+    const txt = await buildSvgExport();
+    download(new Blob([txt], { type: 'image/svg+xml' }), 'insignia-assembly.svg');
+    flash('Exported SVG ' + canvasDims().wIn + '" \u00d7 ' + canvasDims().hIn + '"');
+  } catch (e) { alert('SVG export failed: ' + e.message); }
+}
+
 function exportPng() {
   const dpi = parseInt($('dpi').value, 10) || 300;
   const cv = exportCanvas(dpi, $('expGuides').checked);
@@ -2559,7 +4740,7 @@ function recipe() {
     library: 'sergioSHKLR/insignia-library',
     preset: state.preset,
     canvas: { width_in: d.wIn, height_in: d.hIn, unit: 'W', W_in: d.wIn, height_W: r4(d.hIn / d.wIn), origin: 'center; +x right, +y up', background: state.bg },
-    coordinates: 'Layer x,y = piece centre in W from canvas centre; scale = piece width in W (cell crop incl. trim); rotation degrees clockwise.',
+    coordinates: 'Layer x,y = piece centre in W from canvas centre; scale = piece width in W (auto-trimmed artwork bounds when autoTrim is true, otherwise cell crop incl. trim); rotation degrees clockwise.',
     layers: state.layers.map((l, i) => Object.assign({ zIndex: i }, serializeLayer(l))),
   };
   const used = [...new Set(state.layers.map(l => l.elementId).filter(isGen))];
@@ -2593,6 +4774,7 @@ async function loadRecipeObject(o) {
       flipX: !!d.flipX, flipY: !!d.flipY, opacity: d.opacity == null ? 1 : +d.opacity,
       knockout: d.knockout == null ? true : !!d.knockout, knockoutThreshold: d.knockoutThreshold || 235,
       trim: Object.assign({ t: 0, r: 0, b: 0, l: 0 }, d.trim || {}),
+      autoTrim: d.autoTrim == null ? false : !!d.autoTrim,
       recolor: normRecolor(d.recolor),
       visible: d.visible !== false, locked: !!d.locked,
     });
@@ -2649,7 +4831,8 @@ async function openTrace(elId) {
   trace.el = el; trace.zoom = 1; trace.panX = 0; trace.panY = 0;
   $('tZoom').value = 1;
   let img, c;
-  if (el.generated) { img = await dataUrlToImage(gen.items.get(elId).dataUrl); c = { sx: 0, sy: 0, sw: img.naturalWidth, sh: img.naturalHeight }; }
+  if (el.generated) { const du = gen.items.get(elId).dataUrl; img = isSvgPath(du) ? await loadSvgHiRes(du) : await dataUrlToImage(du); c = { sx: 0, sy: 0, sw: img.naturalWidth || img.width, sh: img.naturalHeight || img.height }; }
+  else if (el.format === 'svg' || isSvgPath(el.sheet)) { img = await loadSvgHiRes(el.sheet); c = { sx: 0, sy: 0, sw: img.naturalWidth || img.width, sh: img.naturalHeight || img.height }; }
   else { img = await loadImage(el.sheet); c = cellRect(el, img); }
   const cv = $('traceImg');
   cv.width = Math.round(c.sw); cv.height = Math.round(c.sh);
@@ -2657,6 +4840,7 @@ async function openTrace(elId) {
   $('traceOv').width = cv.width; $('traceOv').height = cv.height;
   $('traceTitle').textContent = 'Tracing Inspector · ' + el.name;
   $('traceSpec').innerHTML = specHtml(el);
+  renderTriagePanel($('traceTriage'), el.id);
   $('traceFull').href = el.generated ? gen.items.get(elId).dataUrl : el.sheet;
   $('traceCell').href = cv.toDataURL('image/png');
   $('traceCell').download = el.id.replace(/[^a-z0-9.\-]+/gi, '_') + '-' + el.cell.label + '.png';
@@ -3093,7 +5277,11 @@ function renderGeneratedSection() {
     const img = document.createElement('img'); img.src = item.dataUrl; img.alt = item.name; img.style.maxWidth = '100%'; img.style.maxHeight = '100%';
     th.appendChild(img);
     const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = item.name;
-    const id = document.createElement('div'); id.className = 'id'; id.textContent = item.id;
+    const id = document.createElement('div'); id.className = 'id'; id.textContent = item.id + (item.imported ? ' · imported file' : '');
+    const gtri = triageOf(item.id); if (gtri) card.classList.add('tri-' + gtri.status);
+    const gtp = document.createElement('div'); gtp.className = 'triPanel'; gtp.style.marginTop = '0';
+    renderTriagePanel(gtp, item.id);
+    card.append(id, gtp);
     const acts = document.createElement('div'); acts.className = 'acts';
     const add = document.createElement('button'); add.className = 'primary addBtn'; add.textContent = '+ Add'; add.onclick = () => addElement(item.id);
     const dl = document.createElement('button'); dl.textContent = 'PNG'; dl.title = 'Download PNG'; dl.onclick = () => downloadDataUrl(item.dataUrl, slugify(item.name) + '.png');
@@ -3154,7 +5342,7 @@ async function init() {
   $('btnSheets').onclick = () => { renderSheets(); $('sheetsDlg').showModal(); };
   $('btnSpecs').onclick = openSpecs;
   $('search').oninput = () => { state.query = $('search').value.trim(); renderLibrary(); };
-  buildToolbar(); bindProps(); bindFinishUI(); bindTrace(); bindSpecs(); bindGenerate();
+  buildToolbar(); bindProps(); bindFinishUI(); bindTriage(); bindImportFile(); bindTrace(); bindSpecs(); bindGenerate();
   try { state.catalog = await loadCatalog(); }
   catch (e) { banner('Could not load catalog.json: ' + esc(e.message)); return; }
   state.elements = state.catalog.elements || [];
@@ -3166,7 +5354,7 @@ async function init() {
   syncToolbar(); layoutStage();
   await renderLibrary();
   renderAll();
-  window.__studio = { state, addElement, recipe, loadRecipeObject, exportCanvas, getPiece, openTrace };
+  window.__studio = { state, addElement, recipe, loadRecipeObject, exportCanvas, getPiece, openTrace, buildSvgExport };
 }
 init();
 </script>

@@ -20,7 +20,8 @@
     "shoulder-patches": "Enlisted chevrons, rockers, stripes and cavity inserts",
     "collar-devices": "Officer, warrant and enlisted collar/rank devices",
     "ribbon-devices": "Ribbon attachment devices",
-    "medal-obverses": "Medal planchets and eagle obverse references (crops of shared-motif sheets)"
+    "medal-obverses": "Medal planchets and eagle obverse references (crops of shared-motif sheets)",
+    "imported-svgs": "Rank insignia SVGs imported from Sergio's nametag repository (sergioSHKLR/nametag)"
   },
   "modular_contracts": {
     "house.eagle": {
@@ -1168,6 +1169,1686 @@
       },
       "uses": "SSI / plaque frame",
       "status": "rendered_for_tracing"
+    },
+    {
+      "id": "nametag.usa.e-2",
+      "name": "U.S. Army E-2 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_e-2.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army E-2 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.e-3",
+      "name": "U.S. Army E-3 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_e-3.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army E-3 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.e-4",
+      "name": "U.S. Army E-4 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_e-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army E-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.e-5",
+      "name": "U.S. Army E-5 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_e-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army E-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.e-6",
+      "name": "U.S. Army E-6 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_e-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army E-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.e-7",
+      "name": "U.S. Army E-7 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_e-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army E-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.e-8",
+      "name": "U.S. Army E-8 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_e-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army E-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.e-9",
+      "name": "U.S. Army E-9 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_e-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army E-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.o-1",
+      "name": "U.S. Army O-1 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_o-1.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army O-1 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.o-10",
+      "name": "U.S. Army O-10 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_o-10.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army O-10 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.o-2",
+      "name": "U.S. Army O-2 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_o-2.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army O-2 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.o-3",
+      "name": "U.S. Army O-3 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_o-3.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army O-3 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.o-4",
+      "name": "U.S. Army O-4 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_o-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army O-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.o-5",
+      "name": "U.S. Army O-5 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_o-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army O-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.o-6",
+      "name": "U.S. Army O-6 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_o-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army O-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.o-7",
+      "name": "U.S. Army O-7 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_o-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army O-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.o-8",
+      "name": "U.S. Army O-8 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_o-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army O-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usa.o-9",
+      "name": "U.S. Army O-9 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usa_o-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Army O-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.e-2",
+      "name": "U.S. Air Force E-2 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_e-2.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force E-2 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.e-3",
+      "name": "U.S. Air Force E-3 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_e-3.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force E-3 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.e-4",
+      "name": "U.S. Air Force E-4 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_e-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force E-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.e-5",
+      "name": "U.S. Air Force E-5 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_e-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force E-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.e-6",
+      "name": "U.S. Air Force E-6 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_e-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force E-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.e-7",
+      "name": "U.S. Air Force E-7 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_e-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force E-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.e-8",
+      "name": "U.S. Air Force E-8 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_e-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force E-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.e-9",
+      "name": "U.S. Air Force E-9 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_e-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force E-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.o-1",
+      "name": "U.S. Air Force O-1 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_o-1.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force O-1 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.o-10",
+      "name": "U.S. Air Force O-10 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_o-10.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force O-10 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.o-2",
+      "name": "U.S. Air Force O-2 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_o-2.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force O-2 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.o-3",
+      "name": "U.S. Air Force O-3 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_o-3.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force O-3 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.o-4",
+      "name": "U.S. Air Force O-4 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_o-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force O-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.o-5",
+      "name": "U.S. Air Force O-5 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_o-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force O-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.o-6",
+      "name": "U.S. Air Force O-6 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_o-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force O-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.o-7",
+      "name": "U.S. Air Force O-7 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_o-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force O-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.o-8",
+      "name": "U.S. Air Force O-8 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_o-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force O-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usaf.o-9",
+      "name": "U.S. Air Force O-9 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usaf_o-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Air Force O-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.e-4",
+      "name": "U.S. Coast Guard E-4 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_e-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard E-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.e-5",
+      "name": "U.S. Coast Guard E-5 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_e-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard E-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.e-6",
+      "name": "U.S. Coast Guard E-6 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_e-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard E-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.e-7",
+      "name": "U.S. Coast Guard E-7 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_e-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard E-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.e-8",
+      "name": "U.S. Coast Guard E-8 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_e-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard E-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.e-9",
+      "name": "U.S. Coast Guard E-9 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_e-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard E-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.o-1",
+      "name": "U.S. Coast Guard O-1 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_o-1.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard O-1 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.o-10",
+      "name": "U.S. Coast Guard O-10 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_o-10.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard O-10 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.o-2",
+      "name": "U.S. Coast Guard O-2 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_o-2.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard O-2 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.o-3",
+      "name": "U.S. Coast Guard O-3 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_o-3.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard O-3 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.o-4",
+      "name": "U.S. Coast Guard O-4 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_o-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard O-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.o-5",
+      "name": "U.S. Coast Guard O-5 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_o-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard O-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.o-6",
+      "name": "U.S. Coast Guard O-6 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_o-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard O-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.o-7",
+      "name": "U.S. Coast Guard O-7 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_o-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard O-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.o-8",
+      "name": "U.S. Coast Guard O-8 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_o-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard O-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.uscg.o-9",
+      "name": "U.S. Coast Guard O-9 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/uscg_o-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Coast Guard O-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.e-2",
+      "name": "U.S. Marine Corps E-2 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_e-2.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps E-2 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.e-3",
+      "name": "U.S. Marine Corps E-3 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_e-3.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps E-3 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.e-4",
+      "name": "U.S. Marine Corps E-4 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_e-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps E-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.e-5",
+      "name": "U.S. Marine Corps E-5 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_e-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps E-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.e-6",
+      "name": "U.S. Marine Corps E-6 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_e-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps E-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.e-7",
+      "name": "U.S. Marine Corps E-7 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_e-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps E-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.e-8",
+      "name": "U.S. Marine Corps E-8 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_e-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps E-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.e-9",
+      "name": "U.S. Marine Corps E-9 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_e-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps E-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.o-1",
+      "name": "U.S. Marine Corps O-1 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_o-1.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps O-1 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.o-10",
+      "name": "U.S. Marine Corps O-10 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_o-10.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps O-10 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.o-2",
+      "name": "U.S. Marine Corps O-2 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_o-2.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps O-2 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.o-3",
+      "name": "U.S. Marine Corps O-3 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_o-3.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps O-3 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.o-4",
+      "name": "U.S. Marine Corps O-4 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_o-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps O-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.o-5",
+      "name": "U.S. Marine Corps O-5 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_o-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps O-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.o-6",
+      "name": "U.S. Marine Corps O-6 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_o-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps O-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.o-7",
+      "name": "U.S. Marine Corps O-7 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_o-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps O-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.o-8",
+      "name": "U.S. Marine Corps O-8 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_o-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps O-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usmc.o-9",
+      "name": "U.S. Marine Corps O-9 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usmc_o-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Marine Corps O-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.e-4",
+      "name": "U.S. Navy E-4 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_e-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy E-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.e-5",
+      "name": "U.S. Navy E-5 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_e-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy E-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.e-6",
+      "name": "U.S. Navy E-6 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_e-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy E-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.e-7",
+      "name": "U.S. Navy E-7 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_e-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy E-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.e-8",
+      "name": "U.S. Navy E-8 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_e-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy E-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.e-9",
+      "name": "U.S. Navy E-9 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_e-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy E-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.o-1",
+      "name": "U.S. Navy O-1 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_o-1.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy O-1 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.o-10",
+      "name": "U.S. Navy O-10 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_o-10.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy O-10 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.o-2",
+      "name": "U.S. Navy O-2 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_o-2.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy O-2 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.o-3",
+      "name": "U.S. Navy O-3 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_o-3.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy O-3 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.o-4",
+      "name": "U.S. Navy O-4 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_o-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy O-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.o-5",
+      "name": "U.S. Navy O-5 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_o-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy O-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.o-6",
+      "name": "U.S. Navy O-6 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_o-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy O-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.o-7",
+      "name": "U.S. Navy O-7 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_o-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy O-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.o-8",
+      "name": "U.S. Navy O-8 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_o-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy O-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.usn.o-9",
+      "name": "U.S. Navy O-9 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/usn_o-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Navy O-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.e-1",
+      "name": "U.S. Space Force E-1 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_e-1.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force E-1 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.e-2",
+      "name": "U.S. Space Force E-2 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_e-2.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force E-2 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.e-3",
+      "name": "U.S. Space Force E-3 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_e-3.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force E-3 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.e-4",
+      "name": "U.S. Space Force E-4 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_e-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force E-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.e-5",
+      "name": "U.S. Space Force E-5 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_e-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force E-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.e-6",
+      "name": "U.S. Space Force E-6 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_e-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force E-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.e-7",
+      "name": "U.S. Space Force E-7 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_e-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force E-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.e-8",
+      "name": "U.S. Space Force E-8 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_e-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force E-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.e-9",
+      "name": "U.S. Space Force E-9 enlisted rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_e-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force E-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.o-1",
+      "name": "U.S. Space Force O-1 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_o-1.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force O-1 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.o-10",
+      "name": "U.S. Space Force O-10 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_o-10.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force O-10 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.o-2",
+      "name": "U.S. Space Force O-2 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_o-2.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force O-2 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.o-3",
+      "name": "U.S. Space Force O-3 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_o-3.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force O-3 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.o-4",
+      "name": "U.S. Space Force O-4 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_o-4.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force O-4 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.o-5",
+      "name": "U.S. Space Force O-5 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_o-5.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force O-5 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.o-6",
+      "name": "U.S. Space Force O-6 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_o-6.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force O-6 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.o-7",
+      "name": "U.S. Space Force O-7 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_o-7.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force O-7 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.o-8",
+      "name": "U.S. Space Force O-8 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_o-8.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force O-8 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
+    },
+    {
+      "id": "nametag.ussf.o-9",
+      "name": "U.S. Space Force O-9 officer rank insignia (nametag SVG)",
+      "category": "imported-svgs",
+      "sheet": "imported-svgs/ussf_o-9.svg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "svg"
+      },
+      "grid": "1x1",
+      "format": "svg",
+      "source": "sergioSHKLR/nametag",
+      "uses": "U.S. Space Force O-9 rank insignia, imported from the nametag repo",
+      "status": "imported_svg"
     }
   ],
   "notes": [
