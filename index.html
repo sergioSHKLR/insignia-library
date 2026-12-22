@@ -1,0 +1,2883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insignia Library · Canvas Assembly Studio</title>
+<style>
+:root{
+  --bg:#15171b; --panel:#1d2026; --panel2:#242830; --line:#343a45; --txt:#e8e6e1; --muted:#9aa1ad;
+  --gold:#C9A449; --ink:#1B150A; --accent:#d8b25a;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--txt);font:13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:4px 8px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+button.on{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}
+button.primary{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}
+select,input[type=number],input[type=search],input[type=text]{background:#111317;border:1px solid var(--line);border-radius:5px;padding:3px 6px}
+input[type=range]{accent-color:var(--gold)}
+a{color:var(--accent)}
+header{display:flex;align-items:center;gap:14px;padding:8px 14px;border-bottom:1px solid var(--line);background:#111317;flex:none}
+header h1{font-size:15px;margin:0;letter-spacing:.02em}
+header h1 span{color:var(--gold)}
+header .sub{color:var(--muted);font-size:12px}
+.spacer{flex:1}
+header .tokens{display:flex;gap:6px;align-items:center;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #555;vertical-align:-2px}
+#banner{display:none;padding:10px 14px;background:#4a2a1f;border-bottom:1px solid #7a4433}
+#banner.show{display:block}
+#toolbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:6px 12px;border-bottom:1px solid var(--line);background:var(--panel);flex:none}
+.tb{display:flex;gap:5px;align-items:center}
+.tb label{color:var(--muted);font-size:12px}
+.sep{width:1px;height:22px;background:var(--line)}
+main{flex:1;display:grid;grid-template-columns:300px 1fr 320px;min-height:0}
+aside{background:var(--panel);min-height:0;display:flex;flex-direction:column}
+#left{border-right:1px solid var(--line)}
+#right{border-left:1px solid var(--line)}
+.pane-h{padding:8px 10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:7px}
+.pane-h h2,.rsec h2{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.row{display:flex;gap:6px;align-items:center}
+.row input[type=search]{flex:1;min-width:0}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs button{font-size:11px;padding:3px 7px}
+.tabs .cnt{opacity:.7;margin-left:3px;font-family:var(--mono)}
+#libList{overflow:auto;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:6px;display:flex;flex-direction:column;gap:4px}
+.card.flag{border-color:#a8762c}
+.thumb{background:#fff;border-radius:4px;height:92px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;padding:3px}
+.thumb canvas{max-width:100%;max-height:100%}
+.card .nm{font-size:11.5px;line-height:1.25;min-height:28px}
+.card .id{font-family:var(--mono);font-size:10px;color:var(--muted);word-break:break-all}
+.card .acts{display:flex;gap:4px}
+.card .acts button{flex:1;font-size:11px;padding:2px 4px}
+.flagnote{font-size:10.5px;color:#f0c36b}
+#center{display:flex;flex-direction:column;min-height:0;min-width:0;background:
+  linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/24px 24px,
+  linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/24px 24px,#181a1f}
+#stageWrap{flex:1;overflow:auto;display:flex;align-items:safe center;justify-content:safe center;padding:24px;min-height:0}
+#stage{box-shadow:0 10px 40px rgba(0,0,0,.55);touch-action:none;display:block;flex:none}
+#status{flex:none;border-top:1px solid var(--line);background:var(--panel);padding:4px 12px;color:var(--muted);font-size:11.5px;display:flex;gap:16px;font-family:var(--mono)}
+.rsec{border-bottom:1px solid var(--line);padding:8px 10px}
+.rsec h2{margin-bottom:6px;display:flex;justify-content:space-between}
+#layerList{list-style:none;margin:0;padding:0;max-height:230px;overflow:auto;display:flex;flex-direction:column;gap:3px}
+#layerList li{display:flex;gap:6px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:3px 5px;cursor:pointer}
+#layerList li.sel{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+#layerList li.hid .lname{opacity:.45}
+#layerList canvas{width:30px;height:30px;background:#fff;border-radius:3px;flex:none}
+#layerList .lname{flex:1;min-width:0;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#layerList .mini{padding:1px 4px;font-size:11px;line-height:1.2}
+.lbtns{display:flex;gap:3px}
+#props{overflow:auto;flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px}
+.fld{display:flex;flex-direction:column;gap:2px}
+.fld label{font-size:11px;color:var(--muted)}
+.fld input[type=number]{width:100%;font-family:var(--mono)}
+.chk{display:flex;align-items:center;gap:5px;font-size:12px}
+.btns{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.btns button{font-size:11.5px}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:11.5px;margin:0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;word-break:break-word}
+dialog{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:0;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.dlg-h{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.dlg-h h2{margin:0;font-size:15px;flex:1}
+.dlg-b{padding:12px 14px;overflow:auto;max-height:calc(94vh - 56px)}
+#sheetsDlg{width:1200px}
+.sheetGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.sheetCard{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px}
+.sheetCard h3{margin:0 0 6px;font-size:13px}
+.sheetCard .meta{font-size:11px;color:var(--muted);font-family:var(--mono);margin-bottom:6px}
+.sheetBox{position:relative;background:#fff;border-radius:4px;overflow:hidden}
+.sheetBox img{display:block;width:100%;height:auto}
+.sheetBox .cellBtn{position:absolute;border:1px solid rgba(201,164,73,0);background:transparent;border-radius:0;padding:0}
+.sheetBox .cellBtn:hover{border-color:var(--gold);background:rgba(201,164,73,.18)}
+.sheetBox .cellBtn span{position:absolute;left:2px;top:2px;font-size:9px;background:rgba(0,0,0,.6);color:#fff;padding:0 3px;border-radius:2px;opacity:0}
+.sheetBox .cellBtn:hover span{opacity:1}
+#traceDlg{width:1180px}
+.traceWrap{display:grid;grid-template-columns:1fr 330px;gap:14px}
+.traceStage{position:relative;background:#fff;border-radius:6px;overflow:hidden;height:70vh;display:flex;align-items:center;justify-content:center;cursor:grab}
+.traceInner{position:relative;flex:none}
+.traceInner canvas{position:absolute;left:0;top:0;display:block}
+.traceCtl{display:flex;flex-direction:column;gap:8px}
+.traceCtl .grp{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:5px}
+#specsDlg{width:1180px}
+.specTabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;align-items:center}
+.specPane h1{font-size:19px} .specPane h2{font-size:16px;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:3px;margin-top:22px}
+.specPane h3{font-size:14px;margin-top:16px}
+.specPane table{border-collapse:collapse;width:100%;font-size:12px;margin:8px 0}
+.specPane th,.specPane td{border:1px solid var(--line);padding:4px 6px;vertical-align:top;text-align:left}
+.specPane th{background:var(--panel2)}
+.specPane code{font-family:var(--mono);font-size:11.5px;background:#111317;padding:0 3px;border-radius:3px;color:#f0d38a}
+.specPane pre{position:relative;background:#0e1013;border:1px solid var(--line);border-radius:6px;padding:10px;overflow:auto;font-family:var(--mono);font-size:11.5px}
+.specPane pre button{position:absolute;right:6px;top:6px;font-size:11px}
+.specPane blockquote{border-left:3px solid var(--gold);margin:6px 0;padding-left:10px;color:var(--muted)}
+@media (max-width:1100px){ main{grid-template-columns:250px 1fr 280px} }
+</style>
+
+<style>
+.genWrap{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.genCol{display:flex;flex-direction:column;gap:10px;min-width:0}
+#genDlg{width:1100px}
+#genDlg .grp{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:9px;display:flex;flex-direction:column;gap:6px}
+#genDlg textarea{background:#111317;border:1px solid var(--line);border-radius:5px;padding:5px;color:inherit;font:inherit;resize:vertical}
+.drop{border:1px dashed var(--line);border-radius:6px;padding:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.drop.over{border-color:var(--gold);background:rgba(201,164,73,.1)}
+#gemRefPrev{height:64px;background:#fff;border-radius:4px}
+.resultBox{background:#fff;border-radius:6px;min-height:220px;display:flex;align-items:center;justify-content:center;padding:6px}
+.resultBox img{max-width:100%;max-height:420px}
+.gemStatus{font-size:12px;min-height:16px;color:var(--muted)}
+.gemStatus.err{color:#f08a7a}
+.gemStatus.ok{color:#8fd19e}
+.spinner{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+#genSection{border-top:1px solid var(--line);padding:8px}
+#genSection h2{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);display:flex;justify-content:space-between;align-items:center}
+#genList{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#left .scroll{overflow:auto;flex:1;display:flex;flex-direction:column}
+#libList{overflow:visible}
+header h1{white-space:nowrap}
+@media (max-width:1500px){header .sub{display:none}}
+@media (max-width:1250px){header .tokens{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1><span>Insignia Library</span> · Canvas Assembly Studio</h1>
+  <span class="sub">House-style raster pieces · assemble on a predetermined canvas · tracing reference</span>
+  <span class="spacer"></span>
+  <span class="tokens"><span class="sw" style="background:#C9A449"></span>fill #C9A449 <span class="sw" style="background:#1B150A"></span>stroke #1B150A</span>
+  <button id="btnGenerate">✨ Generate Element</button>
+  <button id="btnSheets">Sheet View</button>
+  <button id="btnSpecs">Schematics &amp; Ratios</button>
+  <a href="catalog.json" target="_blank" rel="noopener">catalog.json</a>
+</header>
+<div id="banner"></div>
+
+<div id="toolbar">
+  <div class="tb"><label for="presetSel">Canvas</label><select id="presetSel"></select></div>
+  <div class="tb" id="customDims" hidden><input type="number" id="customW" step="0.125" min="0.25" style="width:64px" title="Width (in)"> × <input type="number" id="customH" step="0.125" min="0.25" style="width:64px" title="Height (in)"> in</div>
+  <div class="tb"><label for="bgSel">Background</label><select id="bgSel">
+    <option value="white">White</option>
+    <option value="navy">Navy Blue #0C1B33</option>
+    <option value="checker">Transparent (checker)</option>
+    <option value="olive">Olive Drab #4A5337</option>
+    <option value="black">Black</option>
+  </select></div>
+  <div class="tb"><label for="zoom">Zoom</label><input type="range" id="zoom" min="50" max="200" step="5" value="100"><span id="zoomVal" class="mono">100%</span><button id="zoomFit" title="Fit canvas to view">Fit</button></div>
+  <div class="sep"></div>
+  <div class="tb"><button id="btnUndo" title="Undo (Ctrl+Z)">↶ Undo</button><button id="btnRedo" title="Redo (Ctrl+Shift+Z)">↷ Redo</button><button id="btnClear">Clear</button></div>
+  <div class="sep"></div>
+  <div class="tb">
+    <button id="gBoundary" class="on" title="Preset boundary / silhouette outline">Boundary</button>
+    <button id="gCross" class="on" title="Center crosshairs x=0, y=0">Crosshairs</button>
+    <button id="gGrid" title="Normalized 0.10 W grid">0.10 W Grid</button>
+    <button id="gSnap" title="Snap moves to 0.05 W">Snap</button>
+    <button id="gAngles" title="Angle protractor guides">Angles</button>
+    <label class="chk"><input type="checkbox" class="ang" data-a="30" checked>30°</label>
+    <label class="chk"><input type="checkbox" class="ang" data-a="38" checked>38°</label>
+    <label class="chk"><input type="checkbox" class="ang" data-a="45" checked>45°</label>
+  </div>
+  <div class="sep"></div>
+  <div class="tb"><label for="dpi">DPI</label><select id="dpi"><option>150</option><option selected>300</option><option>600</option></select>
+    <label class="chk"><input type="checkbox" id="expGuides">with guides</label>
+    <button id="btnExportPng" class="primary">Export PNG</button></div>
+  <div class="tb"><button id="btnExportJson">Export JSON Recipe</button><button id="btnImportJson">Import JSON Recipe</button><input type="file" id="importFile" accept="application/json,.json" hidden></div>
+</div>
+
+<main>
+  <aside id="left">
+    <div class="pane-h">
+      <h2>Element Library <span id="libCount" class="mono"></span></h2>
+      <div class="row"><input type="search" id="search" placeholder="Search ID, name, use…"></div>
+      <div class="tabs" id="catTabs"></div>
+    </div>
+    <div class="scroll"><div id="libList"></div>
+    <div id="genSection" hidden><h2><span>Generated · Session Library <span id="genCount" class="mono"></span></span><button id="gemExportLib" style="font-size:10px;padding:1px 5px" title="Download all generated items as JSON">Export</button></h2><div id="genList"></div></div></div>
+  </aside>
+
+  <section id="center">
+    <div id="stageWrap"><canvas id="stage"></canvas></div>
+    <div id="status"><span id="stPreset"></span><span id="stSel">No layer selected</span><span class="spacer"></span><span>Drag to move · corner handles scale · top handle rotates (Shift = 15°) · arrows nudge (Shift = 0.10 W) · Del deletes · Ctrl+D duplicates</span></div>
+  </section>
+
+  <aside id="right">
+    <div class="rsec">
+      <h2><span>Layers (top = front)</span><span id="layerCount" class="mono"></span></h2>
+      <ul id="layerList"></ul>
+      <div class="btns">
+        <button data-lact="up" title="Bring forward">▲ Up</button>
+        <button data-lact="down" title="Send backward">▼ Down</button>
+        <button data-lact="dup">Duplicate</button>
+        <button data-lact="hide">Hide/Show</button>
+        <button data-lact="lock">Lock/Unlock</button>
+        <button data-lact="del">Delete</button>
+      </div>
+    </div>
+    <div id="props">
+      <div class="rsec">
+        <h2>Selected Layer Geometry</h2>
+        <div id="selInfo" class="muted" style="margin-bottom:6px">Select a layer on the canvas or in the list.</div>
+        <div class="grid2">
+          <div class="fld"><label>X (W) · centre</label><input type="number" id="pX" step="0.01"></div>
+          <div class="fld"><label>Y (W) · + is up</label><input type="number" id="pY" step="0.01"></div>
+          <div class="fld"><label>Scale (W) · piece width</label><input type="number" id="pScale" step="0.01" min="0.01"></div>
+          <div class="fld"><label>Rotation (°) · clockwise</label><input type="number" id="pRot" step="1"></div>
+          <div class="fld"><label>Opacity</label><input type="range" id="pOpacity" min="0" max="1" step="0.01"></div>
+          <div class="fld"><label>White knockout threshold <span id="pThrVal" class="mono"></span></label><input type="range" id="pThr" min="150" max="255" step="1"></div>
+        </div>
+        <div class="btns">
+          <label class="chk"><input type="checkbox" id="pFlipX">Flip H</label>
+          <label class="chk"><input type="checkbox" id="pFlipY">Flip V</label>
+          <label class="chk"><input type="checkbox" id="pKnock">White knockout</label>
+        </div>
+        <div class="grid2" style="margin-top:6px">
+          <div class="fld"><label>Crop trim top %</label><input type="number" id="pTrimT" step="0.5" min="0" max="90"></div>
+          <div class="fld"><label>Crop trim bottom %</label><input type="number" id="pTrimB" step="0.5" min="0" max="90"></div>
+          <div class="fld"><label>Crop trim left %</label><input type="number" id="pTrimL" step="0.5" min="0" max="90"></div>
+          <div class="fld"><label>Crop trim right %</label><input type="number" id="pTrimR" step="0.5" min="0" max="90"></div>
+        </div>
+        <div class="btns">
+          <button data-align="cx">Center X</button>
+          <button data-align="cy">Center Y</button>
+          <button data-align="c">Center Both</button>
+          <button data-align="mw">Match Canvas Width</button>
+          <button data-align="mh">Match Canvas Height</button>
+          <button data-align="r0">Reset Rotation</button>
+        </div>
+      </div>
+      <div class="rsec">
+        <h2>Element Spec</h2>
+        <dl class="kv" id="elemSpec"><dd class="muted">—</dd></dl>
+        <div class="btns"><button id="btnTraceSel">Open in Tracing Inspector</button></div>
+      </div>
+      <div class="rsec">
+        <h2>Canvas</h2>
+        <dl class="kv" id="canvasSpec"></dl>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<dialog id="sheetsDlg">
+  <div class="dlg-h"><h2>Sheet View · raw render sheets</h2><span class="muted">Click a cell to add that piece to the canvas · Shift+click to open it in the Tracing Inspector</span><button data-close>Close</button></div>
+  <div class="dlg-b"><div class="tabs" id="sheetTabs" style="margin-bottom:10px"></div><div class="sheetGrid" id="sheetGrid"></div></div>
+</dialog>
+
+<dialog id="traceDlg">
+  <div class="dlg-h"><h2 id="traceTitle">Tracing Inspector</h2><button data-close>Close</button></div>
+  <div class="dlg-b">
+    <div class="traceWrap">
+      <div class="traceStage" id="traceStage"><div class="traceInner" id="traceInner"><canvas id="traceImg"></canvas><canvas id="traceOv"></canvas></div></div>
+      <div class="traceCtl">
+        <div class="grp">
+          <div class="row"><label>Zoom</label><input type="range" id="tZoom" min="1" max="4" step="0.1" value="1" style="flex:1"><span id="tZoomVal" class="mono">1.0×</span></div>
+          <div class="row"><button id="tCenter">Center / Reset pan</button><span class="muted" style="font-size:11px">drag to pan · wheel to zoom</span></div>
+          <div class="row"><label>Raster opacity</label><input type="range" id="tOpacity" min="0.1" max="1" step="0.05" value="1" style="flex:1"></div>
+        </div>
+        <div class="grp">
+          <b>Precision overlays</b>
+          <label class="chk"><input type="checkbox" id="tCross" checked>Center crosshairs (x = 0, y = 0)</label>
+          <label class="chk"><input type="checkbox" id="tGrid" checked>Normalized 0.10 W unit grid (W = cell width)</label>
+          <label class="chk"><input type="checkbox" id="tAngles">Angle protractor</label>
+          <div class="row">
+            <label class="chk"><input type="checkbox" class="tang" data-a="30" checked>30°</label>
+            <label class="chk"><input type="checkbox" class="tang" data-a="38" checked>38°</label>
+            <label class="chk"><input type="checkbox" class="tang" data-a="45" checked>45°</label>
+          </div>
+        </div>
+        <div class="grp"><b>Element spec</b><dl class="kv" id="traceSpec"></dl></div>
+        <div class="grp">
+          <button id="traceAdd" class="primary">+ Add this piece to canvas</button>
+          <a id="traceFull" target="_blank" rel="noopener">Open full sheet (PNG/JPG) ↗</a>
+          <a id="traceCell" download>Download this cell crop (PNG) ⤓</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="specsDlg">
+  <div class="dlg-h"><h2>Schematics &amp; Ratios</h2><button data-close>Close</button></div>
+  <div class="dlg-b">
+    <div class="specTabs">
+      <button data-spec="eagle" class="on">Modular house.eagle Contract</button>
+      <button data-spec="phase0">Phase 0 USN &amp; USCG Rating Badges</button>
+      <button data-spec="presets">Canvas Presets</button>
+      <span class="spacer"></span>
+      <a href="specs/phase0-usn-uscg-rating-badges.md" target="_blank" rel="noopener">specs/phase0-usn-uscg-rating-badges.md ↗</a>
+      <a href="catalog.json" target="_blank" rel="noopener">catalog.json ↗</a>
+    </div>
+    <div id="specEagle" class="specPane"></div>
+    <div id="specPhase0" class="specPane" hidden></div>
+    <div id="specPresets" class="specPane" hidden></div>
+  </div>
+</dialog>
+
+
+<dialog id="genDlg">
+  <div class="dlg-h"><h2>Generate Element · Gemini image (bring your own key)</h2><button data-close>Close</button></div>
+  <div class="dlg-b">
+    <div class="genWrap">
+      <div class="genCol">
+        <div class="grp">
+          <b>Gemini API key (BYOK)</b>
+          <div class="row"><input type="password" id="gemKey" placeholder="Paste Google AI Studio API key" autocomplete="off" spellcheck="false" style="flex:1"><button id="gemClearKey">Clear Key</button></div>
+          <div class="muted" style="font-size:11px"><span id="gemKeyState"></span> Stored only in this browser's localStorage; sent only to Google's API. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a key ↗</a></div>
+          <div class="row"><label class="muted">Model</label>
+            <select id="gemModel">
+              <option value="gemini-2.5-flash-image" selected>gemini-2.5-flash-image</option>
+              <option value="gemini-2.0-flash-exp-image-generation">gemini-2.0-flash-exp-image-generation</option>
+              <option value="custom">Custom…</option>
+            </select>
+            <span id="gemCustomWrap" hidden><input type="text" id="gemCustomModel" placeholder="model id"></span>
+          </div>
+        </div>
+        <div class="grp">
+          <b>Inputs (combine freely)</b>
+          <label class="muted" for="gemPrompt">Text prompt</label>
+          <textarea id="gemPrompt" rows="3" placeholder="e.g. USN Submarine Warfare Dolphins, front orthographic view"></textarea>
+          <label class="muted">Reference image (optional): choose, drop, or paste a MIL-spec scan, Wikimedia PNG or photo</label>
+          <div id="gemDrop" class="drop"><input type="file" id="gemRefInput" accept="image/png,image/jpeg,image/webp"><span class="muted">Drop or paste an image here</span></div>
+          <div id="gemRefBox" class="row" hidden><img id="gemRefPrev" alt="reference preview"><span id="gemRefName" class="muted" style="flex:1"></span><button id="gemRefClear">Remove</button></div>
+          <label class="chk"><input type="checkbox" id="gemUseCanvas">Also include current canvas as reference</label>
+        </div>
+        <div class="grp">
+          <label class="chk"><input type="checkbox" id="gemStyleLock" checked><b>House Style Lock</b> (sends style-reference.jpg + locked style instructions)</label>
+          <div class="row"><label class="muted" for="gemFinish">Finish</label>
+            <select id="gemFinish">
+              <option value="gold" selected>Gold #C9A449</option>
+              <option value="silver">Silver #D4D7DC</option>
+              <option value="bronze">Bronze #9C6B3C</option>
+              <option value="navy">Navy Blue #1C2E4A</option>
+              <option value="crimson">Crimson #9E1B32</option>
+            </select>
+          </div>
+          <div class="row"><label class="muted" for="gemName">Name</label><input type="text" id="gemName" placeholder="optional element name" style="flex:1"></div>
+        </div>
+        <div class="row"><button id="gemGo" class="primary">Generate</button><span id="gemSpinner" class="spinner" hidden></span></div>
+        <div id="gemStatus" class="gemStatus"></div>
+      </div>
+      <div class="genCol">
+        <div id="gemResult" hidden>
+          <div class="grp">
+            <b>Result</b>
+            <div class="resultBox"><img id="gemResultImg" alt="generated element"></div>
+            <div class="row"><label class="muted">Name</label><input type="text" id="gemResultName" style="flex:1"></div>
+            <div class="row"><label class="muted" for="gemCategory">Category</label>
+              <select id="gemCategory">
+                <option value="shared-motifs">Shared Motifs</option>
+                <option value="shoulder-patches">Shoulder Patches &amp; Chevrons</option>
+                <option value="collar-devices">Collar Devices</option>
+                <option value="ribbon-devices">Ribbon Devices</option>
+                <option value="medal-obverses">Medal Obverses</option>
+              </select></div>
+            <div class="btns">
+              <button id="gemAddCanvas" class="primary">+ Add to Canvas</button>
+              <button id="gemAddLib">+ Add to Session Library</button>
+              <button id="gemDownload">Download PNG</button>
+              <button id="gemCopySnippet">Copy catalog.json Entry</button>
+            </div>
+            <textarea id="gemSnippet" rows="9" readonly class="mono" style="font-size:11px"></textarea>
+            <div class="muted" style="font-size:11px">Generated art is a candidate for review. Check proportions and style against the reference before tracing.</div>
+          </div>
+        </div>
+        <div class="grp" id="gemResultPlaceholder"><span class="muted">The generated image will appear here.</span></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script type="application/json" id="catalog-snapshot">
+{
+  "library": "sergioSHKLR/insignia-library",
+  "version": "0.1.0",
+  "generated": "2026-12-22",
+  "style": {
+    "fill": "#C9A449",
+    "stroke": "#1B150A",
+    "rules": [
+      "flat fill",
+      "uniform bold dark-ink outline",
+      "no gradients",
+      "no shading",
+      "no text (except literal device letters V/C/M and numeral 2)",
+      "raster PNG/JPG for hand tracing",
+      "no AI-drawn SVG"
+    ]
+  },
+  "categories": {
+    "shared-motifs": "Unified eagle model (poses, talons, use cases) and the 36-element master heraldic sheet",
+    "shoulder-patches": "Enlisted chevrons, rockers, stripes and cavity inserts",
+    "collar-devices": "Officer, warrant and enlisted collar/rank devices",
+    "ribbon-devices": "Ribbon attachment devices",
+    "medal-obverses": "Medal planchets and eagle obverse references (crops of shared-motif sheets)"
+  },
+  "modular_contracts": {
+    "house.eagle": {
+      "head_facing": [
+        "left",
+        "right"
+      ],
+      "wings": [
+        "horizontal_3_9",
+        "raised_10_2"
+      ],
+      "chest_shield": [
+        "none",
+        "union_plain_chief",
+        "union_stars_and_stripes"
+      ],
+      "talons": [
+        "parallel_6",
+        "splayed_5_7"
+      ],
+      "talon_props": {
+        "center_6": "single centered prop (parallel_6)",
+        "left_7": "prop in 7 o'clock claw (splayed_5_7)",
+        "right_5": "prop in 5 o'clock claw (splayed_5_7)"
+      },
+      "spec": "specs/phase0-usn-uscg-rating-badges.md#7-modular-houseeagle-composable-specification"
+    }
+  },
+  "sheets": [
+    {
+      "file": "shared-motifs/eagle-4-poses.jpg",
+      "category": "shared-motifs",
+      "grid": "2x2",
+      "title": "Unified eagle, 4 poses",
+      "origin": "existing render"
+    },
+    {
+      "file": "shared-motifs/eagle-4-use-cases.jpg",
+      "category": "shared-motifs",
+      "grid": "2x2",
+      "title": "Unified eagle, 4 use cases (recolored per context)",
+      "origin": "existing render"
+    },
+    {
+      "file": "shared-motifs/eagle-talon-articulation.jpg",
+      "category": "shared-motifs",
+      "grid": "1x2",
+      "title": "Eagle talon articulation: splayed 5&7 vs parallel 6",
+      "origin": "existing render"
+    },
+    {
+      "file": "shared-motifs/house-style-elements-3x12.png",
+      "category": "shared-motifs",
+      "grid": "3x12",
+      "title": "Master heraldic elements sheet (36)",
+      "origin": "existing render"
+    },
+    {
+      "file": "shared-motifs/style-reference.jpg",
+      "category": "shared-motifs",
+      "grid": "3x3",
+      "title": "Sergio's style reference (flat gold, uniform dark linework)",
+      "origin": "user-supplied reference"
+    },
+    {
+      "file": "shoulder-patches/enlisted-chevrons-angled-and-curved-2x3.jpg",
+      "category": "shoulder-patches",
+      "grid": "2x3",
+      "title": "Enlisted chevrons & rockers, angled and curved",
+      "origin": "existing render"
+    },
+    {
+      "file": "shoulder-patches/chevrons-missing-2x3.png",
+      "category": "shoulder-patches",
+      "grid": "2x3",
+      "title": "Remaining enlisted chevron / stripe / cavity shapes",
+      "origin": "new render"
+    },
+    {
+      "file": "collar-devices/collar-devices-3x3.png",
+      "category": "collar-devices",
+      "grid": "3x3",
+      "title": "Collar & rank devices",
+      "origin": "new render"
+    },
+    {
+      "file": "ribbon-devices/ribbon-devices-3x3.png",
+      "category": "ribbon-devices",
+      "grid": "3x3",
+      "title": "Ribbon devices",
+      "origin": "new render"
+    },
+    {
+      "file": "medal-obverses/eagle-circular-medal-obverse.png",
+      "category": "medal-obverses",
+      "grid": "1x1",
+      "title": "Circular bronze medal obverse with house eagle",
+      "origin": "pixel crop of eagle-4-use-cases.jpg"
+    },
+    {
+      "file": "medal-obverses/medal-planchets-and-shield-frame.png",
+      "category": "medal-obverses",
+      "grid": "1x3",
+      "title": "Circular & hexagonal medal planchets, heater shield frame",
+      "origin": "pixel crop of house-style-elements-3x12.png row 12"
+    }
+  ],
+  "elements": [
+    {
+      "id": "house.eagle.wings-3-9.perched",
+      "name": "Eagle, wings 3 & 9, perched on bar, no shield",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/eagle-4-poses.jpg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "uses": "USN/USCG rating badges (head left); O-6 collar/shoulder (mirrored pair); officer cap crests",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.eagle.wings-raised.open-talons",
+      "name": "Eagle, wings raised, open talons, no shield",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/eagle-4-poses.jpg",
+      "cell": {
+        "row": 1,
+        "col": 2,
+        "label": "r1c2"
+      },
+      "uses": "Army Specialist E-4; medal obverses on a prop (NDSM, AFEM, Good Conduct); EGA; narrow patches",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.eagle.wings-3-9.breast-shield",
+      "name": "Eagle, wings 3 & 9, Union breast shield, open talons",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/eagle-4-poses.jpg",
+      "cell": {
+        "row": 2,
+        "col": 1,
+        "label": "r2c1"
+      },
+      "uses": "Hexagonal/wide medal obverses (ARCOM); wide SSI & HQ patches; SEAC badge center",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.eagle.wings-raised.breast-shield",
+      "name": "Eagle, wings raised, Union breast shield & talon props",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/eagle-4-poses.jpg",
+      "cell": {
+        "row": 2,
+        "col": 2,
+        "label": "r2c2"
+      },
+      "uses": "Circular Great Seal medal obverses; Army/USAF officer cap devices; tall heater-shield patches",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.eagle.usecase.usn-rating-badge",
+      "name": "USN rating badge context (silver fill, navy stroke, gold chevrons)",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/eagle-4-use-cases.jpg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "uses": "USN/USCG service dress blue rating badges",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.eagle.usecase.o6-captain",
+      "name": "O-6 Captain/Colonel collar rank context (silver)",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/eagle-4-use-cases.jpg",
+      "cell": {
+        "row": 1,
+        "col": 2,
+        "label": "r1c2"
+      },
+      "uses": "Officer collar & shoulder rank",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.eagle.usecase.army-specialist",
+      "name": "Army Specialist E-4 context (gold on dark green)",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/eagle-4-use-cases.jpg",
+      "cell": {
+        "row": 2,
+        "col": 1,
+        "label": "r2c1"
+      },
+      "uses": "Army Specialist sleeve insignia",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.eagle.usecase.medal-obverse",
+      "name": "Circular bronze medal obverse context",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/eagle-4-use-cases.jpg",
+      "cell": {
+        "row": 2,
+        "col": 2,
+        "label": "r2c2"
+      },
+      "uses": "Medal obverses",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.eagle.talons.splayed-5-7",
+      "name": "Splayed talons at 5 & 7 o'clock",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/eagle-talon-articulation.jpg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "uses": "Wide perches, rocker arcs, O-6 crossed arrows/olive, globes",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.eagle.talons.parallel-6",
+      "name": "Parallel talons at 6 o'clock",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/eagle-talon-articulation.jpg",
+      "cell": {
+        "row": 1,
+        "col": 2,
+        "label": "r1c2"
+      },
+      "uses": "Narrow perches: sword hilts, anchor stocks, compact medal obverses",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.star.5pt",
+      "name": "Flat 5-pointed star",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "uses": "Patches, E-8/E-9, USAF center star",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.star.5pt-faceted",
+      "name": "Faceted 5-pointed star",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 1,
+        "col": 2,
+        "label": "r1c2"
+      },
+      "uses": "Flag officer collar, service stars, medal obverses",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.shield.union",
+      "name": "US Union shield (stars & stripes)",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 1,
+        "col": 3,
+        "label": "r1c3"
+      },
+      "uses": "Eagle breast shield, USCG rating shield, medal centers",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.oak-leaf",
+      "name": "Oak leaf",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 2,
+        "col": 1,
+        "label": "r2c1"
+      },
+      "uses": "O-4/O-5 collar, wreaths",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.laurel.half-wreath",
+      "name": "Laurel half-wreath",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 2,
+        "col": 2,
+        "label": "r2c2"
+      },
+      "uses": "CSM/SMA, medal rims, skill badges",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.olive-branch",
+      "name": "Olive branch",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 2,
+        "col": 3,
+        "label": "r2c3"
+      },
+      "uses": "Eagle talons, medal obverses",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.anchor.fouled",
+      "name": "Fouled anchor",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 3,
+        "col": 1,
+        "label": "r3c1"
+      },
+      "uses": "USN/USCG Chief collar, rating marks, Navy medals",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.arrows.bundle",
+      "name": "Arrow bundle",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 3,
+        "col": 2,
+        "label": "r3c2"
+      },
+      "uses": "Eagle talons",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.scroll.ribbon",
+      "name": "Curved ribbon scroll",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 3,
+        "col": 3,
+        "label": "r3c3"
+      },
+      "uses": "Mottoes, tabs, medal legends",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.rifles.crossed",
+      "name": "Crossed rifles",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 4,
+        "col": 1,
+        "label": "r4c1"
+      },
+      "uses": "USMC E-3–E-9, Infantry",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.sword.broadsword",
+      "name": "Upright broadsword",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 4,
+        "col": 2,
+        "label": "r4c2"
+      },
+      "uses": "Medal obverses, branch insignia",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.sabers.crossed",
+      "name": "Crossed cavalry sabers",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 4,
+        "col": 3,
+        "label": "r4c3"
+      },
+      "uses": "Officer branch insignia",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.cannons.crossed",
+      "name": "Crossed cannons",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 5,
+        "col": 1,
+        "label": "r5c1"
+      },
+      "uses": "Artillery branch insignia",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.torch",
+      "name": "Classical torch",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 5,
+        "col": 2,
+        "label": "r5c2"
+      },
+      "uses": "Education, branch insignia",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.lightning",
+      "name": "Diagonal lightning bolt",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 5,
+        "col": 3,
+        "label": "r5c3"
+      },
+      "uses": "Signal, electronics",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.bomb.flaming",
+      "name": "Flaming ordnance bomb",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 6,
+        "col": 1,
+        "label": "r6c1"
+      },
+      "uses": "Ordnance branch insignia",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.globe",
+      "name": "Lat/long globe",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 6,
+        "col": 2,
+        "label": "r6c2"
+      },
+      "uses": "EGA, global commands",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.aviation-wings",
+      "name": "Stylized aviation wings",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 6,
+        "col": 3,
+        "label": "r6c3"
+      },
+      "uses": "Aviation badges",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.anchor.unfouled",
+      "name": "Unfouled anchor",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 7,
+        "col": 1,
+        "label": "r7c1"
+      },
+      "uses": "Maritime marks",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.helm",
+      "name": "Ship's helm",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 7,
+        "col": 2,
+        "label": "r7c2"
+      },
+      "uses": "Quartermaster/navigation marks",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.compass-rose",
+      "name": "8-point compass rose / sunburst",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 7,
+        "col": 3,
+        "label": "r7c3"
+      },
+      "uses": "Navigation, intelligence",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.caduceus",
+      "name": "Medical caduceus",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 8,
+        "col": 1,
+        "label": "r8c1"
+      },
+      "uses": "Medical branch",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.cross.maltese",
+      "name": "Maltese cross",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 8,
+        "col": 2,
+        "label": "r8c2"
+      },
+      "uses": "Chaplain/medical/fire marks",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.castle",
+      "name": "Three-turret castle",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 8,
+        "col": 3,
+        "label": "r8c3"
+      },
+      "uses": "Engineer branch",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.keys.crossed",
+      "name": "Crossed keys",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 9,
+        "col": 1,
+        "label": "r9c1"
+      },
+      "uses": "Logistics/quartermaster",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.propeller",
+      "name": "Three-blade propeller",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 9,
+        "col": 2,
+        "label": "r9c2"
+      },
+      "uses": "Aviation/engineering",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.rope-ring",
+      "name": "Rope / cable ring border",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 9,
+        "col": 3,
+        "label": "r9c3"
+      },
+      "uses": "Navy/USCG medals and patches",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.palm-frond",
+      "name": "Palm frond",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 10,
+        "col": 1,
+        "label": "r10c1"
+      },
+      "uses": "Campaign devices",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.oak-leaf-cluster",
+      "name": "Oak leaf & acorn cluster",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 10,
+        "col": 2,
+        "label": "r10c2"
+      },
+      "uses": "Ribbon devices",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.stars.3-arc",
+      "name": "3-star arc cluster",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 10,
+        "col": 3,
+        "label": "r10c3"
+      },
+      "uses": "MCPON/MCPOCG, flag devices",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.chevron.v-30deg",
+      "name": "30° V-chevron",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 11,
+        "col": 1,
+        "label": "r11c1"
+      },
+      "uses": "USN/USCG rating badges",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.rocker.arc",
+      "name": "Curved rocker arc",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 11,
+        "col": 2,
+        "label": "r11c2"
+      },
+      "uses": "CPO and NCO rockers",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.bar.officer",
+      "name": "Beveled officer bar",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 11,
+        "col": 3,
+        "label": "r11c3"
+      },
+      "uses": "O-1/O-2 collar rank",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.planchet.circular",
+      "name": "Circular medal planchet",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 12,
+        "col": 1,
+        "label": "r12c1"
+      },
+      "uses": "Medal obverses",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.planchet.hexagonal",
+      "name": "Hexagonal medal planchet",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 12,
+        "col": 2,
+        "label": "r12c2"
+      },
+      "uses": "Medal obverses (ARCOM)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.frame.heater-shield",
+      "name": "Heater shield frame",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 12,
+        "col": 3,
+        "label": "r12c3"
+      },
+      "uses": "Shoulder sleeve insignia",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.chevron.usa-usmc.upward-stack",
+      "name": "Army/USMC upward chevron stack",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/enlisted-chevrons-angled-and-curved-2x3.jpg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "uses": "Army & Marine NCO sleeve rank",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.chevron.usa-usmc.chevrons-rocker",
+      "name": "Upward chevrons joined to lower concave rocker",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/enlisted-chevrons-angled-and-curved-2x3.jpg",
+      "cell": {
+        "row": 1,
+        "col": 2,
+        "label": "r1c2"
+      },
+      "uses": "Army/USMC NCO rocker ranks",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.chevron.usn-uscg.downward-stack",
+      "name": "USN/USCG downward 30° chevron stack",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/enlisted-chevrons-angled-and-curved-2x3.jpg",
+      "cell": {
+        "row": 1,
+        "col": 3,
+        "label": "r1c3"
+      },
+      "uses": "Navy & Coast Guard petty officer rating badges",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.chevron.usn-uscg.cpo-rocker",
+      "name": "Downward chevrons with convex upper CPO rocker",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/enlisted-chevrons-angled-and-curved-2x3.jpg",
+      "cell": {
+        "row": 2,
+        "col": 1,
+        "label": "r2c1"
+      },
+      "uses": "USN/USCG E-7–E-9",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.chevron.usaf.swept-wing-single",
+      "name": "USAF curved swept-wing chevron with center star circle",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/enlisted-chevrons-angled-and-curved-2x3.jpg",
+      "cell": {
+        "row": 2,
+        "col": 2,
+        "label": "r2c2"
+      },
+      "uses": "USAF enlisted sleeve rank",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.chevron.usaf.wing-stack-rooftop",
+      "name": "USAF wing stack with upper rooftop arch",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/enlisted-chevrons-angled-and-curved-2x3.jpg",
+      "cell": {
+        "row": 2,
+        "col": 3,
+        "label": "r2c3"
+      },
+      "uses": "USAF senior NCO rank",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.chevron.ussf.faceted-stack",
+      "name": "US Space Force enlisted chevron stack",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/chevrons-missing-2x3.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "uses": "USSF enlisted rank (render came out pointed, not flat-apex faceted; re-trace needed)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.specialist.inverted-arch-rockers",
+      "name": "Army Specialist inverted-arch shield with 2 upper rockers (Spec-6)",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/chevrons-missing-2x3.png",
+      "cell": {
+        "row": 1,
+        "col": 2,
+        "label": "r1c2"
+      },
+      "uses": "Army Specialist E-4; historical Spec-5–Spec-7",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.stripes.group-rate-e3",
+      "name": "USN/USCG E-3 group rate marks (3 parallel 30° stripes)",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/chevrons-missing-2x3.png",
+      "cell": {
+        "row": 1,
+        "col": 3,
+        "label": "r1c3"
+      },
+      "uses": "Seaman/Airman/Fireman apprentice sleeve marks",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.chevron.usa-pfc-loop",
+      "name": "Army PFC (E-3) single chevron joined to lower rocker",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/chevrons-missing-2x3.png",
+      "cell": {
+        "row": 2,
+        "col": 1,
+        "label": "r2c1"
+      },
+      "uses": "Army PFC sleeve rank",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.chevron.usaf.single-wing-circle",
+      "name": "Single USAF curved swept-wing chevron with hollow center circle",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/chevrons-missing-2x3.png",
+      "cell": {
+        "row": 2,
+        "col": 2,
+        "label": "r2c2"
+      },
+      "uses": "USAF E-2 Airman",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.diamond.first-sergeant+house.stripe.service",
+      "name": "First Sergeant diamond beside single diagonal service stripe",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/chevrons-missing-2x3.png",
+      "cell": {
+        "row": 2,
+        "col": 3,
+        "label": "r2c3"
+      },
+      "uses": "1SG devices; service stripes / hash marks",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.collar.bar-single",
+      "name": "O-1/O-2 single beveled rank bar",
+      "category": "collar-devices",
+      "sheet": "collar-devices/collar-devices-3x3.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "uses": "Officer collar rank",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.collar.bars-twin",
+      "name": "O-3 twin joined captain's bars",
+      "category": "collar-devices",
+      "sheet": "collar-devices/collar-devices-3x3.png",
+      "cell": {
+        "row": 1,
+        "col": 2,
+        "label": "r1c2"
+      },
+      "uses": "Officer collar rank",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.collar.oak-leaf",
+      "name": "O-4/O-5 oak leaf collar device",
+      "category": "collar-devices",
+      "sheet": "collar-devices/collar-devices-3x3.png",
+      "cell": {
+        "row": 1,
+        "col": 3,
+        "label": "r1c3"
+      },
+      "uses": "Officer collar rank",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.collar.star-faceted",
+      "name": "O-7–O-10 faceted 5-point flag star",
+      "category": "collar-devices",
+      "sheet": "collar-devices/collar-devices-3x3.png",
+      "cell": {
+        "row": 2,
+        "col": 1,
+        "label": "r2c1"
+      },
+      "uses": "General/flag officer rank",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.collar.warrant-bar-2sq",
+      "name": "W-2 warrant officer bar with 2 recessed squares",
+      "category": "collar-devices",
+      "sheet": "collar-devices/collar-devices-3x3.png",
+      "cell": {
+        "row": 2,
+        "col": 2,
+        "label": "r2c2"
+      },
+      "uses": "Warrant officer rank",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.collar.chief-fouled-anchor",
+      "name": "USN/USCG Chief fouled anchor collar device",
+      "category": "collar-devices",
+      "sheet": "collar-devices/collar-devices-3x3.png",
+      "cell": {
+        "row": 2,
+        "col": 3,
+        "label": "r2c3"
+      },
+      "uses": "Chief Petty Officer collar",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.collar.usmc-ega",
+      "name": "USMC Eagle, Globe and Anchor",
+      "category": "collar-devices",
+      "sheet": "collar-devices/collar-devices-3x3.png",
+      "cell": {
+        "row": 3,
+        "col": 1,
+        "label": "r3c1"
+      },
+      "uses": "Marine collar/cover device",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.collar.army-enlisted-disk",
+      "name": "Circular US Army enlisted branch disk (plain double rim)",
+      "category": "collar-devices",
+      "sheet": "collar-devices/collar-devices-3x3.png",
+      "cell": {
+        "row": 3,
+        "col": 2,
+        "label": "r3c2"
+      },
+      "uses": "Army enlisted collar disk",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.collar.crossed-swords",
+      "name": "Crossed swords officer collar insignia",
+      "category": "collar-devices",
+      "sheet": "collar-devices/collar-devices-3x3.png",
+      "cell": {
+        "row": 3,
+        "col": 3,
+        "label": "r3c3"
+      },
+      "uses": "Branch/aide insignia",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.ribbon.service-star",
+      "name": "5-point faceted service star",
+      "category": "ribbon-devices",
+      "sheet": "ribbon-devices/ribbon-devices-3x3.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "uses": "Campaign/service stars on ribbons",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.ribbon.oak-leaf-cluster",
+      "name": "Single oak leaf cluster",
+      "category": "ribbon-devices",
+      "sheet": "ribbon-devices/ribbon-devices-3x3.png",
+      "cell": {
+        "row": 1,
+        "col": 2,
+        "label": "r1c2"
+      },
+      "uses": "Additional awards",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.ribbon.oak-leaves-pair",
+      "name": "Pair of oak leaves (render shows two leaves, not two clusters; verify before tracing as double cluster)",
+      "category": "ribbon-devices",
+      "sheet": "ribbon-devices/ribbon-devices-3x3.png",
+      "cell": {
+        "row": 1,
+        "col": 3,
+        "label": "r1c3"
+      },
+      "uses": "Additional awards",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.ribbon.device-v",
+      "name": "Letter V (Valor device)",
+      "category": "ribbon-devices",
+      "sheet": "ribbon-devices/ribbon-devices-3x3.png",
+      "cell": {
+        "row": 2,
+        "col": 1,
+        "label": "r2c1"
+      },
+      "uses": "Valor",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.ribbon.device-c",
+      "name": "Letter C (Combat device)",
+      "category": "ribbon-devices",
+      "sheet": "ribbon-devices/ribbon-devices-3x3.png",
+      "cell": {
+        "row": 2,
+        "col": 2,
+        "label": "r2c2"
+      },
+      "uses": "Combat distinguishing device",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.ribbon.device-m",
+      "name": "Letter M (Mobilization device)",
+      "category": "ribbon-devices",
+      "sheet": "ribbon-devices/ribbon-devices-3x3.png",
+      "cell": {
+        "row": 2,
+        "col": 3,
+        "label": "r2c3"
+      },
+      "uses": "Armed Forces Reserve Medal mobilization",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.ribbon.arrowhead",
+      "name": "Upright arrowhead device",
+      "category": "ribbon-devices",
+      "sheet": "ribbon-devices/ribbon-devices-3x3.png",
+      "cell": {
+        "row": 3,
+        "col": 1,
+        "label": "r3c1"
+      },
+      "uses": "Assault landing / airborne insertion",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.ribbon.numeral-2",
+      "name": "Numeral 2 (award numeral)",
+      "category": "ribbon-devices",
+      "sheet": "ribbon-devices/ribbon-devices-3x3.png",
+      "cell": {
+        "row": 3,
+        "col": 2,
+        "label": "r3c2"
+      },
+      "uses": "Air Force multiple awards",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.ribbon.clasp-bar",
+      "name": "Horizontal clasp bar with beveled border",
+      "category": "ribbon-devices",
+      "sheet": "ribbon-devices/ribbon-devices-3x3.png",
+      "cell": {
+        "row": 3,
+        "col": 3,
+        "label": "r3c3"
+      },
+      "uses": "Campaign / good conduct clasps",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.medal.obverse-circular-eagle",
+      "name": "Circular bronze medal obverse, raised-wing eagle with breast shield",
+      "category": "medal-obverses",
+      "sheet": "medal-obverses/eagle-circular-medal-obverse.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "uses": "Medal obverse reference",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.planchet.circular.crop",
+      "name": "Circular medal planchet",
+      "category": "medal-obverses",
+      "sheet": "medal-obverses/medal-planchets-and-shield-frame.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "uses": "Medal obverse frame",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.planchet.hexagonal.crop",
+      "name": "Hexagonal medal planchet",
+      "category": "medal-obverses",
+      "sheet": "medal-obverses/medal-planchets-and-shield-frame.png",
+      "cell": {
+        "row": 1,
+        "col": 2,
+        "label": "r1c2"
+      },
+      "uses": "Medal obverse frame",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.frame.heater-shield.crop",
+      "name": "Heater shield frame",
+      "category": "medal-obverses",
+      "sheet": "medal-obverses/medal-planchets-and-shield-frame.png",
+      "cell": {
+        "row": 1,
+        "col": 3,
+        "label": "r1c3"
+      },
+      "uses": "SSI / plaque frame",
+      "status": "rendered_for_tracing"
+    }
+  ],
+  "notes": [
+    "All art is raster for Sergio to trace; traced SVGs are authored by hand downstream, never generated.",
+    "USSF cell (shoulder-patches/chevrons-missing-2x3.png r1c1) rendered as pointed chevrons after one regeneration; treat as a placeholder shape.",
+    "Ribbon double oak leaf cluster (ribbon-devices r1c3) rendered as two separate leaves."
+  ]
+}
+</script>
+<script>
+'use strict';
+/* =====================================================================
+   Insignia Library · Canvas Assembly Studio
+   Zero dependencies. All insignia pixels come from the repo's raster
+   sheets listed in catalog.json. Canvas drawing here only composites
+   those raster crops and draws thin measurement guides.
+   Coordinates: normalized to W = canvas width. Origin at canvas centre,
+   +X right, +Y up. A layer's "scale" is its width in W.
+   ===================================================================== */
+
+const CATS = [
+  ['all', 'All'],
+  ['shared-motifs', 'Shared Motifs'],
+  ['shoulder-patches', 'Shoulder Patches & Chevrons'],
+  ['collar-devices', 'Collar Devices'],
+  ['ribbon-devices', 'Ribbon Devices'],
+  ['medal-obverses', 'Medal Obverses'],
+];
+const CAT_LABEL = Object.fromEntries(CATS);
+
+const PRESETS = {
+  'rating-badge-mens':   { name: "USN / USCG Rating Badge (Men's)", w: 3.25, h: 4.50, guide: 'badge', note: 'Design width W = 3.25"; backing frame outline + centre vertical axis. Backing pentagon is 4.00" wide (1.231 W) per MIL-I-15864K / MIL-I-87097A, i.e. wider than this canvas.' },
+  'rating-badge-womens': { name: "USN Rating Badge (Women's 3/4)", w: 2.375, h: 3.50, guide: 'badge', note: "Women's 3/4 scale; design width W = 2.375\" per MIL-I-18496F. Backing frame outline + centre vertical axis." },
+  'medal-circular':      { name: 'Circular Medal Obverse', w: 1.25, h: 1.25, guide: 'circle', note: 'Circular planchet boundary ring.' },
+  'medal-hex-shield':    { name: 'Hexagonal / Shield Medal Obverse', w: 1.375, h: 1.375, guide: 'hex', note: 'ARCOM-style hexagon with heater-shield guide.' },
+  'collar-device':       { name: 'Collar Device', w: 1.00, h: 1.00, guide: 'square', note: '1" square device field.' },
+  'ribbon-bar':          { name: 'Ribbon Bar', w: 1.375, h: 0.375, guide: 'ribbon', note: 'Standard 1 3/8" × 3/8" ribbon bar.' },
+  'shoulder-patch':      { name: 'Shoulder Patch / Sleeve', w: 3.00, h: 4.00, guide: 'patch', note: 'Sleeve / shoulder patch field.' },
+  'custom':              { name: 'Custom', w: 3.00, h: 3.00, guide: 'square', note: 'Editable width and height in inches.' },
+};
+const BACKGROUNDS = { white: '#FFFFFF', navy: '#0C1B33', olive: '#4A5337', black: '#000000', checker: null };
+
+const FLAGS = {
+  'house.chevron.ussf.faceted-stack': 'Review: rendered with pointed apexes rather than the flat-apex faceted Space Force shape. Treat as a placeholder until re-rendered or corrected in tracing.',
+  'house.ribbon.oak-leaves-pair': 'Review: rendered as two separate oak leaves, not a double oak leaf cluster. Verify before tracing as a double cluster.',
+};
+
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const r4 = (v) => Math.round(v * 10000) / 10000;
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+const state = {
+  catalog: null, catalogSource: '',
+  elements: [], sheets: [], byId: new Map(), sheetGrid: new Map(),
+  images: new Map(),
+  pieceCache: new Map(),
+  cat: 'all', query: '', sheetCat: 'all',
+  preset: 'rating-badge-mens', customW: 3, customH: 3,
+  bg: 'white', zoom: 1,
+  layers: [], selected: null,
+  guides: { boundary: true, cross: true, grid: false, snap: false, angles: false, ang: { 30: true, 38: true, 45: true } },
+  undo: [], redo: [],
+};
+
+/* ---------------- catalog ---------------- */
+function banner(html) { const b = $('banner'); b.innerHTML = html; b.classList.add('show'); }
+
+async function loadCatalog() {
+  try {
+    const res = await fetch('./catalog.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const j = await res.json();
+    state.catalogSource = 'catalog.json';
+    return j;
+  } catch (err) {
+    const snap = $('catalog-snapshot');
+    if (location.protocol === 'file:') {
+      banner('<b>Opened via file://</b> — browsers block <code>fetch()</code> of local files' + (snap ? ', so the studio is using the embedded snapshot of <code>catalog.json</code>' : '') + '. ' +
+        'To load the live catalog, serve this folder over HTTP: run <code>python3 -m http.server</code> in the repo root and open <code>http://localhost:8000/</code>, or use the GitHub Pages site.' +
+        ' Sheet images load from disk, but the browser treats them as cross-origin, so white-background knockout and PNG export are disabled there.');
+    } else {
+      banner('<b>Could not load catalog.json</b> (' + esc(err.message) + ').' + (snap ? ' Using the embedded snapshot.' : ''));
+    }
+    if (snap) { state.catalogSource = 'embedded snapshot'; return JSON.parse(snap.textContent); }
+    throw err;
+  }
+}
+
+function gridDims(sheetFile) {
+  // Derive rows/cols from element cells. The catalog "grid" label is "cols x rows" for the
+  // 3x12 master sheet but "rows x cols" elsewhere, so the cells are authoritative.
+  let R = 0, C = 0;
+  for (const e of state.elements) if (e.sheet === sheetFile && e.cell) { R = Math.max(R, e.cell.row); C = Math.max(C, e.cell.col); }
+  if (!R || !C) {
+    const s = state.sheets.find(s => s.file === sheetFile);
+    const m = s && /(\d+)\s*x\s*(\d+)/.exec(s.grid || '');
+    if (m) {
+      // style reference: square 3x3; otherwise assume rows x cols when first <= second
+      const a = +m[1], b = +m[2];
+      if (a <= b) { R = a; C = b; } else { C = a; R = b; }
+    } else { R = 1; C = 1; }
+  }
+  return { rows: R, cols: C };
+}
+
+function loadImage(path) {
+  if (!state.images.has(path)) {
+    state.images.set(path, new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error('Could not load ' + path));
+      img.src = path;
+    }));
+  }
+  return state.images.get(path);
+}
+
+function cellRect(el, img) {
+  const g = state.sheetGrid.get(el.sheet) || { rows: 1, cols: 1 };
+  const cw = img.naturalWidth / g.cols, ch = img.naturalHeight / g.rows;
+  return { sx: (el.cell.col - 1) * cw, sy: (el.cell.row - 1) * ch, sw: cw, sh: ch, grid: g };
+}
+
+/* Luminance-based white knockout: near-white pixels become transparent, with a soft ramp. */
+function knockoutWhite(ctx, w, h, thr) {
+  thr = thr == null ? 235 : thr;
+  const soft = 28, lo = thr - soft;
+  const id = ctx.getImageData(0, 0, w, h), d = id.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+    if (lum >= thr) d[i + 3] = 0;
+    else if (lum > lo) d[i + 3] = Math.round(d[i + 3] * (thr - lum) / soft);
+  }
+  ctx.putImageData(id, 0, 0);
+}
+
+/* Returns a canvas holding the (trimmed, optionally knocked-out) raster crop of an element. */
+function getPiece(elId, trim, knockout, thr) {
+  if (isGen(elId)) return getGenPiece(elId, trim, knockout, thr);
+  const el = state.byId.get(elId);
+  if (!el) return Promise.reject(new Error('Unknown element ' + elId));
+  const t = trim || { t: 0, r: 0, b: 0, l: 0 };
+  const key = [elId, t.t, t.r, t.b, t.l, knockout ? 1 : 0, thr].join('|');
+  if (state.pieceCache.has(key)) return state.pieceCache.get(key);
+  const p = (async () => {
+    const img = await loadImage(el.sheet);
+    const c = cellRect(el, img);
+    const x = c.sx + c.sw * (t.l / 100), y = c.sy + c.sh * (t.t / 100);
+    const w = Math.max(1, c.sw * (1 - (t.l + t.r) / 100)), h = Math.max(1, c.sh * (1 - (t.t + t.b) / 100));
+    const cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(w)); cv.height = Math.max(1, Math.round(h));
+    const ctx = cv.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, x, y, w, h, 0, 0, cv.width, cv.height);
+    if (knockout) { try { knockoutWhite(ctx, cv.width, cv.height, thr); } catch (e) { state.tainted = true; } }
+    return cv;
+  })();
+  state.pieceCache.set(key, p);
+  return p;
+}
+
+
+/* ================= Generated elements (session library) ================= */
+/* Generated pieces are whole images (not sheet cells). They live in IndexedDB in this
+   browser only; recipes embed their PNG data so assemblies reload anywhere. */
+const gen = { items: new Map() }; // id -> {id, name, category, prompt, dataUrl, created}
+function isGen(id) { return typeof id === 'string' && id.startsWith('gen.'); }
+
+function idb() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
+    const req = indexedDB.open('insignia-studio', 1);
+    req.onupgradeneeded = () => { req.result.createObjectStore('generated', { keyPath: 'id' }); };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function idbAll() {
+  try { const db = await idb(); return await new Promise((res, rej) => { const r = db.transaction('generated').objectStore('generated').getAll(); r.onsuccess = () => res(r.result || []); r.onerror = () => rej(r.error); }); }
+  catch (e) { return []; }
+}
+async function idbPut(item) { try { const db = await idb(); db.transaction('generated', 'readwrite').objectStore('generated').put(item); } catch (e) { console.warn(e); } }
+async function idbDel(id) { try { const db = await idb(); db.transaction('generated', 'readwrite').objectStore('generated').delete(id); } catch (e) { console.warn(e); } }
+
+function dataUrlToImage(url) {
+  return new Promise((resolve, reject) => { const im = new Image(); im.onload = () => resolve(im); im.onerror = () => reject(new Error('Bad image data')); im.src = url; });
+}
+function registerGenerated(item) {
+  gen.items.set(item.id, item);
+  state.byId.set(item.id, { id: item.id, name: item.name, category: 'generated', sheet: '(generated in studio)', cell: { row: 1, col: 1, label: 'generated' }, uses: item.prompt || '', status: 'generated_session', generated: true });
+}
+function slugify(s) { return String(s || 'element').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'element'; }
+function newGenId(name) {
+  let base = 'gen.' + slugify(name), id = base, n = 2;
+  while (gen.items.has(id)) id = base + '-' + (n++);
+  return id;
+}
+
+function getGenPiece(elId, trim, knockout, thr) {
+  const item = gen.items.get(elId);
+  if (!item) return Promise.reject(new Error('Unknown generated element ' + elId));
+  const t = trim || { t: 0, r: 0, b: 0, l: 0 };
+  const key = [elId, t.t, t.r, t.b, t.l, knockout ? 1 : 0, thr].join('|');
+  if (state.pieceCache.has(key)) return state.pieceCache.get(key);
+  const p = (async () => {
+    const img = await dataUrlToImage(item.dataUrl);
+    const W = img.naturalWidth, H = img.naturalHeight;
+    const x = W * (t.l / 100), y = H * (t.t / 100);
+    const w = Math.max(1, W * (1 - (t.l + t.r) / 100)), h = Math.max(1, H * (1 - (t.t + t.b) / 100));
+    const cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(w)); cv.height = Math.max(1, Math.round(h));
+    const ctx = cv.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, x, y, w, h, 0, 0, cv.width, cv.height);
+    if (knockout) { try { knockoutWhite(ctx, cv.width, cv.height, thr); } catch (e) { state.tainted = true; } }
+    return cv;
+  })();
+  state.pieceCache.set(key, p);
+  return p;
+}
+
+/* ---------------- canvas geometry ---------------- */
+function canvasDims() {
+  const p = PRESETS[state.preset];
+  if (state.preset === 'custom') return { wIn: state.customW, hIn: state.customH, p };
+  return { wIn: p.w, hIn: p.h, p };
+}
+function aspect() { const d = canvasDims(); return d.hIn / d.wIn; }
+
+const stage = $('stage');
+const sctx = stage.getContext('2d');
+let view = { pxPerW: 100, w: 100, h: 100, dpr: 1 };
+
+function layoutStage() {
+  const wrap = $('stageWrap');
+  const d = canvasDims();
+  const a = d.hIn / d.wIn;
+  const availW = Math.max(100, wrap.clientWidth - 60), availH = Math.max(100, wrap.clientHeight - 60);
+  const fit = Math.min(availW, availH / a);
+  const cssW = fit * state.zoom, cssH = cssW * a;
+  const dpr = window.devicePixelRatio || 1;
+  stage.style.width = cssW + 'px'; stage.style.height = cssH + 'px';
+  stage.width = Math.round(cssW * dpr); stage.height = Math.round(cssH * dpr);
+  view = { pxPerW: stage.width, w: stage.width, h: stage.height, dpr, cssW, cssH };
+  render();
+}
+const toPx = (x, y) => ({ x: view.w / 2 + x * view.pxPerW, y: view.h / 2 - y * view.pxPerW });
+const toW = (px, py) => ({ x: (px - view.w / 2) / view.pxPerW, y: -(py - view.h / 2) / view.pxPerW });
+
+/* ---------------- layers ---------------- */
+let uid = 1;
+function newLayer(elId) {
+  const a = aspect();
+  return { uid: uid++, elementId: elId, x: 0, y: 0, scale: Math.min(0.6, a * 0.6), rotation: 0,
+    flipX: false, flipY: false, opacity: 1, knockout: true, knockoutThreshold: 235,
+    trim: { t: 0, r: 0, b: 0, l: 0 }, visible: true, locked: false, piece: null };
+}
+function selLayer() { return state.layers.find(l => l.uid === state.selected) || null; }
+
+async function refreshPiece(layer) {
+  try { layer.piece = await getPiece(layer.elementId, layer.trim, layer.knockout, layer.knockoutThreshold); }
+  catch (e) { layer.piece = null; console.warn(e); }
+  render();
+}
+
+function serializeLayer(l) {
+  return { elementId: l.elementId, x: r4(l.x), y: r4(l.y), scale: r4(l.scale), rotation: r4(l.rotation),
+    flipX: l.flipX, flipY: l.flipY, opacity: r4(l.opacity), knockout: l.knockout, knockoutThreshold: l.knockoutThreshold,
+    trim: { ...l.trim }, visible: l.visible, locked: l.locked };
+}
+function snapshot() {
+  return JSON.stringify({ preset: state.preset, customW: state.customW, customH: state.customH, bg: state.bg,
+    layers: state.layers.map(serializeLayer), selected: state.selected });
+}
+async function restore(s) {
+  const o = JSON.parse(s);
+  state.preset = o.preset; state.customW = o.customW; state.customH = o.customH; state.bg = o.bg;
+  state.layers = o.layers.map(d => Object.assign(newLayer(d.elementId), d, { trim: { ...d.trim } }));
+  state.selected = state.layers.some(l => l.uid === o.selected) ? o.selected : null;
+  syncToolbar();
+  await Promise.all(state.layers.map(refreshPiece));
+  layoutStage();
+  renderAll();
+}
+function pushUndo() {
+  state.undo.push(snapshot());
+  if (state.undo.length > 100) state.undo.shift();
+  state.redo.length = 0;
+  updateUndoButtons();
+}
+function undo() { if (!state.undo.length) return; state.redo.push(snapshot()); restore(state.undo.pop()); updateUndoButtons(); }
+function redo() { if (!state.redo.length) return; state.undo.push(snapshot()); restore(state.redo.pop()); updateUndoButtons(); }
+function updateUndoButtons() { $('btnUndo').disabled = !state.undo.length; $('btnRedo').disabled = !state.redo.length; }
+
+async function addElement(elId) {
+  if (!state.byId.has(elId)) { alert('Unknown element: ' + elId); return; }
+  pushUndo();
+  const l = newLayer(elId);
+  const n = state.layers.length % 6;
+  l.x = n * 0.03; l.y = -n * 0.03;
+  state.layers.push(l);
+  state.selected = l.uid;
+  await refreshPiece(l);
+  renderAll();
+  flash('Added ' + elId);
+}
+function flash(msg) { $('stSel').dataset.flash = msg; $('stSel').textContent = msg; setTimeout(() => { delete $('stSel').dataset.flash; updateStatus(); }, 1800); }
+
+/* ---------------- rendering ---------------- */
+function drawChecker(ctx, w, h, s) {
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#d0d0d0';
+  for (let y = 0, j = 0; y < h; y += s, j++) for (let x = (j % 2) * s; x < w; x += 2 * s) ctx.fillRect(x, y, s, s);
+}
+function layerSizePx(l, pxPerW) {
+  if (!l.piece) return { w: 0, h: 0 };
+  const w = l.scale * pxPerW;
+  return { w, h: w * l.piece.height / l.piece.width };
+}
+function drawLayers(ctx, pxPerW, W, H) {
+  for (const l of state.layers) {
+    if (!l.visible || !l.piece) continue;
+    const cx = W / 2 + l.x * pxPerW, cy = H / 2 - l.y * pxPerW;
+    const s = layerSizePx(l, pxPerW);
+    ctx.save();
+    ctx.globalAlpha = l.opacity;
+    ctx.translate(cx, cy);
+    ctx.rotate(l.rotation * Math.PI / 180);
+    ctx.scale(l.flipX ? -1 : 1, l.flipY ? -1 : 1);
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(l.piece, -s.w / 2, -s.h / 2, s.w, s.h);
+    ctx.restore();
+  }
+}
+function drawBackground(ctx, W, H, bg, px) {
+  if (bg === 'checker') drawChecker(ctx, W, H, Math.max(6, px * 0.04));
+  else { ctx.fillStyle = BACKGROUNDS[bg] || '#fff'; ctx.fillRect(0, 0, W, H); }
+}
+function guideColor() { return (state.bg === 'navy' || state.bg === 'black' || state.bg === 'olive') ? 'rgba(255,255,255,' : 'rgba(20,40,90,'; }
+
+function drawGuides(ctx, W, H, pxPerW, g, dpr) {
+  const a = H / W;
+  const cx = W / 2, cy = H / 2;
+  const lw = Math.max(1, dpr);
+  const gc = guideColor();
+  ctx.save();
+  ctx.lineWidth = lw;
+  if (g.grid) {
+    ctx.strokeStyle = gc + '0.25)'; ctx.beginPath();
+    for (let x = 0.1; x <= 0.5 + 1e-9; x += 0.1) for (const s of [1, -1]) { const px = cx + s * x * pxPerW; ctx.moveTo(px, 0); ctx.lineTo(px, H); }
+    for (let y = 0.1; y <= a / 2 + 1e-9; y += 0.1) for (const s of [1, -1]) { const py = cy + s * y * pxPerW; ctx.moveTo(0, py); ctx.lineTo(W, py); }
+    ctx.stroke();
+    ctx.strokeStyle = gc + '0.4)'; ctx.beginPath();
+    for (let x = -0.5; x <= 0.5 + 1e-9; x += 0.05) { const px = cx + x * pxPerW; ctx.moveTo(px, 0); ctx.lineTo(px, 5 * dpr); ctx.moveTo(px, H); ctx.lineTo(px, H - 5 * dpr); }
+    for (let y = -a / 2; y <= a / 2 + 1e-9; y += 0.05) { const py = cy - y * pxPerW; ctx.moveTo(0, py); ctx.lineTo(5 * dpr, py); ctx.moveTo(W, py); ctx.lineTo(W - 5 * dpr, py); }
+    ctx.stroke();
+    ctx.fillStyle = gc + '0.75)'; ctx.font = (9 * dpr) + 'px system-ui';
+    for (let x = -0.5; x <= 0.5 + 1e-9; x += 0.1) ctx.fillText((Math.round(x * 10) / 10).toFixed(1), cx + x * pxPerW + 2 * dpr, H - 3 * dpr);
+  }
+  if (g.angles) {
+    const len = Math.hypot(W, H);
+    ctx.setLineDash([6 * dpr, 5 * dpr]);
+    const cols = { 30: 'rgba(200,40,40,', 38: 'rgba(30,140,60,', 45: 'rgba(150,60,170,' };
+    for (const ang of [30, 38, 45]) {
+      if (!g.ang[ang]) continue;
+      ctx.strokeStyle = cols[ang] + '0.75)'; ctx.beginPath();
+      for (const sx of [1, -1]) for (const sy of [1, -1]) {
+        const r = ang * Math.PI / 180;
+        ctx.moveTo(cx, cy); ctx.lineTo(cx + sx * Math.cos(r) * len, cy - sy * Math.sin(r) * len);
+      }
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    const R = Math.min(W, H) * 0.42;
+    ctx.strokeStyle = gc + '0.45)'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath();
+    for (let dgr = 0; dgr < 360; dgr += 5) {
+      const r = dgr * Math.PI / 180, t = (dgr % 15 === 0 ? 10 : 5) * dpr;
+      ctx.moveTo(cx + Math.cos(r) * (R - t), cy + Math.sin(r) * (R - t)); ctx.lineTo(cx + Math.cos(r) * R, cy + Math.sin(r) * R);
+    }
+    ctx.stroke();
+  }
+  if (g.boundary) {
+    ctx.strokeStyle = gc + '0.7)'; ctx.lineWidth = 1.5 * dpr; ctx.setLineDash([8 * dpr, 5 * dpr]);
+    const inset = 0.02 * pxPerW;
+    const kind = PRESETS[state.preset].guide;
+    ctx.beginPath();
+    if (kind === 'circle') {
+      ctx.arc(cx, cy, Math.min(W, H) / 2 - inset, 0, Math.PI * 2);
+      ctx.moveTo(Math.min(W, H) / 2 - inset - 0.05 * pxPerW + cx, cy);
+      ctx.arc(cx, cy, Math.min(W, H) / 2 - inset - 0.05 * pxPerW, 0, Math.PI * 2);
+    } else if (kind === 'hex') {
+      const R = Math.min(W, H) / 2 - inset;
+      for (let i = 0; i < 6; i++) { const t = Math.PI / 6 + i * Math.PI / 3; const x = cx + R * Math.cos(t), y = cy + R * Math.sin(t); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.closePath();
+      ctx.moveTo(cx - R * 0.62, cy - R * 0.72); ctx.lineTo(cx + R * 0.62, cy - R * 0.72); ctx.lineTo(cx + R * 0.62, cy + R * 0.1);
+      ctx.quadraticCurveTo(cx + R * 0.55, cy + R * 0.62, cx, cy + R * 0.85);
+      ctx.quadraticCurveTo(cx - R * 0.55, cy + R * 0.62, cx - R * 0.62, cy + R * 0.1);
+      ctx.closePath();
+    } else {
+      ctx.rect(inset, inset, W - 2 * inset, H - 2 * inset);
+      if (kind === 'badge') { ctx.moveTo(cx, inset); ctx.lineTo(cx, H - inset); }
+      if (kind === 'ribbon') { const m = 0.03 * pxPerW; ctx.rect(m, m, W - 2 * m, H - 2 * m); }
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+  if (g.cross) {
+    ctx.strokeStyle = 'rgba(210,40,40,0.8)'; ctx.lineWidth = lw; ctx.beginPath();
+    ctx.moveTo(cx, 0); ctx.lineTo(cx, H); ctx.moveTo(0, cy); ctx.lineTo(W, cy); ctx.stroke();
+    ctx.fillStyle = 'rgba(210,40,40,0.9)'; ctx.font = (10 * dpr) + 'px system-ui';
+    ctx.fillText('x = 0', cx + 4 * dpr, 12 * dpr); ctx.fillText('y = 0', 4 * dpr, cy - 4 * dpr);
+  }
+  ctx.restore();
+}
+
+function handlePositions(l) {
+  const s = layerSizePx(l, view.pxPerW);
+  const c = toPx(l.x, l.y);
+  const rot = l.rotation * Math.PI / 180;
+  const tf = (lx, ly) => ({ x: c.x + lx * Math.cos(rot) - ly * Math.sin(rot), y: c.y + lx * Math.sin(rot) + ly * Math.cos(rot) });
+  const hw = s.w / 2, hh = s.h / 2, off = 26 * view.dpr;
+  return { c, corners: [tf(-hw, -hh), tf(hw, -hh), tf(hw, hh), tf(-hw, hh)], rotate: tf(0, -hh - off), rotBase: tf(0, -hh) };
+}
+function drawSelection(l) {
+  const hp = handlePositions(l);
+  const ctx = sctx, dpr = view.dpr;
+  ctx.save();
+  ctx.strokeStyle = l.locked ? '#999' : '#e0a020'; ctx.lineWidth = 1.5 * dpr; ctx.setLineDash([5 * dpr, 4 * dpr]);
+  ctx.beginPath(); hp.corners.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath(); ctx.stroke();
+  ctx.setLineDash([]);
+  if (!l.locked) {
+    ctx.beginPath(); ctx.moveTo(hp.rotBase.x, hp.rotBase.y); ctx.lineTo(hp.rotate.x, hp.rotate.y); ctx.stroke();
+    const hs = 5 * dpr;
+    ctx.fillStyle = '#fff';
+    for (const p of hp.corners) { ctx.fillRect(p.x - hs, p.y - hs, hs * 2, hs * 2); ctx.strokeRect(p.x - hs, p.y - hs, hs * 2, hs * 2); }
+    ctx.beginPath(); ctx.arc(hp.rotate.x, hp.rotate.y, hs * 1.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  }
+  ctx.restore();
+}
+function render() {
+  const { w, h, dpr, pxPerW } = view;
+  sctx.setTransform(1, 0, 0, 1, 0, 0);
+  sctx.clearRect(0, 0, w, h);
+  drawBackground(sctx, w, h, state.bg, pxPerW);
+  drawLayers(sctx, pxPerW, w, h);
+  drawGuides(sctx, w, h, pxPerW, state.guides, dpr);
+  const l = selLayer();
+  if (l && l.visible) drawSelection(l);
+}
+
+/* ---------------- pointer interaction ---------------- */
+let drag = null;
+function evtPx(e) {
+  const r = stage.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * (stage.width / r.width), y: (e.clientY - r.top) * (stage.height / r.height) };
+}
+function hitLayer(p) {
+  for (let i = state.layers.length - 1; i >= 0; i--) {
+    const l = state.layers[i];
+    if (!l.visible || !l.piece) continue;
+    const c = toPx(l.x, l.y), s = layerSizePx(l, view.pxPerW);
+    const rot = -l.rotation * Math.PI / 180;
+    const dx = p.x - c.x, dy = p.y - c.y;
+    const lx = dx * Math.cos(rot) - dy * Math.sin(rot), ly = dx * Math.sin(rot) + dy * Math.cos(rot);
+    if (Math.abs(lx) <= s.w / 2 && Math.abs(ly) <= s.h / 2) return l;
+  }
+  return null;
+}
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+
+stage.addEventListener('pointerdown', (e) => {
+  const p = evtPx(e);
+  const l = selLayer();
+  if (l && l.visible && !l.locked && l.piece) {
+    const hp = handlePositions(l), tol = 9 * view.dpr;
+    if (dist(p, hp.rotate) <= tol) { pushUndo(); drag = { mode: 'rotate', l }; stage.setPointerCapture(e.pointerId); return; }
+    const ci = hp.corners.findIndex(c => dist(p, c) <= tol);
+    if (ci >= 0) { pushUndo(); drag = { mode: 'scale', l, d0: dist(p, hp.c), s0: l.scale }; stage.setPointerCapture(e.pointerId); return; }
+  }
+  const hit = hitLayer(p);
+  if (hit) {
+    state.selected = hit.uid;
+    if (!hit.locked) { pushUndo(); const w = toW(p.x, p.y); drag = { mode: 'move', l: hit, ox: w.x - hit.x, oy: w.y - hit.y }; stage.setPointerCapture(e.pointerId); }
+    renderAll();
+  } else { state.selected = null; renderAll(); }
+});
+stage.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const p = evtPx(e), l = drag.l;
+  if (drag.mode === 'move') {
+    const w = toW(p.x, p.y);
+    let nx = w.x - drag.ox, ny = w.y - drag.oy;
+    if (state.guides.snap) { nx = Math.round(nx / 0.05) * 0.05; ny = Math.round(ny / 0.05) * 0.05; }
+    l.x = nx; l.y = ny;
+  } else if (drag.mode === 'scale') {
+    const c = toPx(l.x, l.y);
+    l.scale = Math.max(0.01, drag.s0 * dist(p, c) / Math.max(1, drag.d0));
+  } else if (drag.mode === 'rotate') {
+    const c = toPx(l.x, l.y);
+    let ang = Math.atan2(p.y - c.y, p.x - c.x) * 180 / Math.PI + 90;
+    if (e.shiftKey) ang = Math.round(ang / 15) * 15;
+    ang = ((ang + 180) % 360 + 360) % 360 - 180;
+    l.rotation = ang;
+  }
+  render(); syncProps(); updateStatus();
+});
+function endDrag() { if (drag) { drag = null; renderAll(); } }
+stage.addEventListener('pointerup', endDrag);
+stage.addEventListener('pointercancel', endDrag);
+
+/* ---------------- keyboard ---------------- */
+window.addEventListener('keydown', (e) => {
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+  if (document.querySelector('dialog[open]')) return;
+  const mod = e.ctrlKey || e.metaKey;
+  if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+  if (mod && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); return; }
+  const l = selLayer();
+  if (!l) return;
+  if (mod && e.key.toLowerCase() === 'd') { e.preventDefault(); layerAction('dup'); return; }
+  if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); layerAction('del'); return; }
+  if (l.locked) return;
+  const step = e.shiftKey ? 0.1 : 0.01;
+  const mv = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] }[e.key];
+  if (mv) { e.preventDefault(); pushUndo(); l.x += mv[0]; l.y += mv[1]; renderAll(); }
+});
+
+/* ---------------- library panel ---------------- */
+function buildCatTabs() {
+  const counts = { all: state.elements.length };
+  for (const e of state.elements) counts[e.category] = (counts[e.category] || 0) + 1;
+  for (const [host, key] of [[$('catTabs'), 'cat'], [$('sheetTabs'), 'sheetCat']]) {
+    host.innerHTML = '';
+    for (const [id, label] of CATS) {
+      const b = document.createElement('button');
+      b.dataset.cat = id;
+      b.innerHTML = esc(label) + (host.id === 'catTabs' ? '<span class="cnt">' + (counts[id] || 0) + '</span>' : '');
+      b.classList.toggle('on', state[key] === id);
+      b.onclick = () => { state[key] = id; [...host.children].forEach(x => x.classList.toggle('on', x.dataset.cat === id)); if (host.id === 'catTabs') renderLibrary(); else renderSheets(); };
+      host.appendChild(b);
+    }
+  }
+}
+function matches(e, q) {
+  if (!q) return true;
+  q = q.toLowerCase();
+  return [e.id, e.name, e.uses, e.sheet, CAT_LABEL[e.category] || e.category].some(s => (s || '').toLowerCase().includes(q));
+}
+function alphaBounds(cv) {
+  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+  let x0 = cv.width, y0 = cv.height, x1 = -1, y1 = -1;
+  for (let y = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++) {
+    if (d[(y * cv.width + x) * 4 + 3] > 12) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  if (x1 < 0) return { x: 0, y: 0, w: cv.width, h: cv.height };
+  const pad = 4;
+  x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(cv.width - 1, x1 + pad); y1 = Math.min(cv.height - 1, y1 + pad);
+  return { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+}
+async function thumbCanvas(elId) {
+  const piece = await getPiece(elId, null, true, 235);
+  const bb = alphaBounds(piece);
+  const cv = document.createElement('canvas');
+  const s = Math.min(220 / bb.w, 180 / bb.h, 1);
+  cv.width = Math.max(1, Math.round(bb.w * s)); cv.height = Math.max(1, Math.round(bb.h * s));
+  cv.getContext('2d').drawImage(piece, bb.x, bb.y, bb.w, bb.h, 0, 0, cv.width, cv.height);
+  return cv;
+}
+/* file:// fallback thumbnail: crop the sheet cell with CSS background positioning (no pixel reads). */
+async function spriteThumb(e) {
+  const img = await loadImage(e.sheet);
+  const c = cellRect(e, img);
+  const box = 84, s = Math.min(120 / c.sw, box / c.sh);
+  const d = document.createElement('div');
+  d.style.width = Math.round(c.sw * s) + 'px'; d.style.height = Math.round(c.sh * s) + 'px';
+  d.style.backgroundImage = 'url("' + e.sheet + '")';
+  d.style.backgroundSize = (img.naturalWidth * s) + 'px ' + (img.naturalHeight * s) + 'px';
+  d.style.backgroundPosition = (-c.sx * s) + 'px ' + (-c.sy * s) + 'px';
+  d.style.backgroundRepeat = 'no-repeat';
+  return d;
+}
+
+async function renderLibrary() {
+  const list = $('libList');
+  const items = state.elements.filter(e => (state.cat === 'all' || e.category === state.cat) && matches(e, state.query));
+  $('libCount').textContent = '(' + items.length + ')';
+  list.innerHTML = '';
+  if (!items.length) { list.innerHTML = '<div class="muted">No elements match.</div>'; return; }
+  for (const e of items) {
+    const card = document.createElement('div');
+    card.className = 'card' + (FLAGS[e.id] ? ' flag' : '');
+    card.dataset.id = e.id;
+    const th = document.createElement('div'); th.className = 'thumb'; th.title = 'Click to open in the Tracing Inspector';
+    th.onclick = () => openTrace(e.id);
+    const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = e.name;
+    const id = document.createElement('div'); id.className = 'id'; id.textContent = e.id + ' · ' + e.cell.label;
+    card.append(th, nm, id);
+    if (FLAGS[e.id]) { const f = document.createElement('div'); f.className = 'flagnote'; f.textContent = '⚠ ' + FLAGS[e.id]; card.appendChild(f); }
+    const acts = document.createElement('div'); acts.className = 'acts';
+    const add = document.createElement('button'); add.className = 'primary addBtn'; add.textContent = '+ Add'; add.onclick = () => addElement(e.id);
+    const tr = document.createElement('button'); tr.textContent = 'Trace'; tr.title = 'Open tracing inspector'; tr.onclick = () => openTrace(e.id);
+    acts.append(add, tr);
+    card.appendChild(acts);
+    list.appendChild(card);
+    thumbCanvas(e.id).then(cv => th.appendChild(cv)).catch(() => spriteThumb(e).then(n => th.appendChild(n)).catch(() => { th.textContent = 'image missing'; }));
+  }
+}
+
+/* ---------------- right panel ---------------- */
+function renderLayers() {
+  const ul = $('layerList');
+  ul.innerHTML = '';
+  $('layerCount').textContent = state.layers.length ? '(' + state.layers.length + ')' : '';
+  if (!state.layers.length) { ul.innerHTML = '<li class="muted" style="cursor:default">No layers yet. Use + Add in the library.</li>'; return; }
+  for (let i = state.layers.length - 1; i >= 0; i--) {
+    const l = state.layers[i];
+    const el = state.byId.get(l.elementId);
+    const li = document.createElement('li');
+    li.dataset.uid = l.uid;
+    li.className = (l.uid === state.selected ? 'sel ' : '') + (l.visible ? '' : 'hid');
+    li.onclick = () => { state.selected = l.uid; renderAll(); };
+    const t = document.createElement('canvas'); t.width = 30; t.height = 30;
+    if (l.piece) { const s = Math.min(30 / l.piece.width, 30 / l.piece.height); const w = l.piece.width * s, h = l.piece.height * s; t.getContext('2d').drawImage(l.piece, (30 - w) / 2, (30 - h) / 2, w, h); }
+    const nm = document.createElement('span'); nm.className = 'lname'; nm.textContent = (el ? el.name : l.elementId); nm.title = l.elementId;
+    const lb = document.createElement('span'); lb.className = 'lbtns';
+    const mk = (txt, title, fn) => { const b = document.createElement('button'); b.className = 'mini'; b.textContent = txt; b.title = title; b.onclick = (ev) => { ev.stopPropagation(); state.selected = l.uid; fn(); }; return b; };
+    lb.append(mk(l.visible ? '👁' : '🚫', 'Hide/show', () => layerAction('hide')), mk(l.locked ? '🔒' : '🔓', 'Lock/unlock', () => layerAction('lock')));
+    li.append(t, nm, lb);
+    ul.appendChild(li);
+  }
+}
+function layerAction(act) {
+  const l = selLayer();
+  if (!l) return;
+  const i = state.layers.indexOf(l);
+  pushUndo();
+  if (act === 'up' && i < state.layers.length - 1) { state.layers.splice(i, 1); state.layers.splice(i + 1, 0, l); }
+  if (act === 'down' && i > 0) { state.layers.splice(i, 1); state.layers.splice(i - 1, 0, l); }
+  if (act === 'dup') { const c = Object.assign(newLayer(l.elementId), serializeLayer(l), { trim: { ...l.trim }, piece: l.piece }); c.x += 0.05; c.y -= 0.05; state.layers.splice(i + 1, 0, c); state.selected = c.uid; }
+  if (act === 'hide') l.visible = !l.visible;
+  if (act === 'lock') l.locked = !l.locked;
+  if (act === 'del') { state.layers.splice(i, 1); state.selected = null; }
+  renderAll();
+}
+function specHtml(el) {
+  const g = state.sheetGrid.get(el.sheet);
+  const style = (state.catalog && state.catalog.style) || {};
+  const rows = [
+    ['ID', '<span class="mono">' + esc(el.id) + '</span>'],
+    ['Name', esc(el.name)],
+    ['Category', el.generated ? 'Generated (session) · intended: ' + esc(CAT_LABEL[(gen.items.get(el.id) || {}).category] || '') : esc(CAT_LABEL[el.category] || el.category)],
+    ['Sheet', el.generated ? 'generated in studio (session library)' : '<a href="' + esc(el.sheet) + '" target="_blank" rel="noopener">' + esc(el.sheet) + '</a>'],
+    ['Grid cell', esc(el.cell.label) + (g ? ' (' + g.cols + ' cols × ' + g.rows + ' rows)' : '')],
+    ['Uses', esc(el.uses || '')],
+    ['Status', esc(el.status || '')],
+    ['Fill / stroke', '<span class="sw" style="background:' + esc(style.fill || '#C9A449') + '"></span> ' + esc(style.fill || '#C9A449') + ' · <span class="sw" style="background:' + esc(style.stroke || '#1B150A') + '"></span> ' + esc(style.stroke || '#1B150A')],
+    ['Lineweight', '0.009 W uniform (house eagle tracing spec)'],
+  ];
+  if (FLAGS[el.id]) rows.push(['⚠ Review', '<span class="flagnote">' + esc(FLAGS[el.id]) + '</span>']);
+  return rows.map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('');
+}
+function syncProps() {
+  const l = selLayer();
+  const ids = ['pX', 'pY', 'pScale', 'pRot', 'pOpacity', 'pThr', 'pFlipX', 'pFlipY', 'pKnock', 'pTrimT', 'pTrimB', 'pTrimL', 'pTrimR'];
+  for (const id of ids) $(id).disabled = !l;
+  document.querySelectorAll('[data-align],[data-lact],#btnTraceSel').forEach(b => b.disabled = !l);
+  if (!l) { $('selInfo').textContent = 'Select a layer on the canvas or in the list.'; $('elemSpec').innerHTML = '<dd class="muted">—</dd>'; return; }
+  $('selInfo').innerHTML = '<span class="mono">' + esc(l.elementId) + '</span>' + (l.locked ? ' · 🔒 locked' : '');
+  if (document.activeElement !== $('pX')) $('pX').value = r4(l.x);
+  if (document.activeElement !== $('pY')) $('pY').value = r4(l.y);
+  if (document.activeElement !== $('pScale')) $('pScale').value = r4(l.scale);
+  if (document.activeElement !== $('pRot')) $('pRot').value = Math.round(l.rotation * 10) / 10;
+  $('pOpacity').value = l.opacity;
+  $('pThr').value = l.knockoutThreshold; $('pThrVal').textContent = l.knockoutThreshold;
+  $('pFlipX').checked = l.flipX; $('pFlipY').checked = l.flipY; $('pKnock').checked = l.knockout;
+  $('pTrimT').value = l.trim.t; $('pTrimB').value = l.trim.b; $('pTrimL').value = l.trim.l; $('pTrimR').value = l.trim.r;
+  const el = state.byId.get(l.elementId);
+  $('elemSpec').innerHTML = el ? specHtml(el) : '';
+}
+function bindProps() {
+  const num = (id, fn, refresh) => {
+    $(id).addEventListener('change', async () => {
+      const l = selLayer(); if (!l) return;
+      const v = parseFloat($(id).value); if (!isFinite(v)) { syncProps(); return; }
+      pushUndo(); fn(l, v); if (refresh) await refreshPiece(l); renderAll();
+    });
+  };
+  num('pX', (l, v) => l.x = v);
+  num('pY', (l, v) => l.y = v);
+  num('pScale', (l, v) => l.scale = Math.max(0.01, v));
+  num('pRot', (l, v) => l.rotation = v);
+  num('pTrimT', (l, v) => l.trim.t = clamp(v, 0, 90), true);
+  num('pTrimB', (l, v) => l.trim.b = clamp(v, 0, 90), true);
+  num('pTrimL', (l, v) => l.trim.l = clamp(v, 0, 90), true);
+  num('pTrimR', (l, v) => l.trim.r = clamp(v, 0, 90), true);
+  let opPushed = false;
+  $('pOpacity').addEventListener('pointerdown', () => { opPushed = false; });
+  $('pOpacity').addEventListener('input', () => { const l = selLayer(); if (!l) return; if (!opPushed) { pushUndo(); opPushed = true; } l.opacity = parseFloat($('pOpacity').value); render(); });
+  let thrTimer = null, thrPushed = false;
+  $('pThr').addEventListener('pointerdown', () => { thrPushed = false; });
+  $('pThr').addEventListener('input', () => {
+    const l = selLayer(); if (!l) return;
+    if (!thrPushed) { pushUndo(); thrPushed = true; }
+    l.knockoutThreshold = parseInt($('pThr').value, 10); $('pThrVal').textContent = l.knockoutThreshold;
+    clearTimeout(thrTimer); thrTimer = setTimeout(() => refreshPiece(l).then(renderLayers), 60);
+  });
+  for (const [id, key] of [['pFlipX', 'flipX'], ['pFlipY', 'flipY'], ['pKnock', 'knockout']]) {
+    $(id).addEventListener('change', async () => { const l = selLayer(); if (!l) return; pushUndo(); l[key] = $(id).checked; if (key === 'knockout') await refreshPiece(l); renderAll(); });
+  }
+  document.querySelectorAll('[data-align]').forEach(b => b.onclick = () => {
+    const l = selLayer(); if (!l) return;
+    pushUndo();
+    const a = aspect();
+    const s = l.piece ? l.piece.height / l.piece.width : 1;
+    switch (b.dataset.align) {
+      case 'cx': l.x = 0; break;
+      case 'cy': l.y = 0; break;
+      case 'c': l.x = 0; l.y = 0; break;
+      case 'mw': l.scale = 1; break;
+      case 'mh': l.scale = a / s; break;
+      case 'r0': l.rotation = 0; break;
+    }
+    renderAll();
+  });
+  document.querySelectorAll('[data-lact]').forEach(b => b.onclick = () => layerAction(b.dataset.lact));
+  $('btnTraceSel').onclick = () => { const l = selLayer(); if (l) openTrace(l.elementId); };
+}
+function renderCanvasSpec() {
+  const d = canvasDims();
+  const rows = [
+    ['Preset', esc(d.p.name)],
+    ['Size', d.wIn + '" × ' + d.hIn + '"'],
+    ['Normalized', '1.000 W × ' + r4(d.hIn / d.wIn) + ' W (W = ' + d.wIn + '")'],
+    ['Origin', 'canvas centre, +X right, +Y up'],
+    ['Layers', String(state.layers.length)],
+    ['Note', esc(d.p.note)],
+  ];
+  $('canvasSpec').innerHTML = rows.map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('');
+}
+function updateStatus() {
+  if ($('stSel').dataset.flash) return;
+  const d = canvasDims();
+  $('stPreset').textContent = d.p.name + ' · ' + d.wIn + '" × ' + d.hIn + '" · W = ' + d.wIn + '"';
+  const l = selLayer();
+  $('stSel').textContent = l ? l.elementId + '  x=' + r4(l.x) + 'W  y=' + r4(l.y) + 'W  scale=' + r4(l.scale) + 'W  rot=' + (Math.round(l.rotation * 10) / 10) + '°' : 'No layer selected';
+}
+function renderAll() { render(); renderLayers(); syncProps(); renderCanvasSpec(); updateStatus(); updateUndoButtons(); }
+
+/* ---------------- toolbar ---------------- */
+function syncToolbar() {
+  $('presetSel').value = state.preset;
+  $('customDims').hidden = state.preset !== 'custom';
+  $('customW').value = state.customW; $('customH').value = state.customH;
+  $('bgSel').value = state.bg;
+  $('zoom').value = Math.round(state.zoom * 100); $('zoomVal').textContent = Math.round(state.zoom * 100) + '%';
+}
+function buildToolbar() {
+  const sel = $('presetSel');
+  for (const [k, p] of Object.entries(PRESETS)) { const o = document.createElement('option'); o.value = k; o.textContent = p.name + (k !== 'custom' ? ' — ' + p.w + '" × ' + p.h + '"' : ''); sel.appendChild(o); }
+  sel.onchange = () => { pushUndo(); state.preset = sel.value; syncToolbar(); layoutStage(); renderAll(); };
+  for (const id of ['customW', 'customH']) $(id).onchange = () => {
+    pushUndo();
+    state.customW = clamp(parseFloat($('customW').value) || 3, 0.25, 40);
+    state.customH = clamp(parseFloat($('customH').value) || 3, 0.25, 40);
+    syncToolbar(); layoutStage(); renderAll();
+  };
+  $('bgSel').onchange = () => { state.bg = $('bgSel').value; render(); };
+  $('zoom').oninput = () => { state.zoom = parseInt($('zoom').value, 10) / 100; $('zoomVal').textContent = Math.round(state.zoom * 100) + '%'; layoutStage(); };
+  $('zoomFit').onclick = () => { state.zoom = 1; syncToolbar(); layoutStage(); };
+  const gt = (id, key) => { $(id).onclick = () => { state.guides[key] = !state.guides[key]; $(id).classList.toggle('on', state.guides[key]); render(); }; };
+  gt('gBoundary', 'boundary'); gt('gCross', 'cross'); gt('gGrid', 'grid'); gt('gSnap', 'snap'); gt('gAngles', 'angles');
+  document.querySelectorAll('.ang').forEach(c => c.onchange = () => { state.guides.ang[c.dataset.a] = c.checked; render(); });
+  $('btnUndo').onclick = undo; $('btnRedo').onclick = redo;
+  $('btnClear').onclick = () => { if (!state.layers.length) return; if (confirm('Clear all layers from the canvas?')) { pushUndo(); state.layers = []; state.selected = null; renderAll(); } };
+  $('btnExportPng').onclick = exportPng;
+  $('btnExportJson').onclick = exportJson;
+  $('btnImportJson').onclick = () => $('importFile').click();
+  $('importFile').onchange = importJson;
+  window.addEventListener('resize', layoutStage);
+}
+function download(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function exportCanvas(dpi, withGuides) {
+  const d = canvasDims();
+  const W = Math.round(d.wIn * dpi), H = Math.round(d.hIn * dpi);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  if (state.bg !== 'checker') { ctx.fillStyle = BACKGROUNDS[state.bg] || '#fff'; ctx.fillRect(0, 0, W, H); }
+  drawLayers(ctx, W, W, H);
+  if (withGuides) drawGuides(ctx, W, H, W, state.guides, Math.max(1, dpi / 150));
+  return cv;
+}
+function exportPng() {
+  const dpi = parseInt($('dpi').value, 10) || 300;
+  const cv = exportCanvas(dpi, $('expGuides').checked);
+  try { cv.toBlob(b => download(b, 'insignia-' + state.preset + '-' + dpi + 'dpi.png'), 'image/png'); }
+  catch (e) { alert('PNG export is blocked because the page was opened via file:// (the browser treats local images as cross-origin). Serve the folder over HTTP, e.g. python3 -m http.server, or use the GitHub Pages site.'); return; }
+  flash('Exported PNG ' + cv.width + '×' + cv.height + ' px');
+}
+function recipe() {
+  const d = canvasDims();
+  const o = {
+    schema: 'insignia-assembly/v1',
+    library: 'sergioSHKLR/insignia-library',
+    preset: state.preset,
+    canvas: { width_in: d.wIn, height_in: d.hIn, unit: 'W', W_in: d.wIn, height_W: r4(d.hIn / d.wIn), origin: 'center; +x right, +y up', background: state.bg },
+    coordinates: 'Layer x,y = piece centre in W from canvas centre; scale = piece width in W (cell crop incl. trim); rotation degrees clockwise.',
+    layers: state.layers.map((l, i) => Object.assign({ zIndex: i }, serializeLayer(l))),
+  };
+  const used = [...new Set(state.layers.map(l => l.elementId).filter(isGen))];
+  if (used.length) o.generated = used.filter(id => gen.items.has(id)).map(id => { const g = gen.items.get(id); return { id: g.id, name: g.name, category: g.category, prompt: g.prompt, dataUrl: g.dataUrl }; });
+  return o;
+}
+function exportJson() {
+  download(new Blob([JSON.stringify(recipe(), null, 2)], { type: 'application/json' }), 'insignia-' + state.preset + '-recipe.json');
+}
+async function loadRecipeObject(o) {
+  const layers = Array.isArray(o.layers) ? o.layers : null;
+  if (!layers) throw new Error('No "layers" array');
+  pushUndo();
+  if (o.preset && PRESETS[o.preset]) state.preset = o.preset;
+  if (o.canvas) {
+    if (state.preset === 'custom') { state.customW = +o.canvas.width_in || 3; state.customH = +o.canvas.height_in || 3; }
+    if (o.canvas.background && o.canvas.background in BACKGROUNDS) state.bg = o.canvas.background;
+  }
+  for (const g of (Array.isArray(o.generated) ? o.generated : [])) {
+    if (g && g.id && isGen(g.id) && g.dataUrl && !gen.items.has(g.id)) { const item = { id: g.id, name: g.name || g.id, category: g.category || 'shared-motifs', prompt: g.prompt || '', dataUrl: g.dataUrl, created: new Date().toISOString() }; registerGenerated(item); await idbPut(item); }
+  }
+  renderGeneratedSection();
+  const missing = [];
+  const sorted = layers.slice().sort((a, b) => (a.zIndex ?? 0) - (b.zIndex ?? 0));
+  const out = [];
+  for (const d of sorted) {
+    if (!state.byId.has(d.elementId)) { missing.push(d.elementId); continue; }
+    const l = newLayer(d.elementId);
+    Object.assign(l, {
+      x: +d.x || 0, y: +d.y || 0, scale: +d.scale || 0.5, rotation: +d.rotation || 0,
+      flipX: !!d.flipX, flipY: !!d.flipY, opacity: d.opacity == null ? 1 : +d.opacity,
+      knockout: d.knockout == null ? true : !!d.knockout, knockoutThreshold: d.knockoutThreshold || 235,
+      trim: Object.assign({ t: 0, r: 0, b: 0, l: 0 }, d.trim || {}),
+      visible: d.visible !== false, locked: !!d.locked,
+    });
+    out.push(l);
+  }
+  state.layers = out; state.selected = null;
+  await Promise.all(state.layers.map(refreshPiece));
+  syncToolbar(); layoutStage(); renderAll();
+  return { loaded: out.length, missing };
+}
+async function importJson() {
+  const f = $('importFile').files[0]; if (!f) return;
+  try {
+    const r = await loadRecipeObject(JSON.parse(await f.text()));
+    flash('Imported ' + r.loaded + ' layers' + (r.missing.length ? ' · skipped unknown: ' + r.missing.join(', ') : ''));
+  } catch (e) { alert('Could not import recipe: ' + e.message); }
+  $('importFile').value = '';
+}
+
+/* ---------------- sheet view ---------------- */
+function renderSheets() {
+  const grid = $('sheetGrid');
+  grid.innerHTML = '';
+  for (const s of state.sheets) {
+    if (state.sheetCat !== 'all' && s.category !== state.sheetCat) continue;
+    const g = state.sheetGrid.get(s.file);
+    const card = document.createElement('div'); card.className = 'sheetCard';
+    card.innerHTML = '<h3>' + esc(s.title) + '</h3><div class="meta">' + esc(s.file) + ' · ' + g.cols + ' cols × ' + g.rows + ' rows · ' + esc(CAT_LABEL[s.category] || s.category) + ' · ' + esc(s.origin || '') + '</div>';
+    const box = document.createElement('div'); box.className = 'sheetBox';
+    const img = document.createElement('img'); img.src = s.file; img.alt = s.title; img.loading = 'lazy';
+    box.appendChild(img);
+    for (const e of state.elements.filter(e => e.sheet === s.file)) {
+      const b = document.createElement('button'); b.className = 'cellBtn';
+      b.dataset.id = e.id;
+      b.style.left = ((e.cell.col - 1) / g.cols * 100) + '%'; b.style.top = ((e.cell.row - 1) / g.rows * 100) + '%';
+      b.style.width = (100 / g.cols) + '%'; b.style.height = (100 / g.rows) + '%';
+      b.title = e.id + ' — ' + e.name + ' (click: add to canvas, Shift+click: trace)';
+      b.innerHTML = '<span>' + esc(e.cell.label) + '</span>';
+      b.onclick = (ev) => { if (ev.shiftKey) openTrace(e.id); else { addElement(e.id); $('sheetsDlg').close(); } };
+      box.appendChild(b);
+    }
+    card.appendChild(box);
+    const foot = document.createElement('div'); foot.className = 'btns';
+    foot.innerHTML = '<a href="' + esc(s.file) + '" target="_blank" rel="noopener">Open full sheet ↗</a>';
+    card.appendChild(foot);
+    grid.appendChild(card);
+  }
+}
+
+/* ---------------- tracing inspector ---------------- */
+const trace = { el: null, zoom: 1, panX: 0, panY: 0, baseW: 0, baseH: 0 };
+async function openTrace(elId) {
+  const el = state.byId.get(elId); if (!el) return;
+  trace.el = el; trace.zoom = 1; trace.panX = 0; trace.panY = 0;
+  $('tZoom').value = 1;
+  let img, c;
+  if (el.generated) { img = await dataUrlToImage(gen.items.get(elId).dataUrl); c = { sx: 0, sy: 0, sw: img.naturalWidth, sh: img.naturalHeight }; }
+  else { img = await loadImage(el.sheet); c = cellRect(el, img); }
+  const cv = $('traceImg');
+  cv.width = Math.round(c.sw); cv.height = Math.round(c.sh);
+  cv.getContext('2d').drawImage(img, c.sx, c.sy, c.sw, c.sh, 0, 0, cv.width, cv.height);
+  $('traceOv').width = cv.width; $('traceOv').height = cv.height;
+  $('traceTitle').textContent = 'Tracing Inspector · ' + el.name;
+  $('traceSpec').innerHTML = specHtml(el);
+  $('traceFull').href = el.generated ? gen.items.get(elId).dataUrl : el.sheet;
+  $('traceCell').href = cv.toDataURL('image/png');
+  $('traceCell').download = el.id.replace(/[^a-z0-9.\-]+/gi, '_') + '-' + el.cell.label + '.png';
+  if (!$('traceDlg').open) $('traceDlg').showModal();
+  requestAnimationFrame(layoutTrace);
+}
+function layoutTrace() {
+  const st = $('traceStage'), cv = $('traceImg');
+  if (!cv.width) return;
+  const fit = Math.min((st.clientWidth - 20) / cv.width, (st.clientHeight - 20) / cv.height);
+  trace.baseW = cv.width * fit; trace.baseH = cv.height * fit;
+  const w = trace.baseW * trace.zoom, h = trace.baseH * trace.zoom;
+  const inner = $('traceInner');
+  inner.style.width = w + 'px'; inner.style.height = h + 'px';
+  inner.style.transform = 'translate(' + trace.panX + 'px,' + trace.panY + 'px)';
+  for (const c of [cv, $('traceOv')]) { c.style.width = w + 'px'; c.style.height = h + 'px'; }
+  cv.style.opacity = $('tOpacity').value;
+  $('tZoomVal').textContent = trace.zoom.toFixed(1) + '×';
+  drawTraceOverlay();
+}
+function drawTraceOverlay() {
+  const ov = $('traceOv'), ctx = ov.getContext('2d');
+  const w = ov.width, h = ov.height;
+  ctx.clearRect(0, 0, w, h);
+  const cx = w / 2, cy = h / 2;
+  const lw = Math.max(1, w / 400);
+  ctx.lineWidth = lw;
+  if ($('tGrid').checked) {
+    ctx.strokeStyle = 'rgba(20,60,140,0.35)'; ctx.beginPath();
+    for (let x = 0.1; x <= 0.5 + 1e-9; x += 0.1) for (const s of [-1, 1]) { const px = cx + s * x * w; ctx.moveTo(px, 0); ctx.lineTo(px, h); }
+    const halfH = h / w / 2;
+    for (let y = 0.1; y <= halfH + 1e-9; y += 0.1) for (const s of [-1, 1]) { const py = cy + s * y * w; ctx.moveTo(0, py); ctx.lineTo(w, py); }
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(20,60,140,0.75)'; ctx.font = Math.round(w / 45) + 'px system-ui';
+    for (let x = -0.4; x <= 0.4 + 1e-9; x += 0.1) ctx.fillText(x.toFixed(1), cx + x * w + 2, h - 4);
+  }
+  if ($('tAngles').checked) {
+    const len = Math.hypot(w, h);
+    const cols = { 30: 'rgba(200,40,40,0.75)', 38: 'rgba(30,130,60,0.75)', 45: 'rgba(150,60,170,0.75)' };
+    ctx.setLineDash([6 * lw, 5 * lw]);
+    document.querySelectorAll('.tang').forEach(c => {
+      if (!c.checked) return;
+      const r = +c.dataset.a * Math.PI / 180;
+      ctx.strokeStyle = cols[c.dataset.a]; ctx.beginPath();
+      for (const sx of [-1, 1]) for (const sy of [-1, 1]) { ctx.moveTo(cx, cy); ctx.lineTo(cx + sx * Math.cos(r) * len, cy - sy * Math.sin(r) * len); }
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+    const R = Math.min(w, h) * 0.45;
+    ctx.strokeStyle = 'rgba(20,60,140,0.5)'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath();
+    for (let dgr = 0; dgr < 360; dgr += 5) { const r = dgr * Math.PI / 180, t = (dgr % 15 === 0 ? 0.035 : 0.018) * w; ctx.moveTo(cx + Math.cos(r) * (R - t), cy + Math.sin(r) * (R - t)); ctx.lineTo(cx + Math.cos(r) * R, cy + Math.sin(r) * R); }
+    ctx.stroke();
+  }
+  if ($('tCross').checked) {
+    ctx.strokeStyle = 'rgba(210,40,40,0.85)'; ctx.beginPath();
+    ctx.moveTo(cx, 0); ctx.lineTo(cx, h); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+  }
+}
+function bindTrace() {
+  $('tZoom').oninput = () => { trace.zoom = parseFloat($('tZoom').value); layoutTrace(); };
+  $('tOpacity').oninput = layoutTrace;
+  $('tCenter').onclick = () => { trace.panX = 0; trace.panY = 0; trace.zoom = 1; $('tZoom').value = 1; layoutTrace(); };
+  for (const id of ['tCross', 'tGrid', 'tAngles']) $(id).onchange = drawTraceOverlay;
+  document.querySelectorAll('.tang').forEach(c => c.onchange = drawTraceOverlay);
+  $('traceAdd').onclick = () => { if (trace.el) { addElement(trace.el.id); $('traceDlg').close(); } };
+  let pd = null;
+  const st = $('traceStage');
+  st.addEventListener('pointerdown', e => { pd = { x: e.clientX, y: e.clientY, px: trace.panX, py: trace.panY }; st.setPointerCapture(e.pointerId); });
+  st.addEventListener('pointermove', e => { if (!pd) return; trace.panX = pd.px + e.clientX - pd.x; trace.panY = pd.py + e.clientY - pd.y; layoutTrace(); });
+  st.addEventListener('pointerup', () => pd = null);
+  st.addEventListener('wheel', e => { e.preventDefault(); trace.zoom = clamp(trace.zoom * (e.deltaY < 0 ? 1.1 : 0.9), 1, 4); $('tZoom').value = trace.zoom; layoutTrace(); }, { passive: false });
+}
+
+/* ---------------- schematics ---------------- */
+function mdInline(s) {
+  s = esc(s);
+  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  s = s.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<i>$2</i>');
+  s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  return s;
+}
+function mdToHtml(md) {
+  const lines = md.split(/\r?\n/);
+  let out = '', i = 0, inList = false;
+  const closeList = () => { if (inList) { out += '</ul>'; inList = false; } };
+  while (i < lines.length) {
+    const ln = lines[i];
+    if (/^```/.test(ln)) {
+      closeList();
+      const buf = []; i++;
+      while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]);
+      i++;
+      out += '<pre><button class="copyBtn">Copy</button><code>' + esc(buf.join('\n')) + '</code></pre>';
+      continue;
+    }
+    if (/^\s*\|/.test(ln)) {
+      closeList();
+      const rows = [];
+      while (i < lines.length && /^\s*\|/.test(lines[i])) rows.push(lines[i++]);
+      const cells = r => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+      out += '<table>';
+      rows.forEach((r, k) => {
+        if (/^\s*\|?\s*:?-{2,}/.test(r)) return;
+        const tag = k === 0 ? 'th' : 'td';
+        out += '<tr>' + cells(r).map(c => '<' + tag + '>' + mdInline(c) + '</' + tag + '>').join('') + '</tr>';
+      });
+      out += '</table>';
+      continue;
+    }
+    let m;
+    if ((m = /^(#{1,4})\s+(.*)$/.exec(ln))) { closeList(); const n = m[1].length; out += '<h' + n + '>' + mdInline(m[2]) + '</h' + n + '>'; i++; continue; }
+    if (/^\s*---+\s*$/.test(ln)) { closeList(); out += '<hr>'; i++; continue; }
+    if (/^\s*>/.test(ln)) { closeList(); out += '<blockquote>' + mdInline(ln.replace(/^\s*>\s?/, '')) + '</blockquote>'; i++; continue; }
+    if ((m = /^\s*(?:[-*]|\d+\.)\s+(.*)$/.exec(ln))) { if (!inList) { out += '<ul>'; inList = true; } out += '<li>' + mdInline(m[1]) + '</li>'; i++; continue; }
+    if (!ln.trim()) { closeList(); i++; continue; }
+    closeList(); out += '<p>' + mdInline(ln) + '</p>'; i++;
+  }
+  closeList();
+  return out;
+}
+function wireCopy(root) {
+  root.querySelectorAll('.copyBtn').forEach(b => b.onclick = () => {
+    const txt = b.parentElement.querySelector('code').textContent;
+    navigator.clipboard.writeText(txt).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1200); }).catch(() => { b.textContent = 'Select & copy'; });
+  });
+}
+function eagleContractHtml() {
+  const c = state.catalog && state.catalog.modular_contracts && state.catalog.modular_contracts['house.eagle'];
+  let html = '<h2>Modular <code>house.eagle</code> Layer Contract</h2>' +
+    '<p>One traced master eagle body, normalized to the horizontal wingspan <code>W = 1.000</code>; origin at centreline / shoulder line, +Y up.</p>' +
+    '<table><tr><th>Part</th><th>Geometry (W = 1.000)</th></tr>' +
+    '<tr><td>Shared body</td><td>Total height <code>0.62 W</code> (crown <code>+0.16</code>, centre tail tip <code>-0.46</code>); torso width <code>0.18 W</code> tapering to <code>0.12 W</code> at tail root (<code>-0.24</code>); 7-feather tail fan spanning <code>±26°</code> from vertical.</td></tr>' +
+    '<tr><td>Wings A · <code>horizontal_3_9</code></td><td>Flat leading edge at <code>0°</code> (<code>y = +0.09</code>), full span <code>1.00 W</code> (<code>±0.50</code>); trailing edge sweeps down to <code>y = -0.175</code> at the torso; shoulder pivot <code>(±0.11, +0.02)</code>.</td></tr>' +
+    '<tr><td>Wings B · <code>raised_10_2</code></td><td>Leading edge <code>+38°</code> above horizontal to tips at <code>(±0.48, +0.34)</code>; horizontal width <code>0.96 W</code>; total height <code>0.80 W</code>.</td></tr>' +
+    '<tr><td>Chest shield</td><td><code>0.21 W × 0.25 W</code> centred on torso, top at <code>y = +0.01</code>; top 25% chief, lower 75% vertical stripes.</td></tr>' +
+    '<tr><td>Talon slot</td><td>Centred at <code>y = -0.34</code>; perch bar <code>0.50 W × 0.03 W</code>, or crossed props at <code>±16°</code>.</td></tr>' +
+    '<tr><td>Stroke</td><td>Uniform <code>0.009 W</code>, rounded joins.</td></tr></table>';
+  if (c) {
+    html += '<h3>Slots (from catalog.json)</h3><table><tr><th>Slot</th><th>Values</th></tr>';
+    for (const [k, v] of Object.entries(c)) html += '<tr><td><code>' + esc(k) + '</code></td><td>' + (typeof v === 'object' && !Array.isArray(v) ? Object.entries(v).map(([a, b]) => '<code>' + esc(a) + '</code>: ' + esc(b)).join('<br>') : esc([].concat(v).join(' · '))) + '</td></tr>';
+    html += '</table>';
+  }
+  html += '<h3>Talon articulation &amp; prop slots</h3><table><tr><th>Talons</th><th>Anchors</th><th>Prop slots</th></tr>' +
+    '<tr><td><code>splayed_5_7</code></td><td>Legs pivot outward ±28° from vertical at hip <code>y = -0.22 W</code>; claws at <code>(±0.18 W, -0.35 W)</code></td><td><code>left_7</code> + <code>right_5</code>: two independent props (e.g. olive branch at 7, arrows at 5)</td></tr>' +
+    '<tr><td><code>parallel_6</code></td><td>Legs straight down at <code>x = ±0.085 W</code>; claws at <code>y = -0.37 W</code> (0.17 W centre-to-centre)</td><td><code>center_6</code>: one single centred prop (perch bar, sword, anchor stock, globe, scroll)</td></tr></table>';
+  return html;
+}
+async function openSpecs() {
+  $('specsDlg').showModal();
+  if (!$('specEagle').dataset.done) {
+    let md = '';
+    try { const r = await fetch('./specs/phase0-usn-uscg-rating-badges.md', { cache: 'no-cache' }); if (r.ok) md = await r.text(); } catch (e) {}
+    $('specEagle').innerHTML = eagleContractHtml();
+    if (md) {
+      const idx = md.indexOf('## 7.');
+      if (idx >= 0) $('specEagle').innerHTML += '<hr>' + mdToHtml(md.slice(idx));
+      $('specPhase0').innerHTML = mdToHtml(idx >= 0 ? md.slice(0, idx) : md);
+    } else {
+      $('specPhase0').innerHTML = '<p>Could not load <code>specs/phase0-usn-uscg-rating-badges.md</code> (serve over HTTP). <a href="specs/phase0-usn-uscg-rating-badges.md" target="_blank" rel="noopener">Open the file directly</a>.</p>';
+    }
+    let ph = '<h2>Canvas Presets</h2><table><tr><th>Preset</th><th>Size (in)</th><th>Height (W)</th><th>Guide</th><th>Notes</th></tr>';
+    for (const [k, p] of Object.entries(PRESETS)) ph += '<tr><td>' + esc(p.name) + '</td><td>' + (k === 'custom' ? 'editable' : p.w + ' × ' + p.h) + '</td><td>' + (k === 'custom' ? '—' : r4(p.h / p.w)) + '</td><td>' + p.guide + '</td><td>' + esc(p.note) + '</td></tr>';
+    ph += '</table><p>W = canvas width. Layer X/Y are measured from the canvas centre (+X right, +Y up); Scale is the piece width in W.</p>';
+    $('specPresets').innerHTML = ph;
+    wireCopy($('specsDlg'));
+    $('specEagle').dataset.done = '1';
+  }
+}
+function bindSpecs() {
+  document.querySelectorAll('[data-spec]').forEach(b => b.onclick = () => {
+    document.querySelectorAll('[data-spec]').forEach(x => x.classList.toggle('on', x === b));
+    $('specEagle').hidden = b.dataset.spec !== 'eagle';
+    $('specPhase0').hidden = b.dataset.spec !== 'phase0';
+    $('specPresets').hidden = b.dataset.spec !== 'presets';
+  });
+}
+
+
+/* ================= Generate Element (Gemini image API, BYOK) ================= */
+const GEM = { keyName: 'insignia_studio_gemini_key', ref: null, result: null, styleRef: null, busy: false };
+const FINISHES = { gold: ['Gold', '#C9A449'], silver: ['Silver', '#D4D7DC'], bronze: ['Bronze', '#9C6B3C'], navy: ['Navy Blue', '#1C2E4A'], crimson: ['Crimson', '#9E1B32'] };
+
+function gemKey() { try { return localStorage.getItem(GEM.keyName) || ''; } catch (e) { return ''; } }
+function gemModel() {
+  const sel = $('gemModel').value;
+  if (sel === 'custom') return ($('gemCustomModel').value || '').trim() || 'gemini-2.5-flash-image';
+  return sel;
+}
+function gemStatus(msg, kind) { const s = $('gemStatus'); s.textContent = msg || ''; s.className = 'gemStatus ' + (kind || ''); }
+function blobToDataUrl(blob) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsDataURL(blob); }); }
+function splitDataUrl(u) { const m = /^data:([^;,]+)[^,]*,(.*)$/s.exec(u); return m ? { mimeType: m[1], data: m[2] } : null; }
+
+async function styleRefInline() {
+  if (GEM.styleRef) return GEM.styleRef;
+  const r = await fetch('./shared-motifs/style-reference.jpg');
+  if (!r.ok) throw new Error('Could not load style-reference.jpg (HTTP ' + r.status + ')');
+  GEM.styleRef = splitDataUrl(await blobToDataUrl(await r.blob()));
+  return GEM.styleRef;
+}
+
+async function setRefFile(file) {
+  if (!file) return;
+  if (!/^image\/(png|jpeg|webp)$/.test(file.type)) { gemStatus('Reference must be a PNG, JPG or WebP image.', 'err'); return; }
+  const url = await blobToDataUrl(file);
+  GEM.ref = { dataUrl: url, name: file.name || 'pasted image' };
+  $('gemRefPrev').src = url; $('gemRefBox').hidden = false; $('gemRefName').textContent = GEM.ref.name;
+  gemStatus('Reference image attached.', 'ok');
+}
+function clearRef() { GEM.ref = null; $('gemRefBox').hidden = true; $('gemRefInput').value = ''; }
+
+function buildGemPrompt() {
+  const user = $('gemPrompt').value.trim();
+  const lock = $('gemStyleLock').checked;
+  const [fname, fhex] = FINISHES[$('gemFinish').value] || FINISHES.gold;
+  const parts = [];
+  if (lock) {
+    parts.push('Create one flat-fill heraldic illustration in exactly the house style of the attached style reference image (style-reference.jpg).');
+    parts.push('Style rules: flat ' + fname.toLowerCase() + ' ' + fhex + ' fill; uniform dark ink #1B150A outline of consistent weight (about 0.009 of the element width); zero gradients, zero 3D shading, zero highlights, zero drop shadows, zero texture; no text, letters, numbers or labels anywhere.');
+    parts.push('Composition: centered orthographic front view on a pure solid white #FFFFFF background, a clean single isolated element with generous white margin, ready for white-background knockout.');
+  } else {
+    parts.push('Finish: ' + fname + ' ' + fhex + '.');
+  }
+  if (GEM.ref) parts.push('Convert the attached reference image into this style, keeping its recognizable shape, proportions and details accurate.');
+  if ($('gemUseCanvas').checked) parts.push('The attached image of the current assembly canvas is context: match its style and scale conventions.');
+  parts.push(user ? 'Subject: ' + user : 'Subject: a clean house-style version of the attached reference image.');
+  return parts.join('\n');
+}
+
+async function generateElement() {
+  if (GEM.busy) return;
+  const key = gemKey();
+  if (!key) { gemStatus('Add your Google AI Studio Gemini API key first (stored only in this browser).', 'err'); $('gemKey').focus(); return; }
+  if (!$('gemPrompt').value.trim() && !GEM.ref && !$('gemUseCanvas').checked) { gemStatus('Enter a text prompt and/or attach a reference image.', 'err'); return; }
+  const model = gemModel();
+  GEM.busy = true; $('gemGo').disabled = true; $('gemSpinner').hidden = false;
+  gemStatus('Generating with ' + model + '…', '');
+  try {
+    const parts = [];
+    if ($('gemStyleLock').checked) { const s = await styleRefInline(); parts.push({ inlineData: { mimeType: s.mimeType, data: s.data } }); }
+    if (GEM.ref) { const r = splitDataUrl(GEM.ref.dataUrl); parts.push({ inlineData: { mimeType: r.mimeType, data: r.data } }); }
+    if ($('gemUseCanvas').checked) {
+      const cv = exportCanvas(100, false);
+      // flatten transparent background onto white so the model sees the assembly
+      const flat = document.createElement('canvas'); flat.width = cv.width; flat.height = cv.height;
+      const fx = flat.getContext('2d'); fx.fillStyle = '#fff'; fx.fillRect(0, 0, flat.width, flat.height); fx.drawImage(cv, 0, 0);
+      const r = splitDataUrl(flat.toDataURL('image/png')); parts.push({ inlineData: { mimeType: 'image/png', data: r.data } });
+    }
+    const prompt = buildGemPrompt();
+    parts.push({ text: prompt });
+    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseModalities: ['IMAGE', 'TEXT'] } }) });
+    let json = null;
+    try { json = await res.json(); } catch (e) {}
+    if (!res.ok) {
+      const msg = json && json.error ? json.error.message : ('HTTP ' + res.status);
+      if (res.status === 400 && /API key/i.test(msg)) throw new Error('Invalid API key: ' + msg);
+      if (res.status === 403) throw new Error('Key not authorized: ' + msg);
+      if (res.status === 404) throw new Error('Model "' + model + '" not found: ' + msg);
+      if (res.status === 429) throw new Error('Quota / rate limit reached: ' + msg);
+      throw new Error(msg);
+    }
+    const cand = json && json.candidates && json.candidates[0];
+    const outParts = (cand && cand.content && cand.content.parts) || [];
+    const imgPart = outParts.find(p => (p.inlineData || p.inline_data));
+    const text = outParts.filter(p => p.text).map(p => p.text).join(' ').trim();
+    if (!imgPart) {
+      const why = (cand && cand.finishReason) || (json && json.promptFeedback && json.promptFeedback.blockReason) || 'no image returned';
+      throw new Error('No image in response (' + why + ')' + (text ? ': ' + text : ''));
+    }
+    const inl = imgPart.inlineData || imgPart.inline_data;
+    const mime = inl.mimeType || inl.mime_type || 'image/png';
+    // normalize to PNG
+    const im = await dataUrlToImage('data:' + mime + ';base64,' + inl.data);
+    const cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight;
+    cv.getContext('2d').drawImage(im, 0, 0);
+    const name = ($('gemName').value.trim() || $('gemPrompt').value.trim().split(/[,.]/)[0] || 'Generated element').slice(0, 80);
+    GEM.result = { dataUrl: cv.toDataURL('image/png'), name, prompt: $('gemPrompt').value.trim(), model, category: $('gemCategory').value, w: cv.width, h: cv.height, savedId: null };
+    $('gemResultImg').src = GEM.result.dataUrl;
+    $('gemResultName').value = GEM.result.name;
+    $('gemResult').hidden = false;
+    updateCatalogSnippet();
+    gemStatus('Done · ' + cv.width + '×' + cv.height + ' px' + (text ? ' · ' + text.slice(0, 160) : ''), 'ok');
+  } catch (e) {
+    const m = String(e && e.message || e);
+    gemStatus(/Failed to fetch|NetworkError/i.test(m) ? 'Network error reaching the Gemini API (offline, blocked, or CORS). ' + m : m, 'err');
+  } finally {
+    GEM.busy = false; $('gemGo').disabled = false; $('gemSpinner').hidden = true;
+  }
+}
+
+function catalogSnippet() {
+  if (!GEM.result) return '';
+  const name = ($('gemResultName').value.trim() || GEM.result.name);
+  const cat = $('gemCategory').value;
+  const slug = slugify(name);
+  return JSON.stringify({ id: 'house.' + (cat === 'shared-motifs' ? '' : cat.replace(/s$/, '').replace('shoulder-patche', 'patch') + '.') + slug,
+    name, category: cat, sheet: 'generated/' + slug + '.png', cell: { row: 1, col: 1, label: 'r1c1' },
+    uses: GEM.result.prompt || '', status: 'generated_for_tracing', origin: 'Gemini ' + GEM.result.model + ' (house-style), review before tracing' }, null, 2);
+}
+function updateCatalogSnippet() { $('gemSnippet').value = catalogSnippet(); }
+
+async function saveGeneratedToLibrary() {
+  if (!GEM.result) return null;
+  const name = $('gemResultName').value.trim() || GEM.result.name;
+  if (GEM.result.savedId && gen.items.has(GEM.result.savedId)) return GEM.result.savedId;
+  const item = { id: newGenId(name), name, category: $('gemCategory').value, prompt: GEM.result.prompt, model: GEM.result.model, dataUrl: GEM.result.dataUrl, created: new Date().toISOString() };
+  registerGenerated(item);
+  await idbPut(item);
+  GEM.result.savedId = item.id;
+  renderGeneratedSection();
+  return item.id;
+}
+async function addGeneratedToCanvas() {
+  const id = await saveGeneratedToLibrary();
+  if (id) { await addElement(id); $('genDlg').close(); }
+}
+
+function renderGeneratedSection() {
+  const host = $('genSection'), list = $('genList');
+  host.hidden = gen.items.size === 0;
+  $('genCount').textContent = '(' + gen.items.size + ')';
+  list.innerHTML = '';
+  for (const item of gen.items.values()) {
+    const card = document.createElement('div'); card.className = 'card'; card.dataset.id = item.id;
+    const th = document.createElement('div'); th.className = 'thumb';
+    const img = document.createElement('img'); img.src = item.dataUrl; img.alt = item.name; img.style.maxWidth = '100%'; img.style.maxHeight = '100%';
+    th.appendChild(img);
+    const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = item.name;
+    const id = document.createElement('div'); id.className = 'id'; id.textContent = item.id;
+    const acts = document.createElement('div'); acts.className = 'acts';
+    const add = document.createElement('button'); add.className = 'primary addBtn'; add.textContent = '+ Add'; add.onclick = () => addElement(item.id);
+    const dl = document.createElement('button'); dl.textContent = 'PNG'; dl.title = 'Download PNG'; dl.onclick = () => downloadDataUrl(item.dataUrl, slugify(item.name) + '.png');
+    const rm = document.createElement('button'); rm.textContent = '✕'; rm.title = 'Remove from session library'; rm.onclick = async () => { gen.items.delete(item.id); state.byId.delete(item.id); await idbDel(item.id); renderGeneratedSection(); };
+    acts.append(add, dl, rm);
+    card.append(th, nm, id, acts);
+    list.appendChild(card);
+  }
+}
+function downloadDataUrl(u, name) { fetch(u).then(r => r.blob()).then(b => download(b, name)); }
+
+async function loadGeneratedLibrary() {
+  for (const item of await idbAll()) registerGenerated(item);
+  renderGeneratedSection();
+}
+
+function bindGenerate() {
+  $('btnGenerate').onclick = () => {
+    $('genDlg').showModal();
+    $('gemKeyState').textContent = gemKey() ? 'Key saved in this browser.' : 'No key saved.';
+  };
+  const keyInp = $('gemKey');
+  keyInp.value = gemKey();
+  keyInp.addEventListener('change', () => { try { if (keyInp.value.trim()) localStorage.setItem(GEM.keyName, keyInp.value.trim()); } catch (e) {} $('gemKeyState').textContent = gemKey() ? 'Key saved in this browser.' : 'No key saved.'; });
+  $('gemClearKey').onclick = () => { try { localStorage.removeItem(GEM.keyName); } catch (e) {} keyInp.value = ''; $('gemKeyState').textContent = 'Key cleared.'; };
+  $('gemModel').onchange = () => { $('gemCustomWrap').hidden = $('gemModel').value !== 'custom'; };
+  $('gemRefInput').onchange = () => setRefFile($('gemRefInput').files[0]);
+  $('gemRefClear').onclick = clearRef;
+  const dz = $('gemDrop');
+  dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('over'); });
+  dz.addEventListener('dragleave', () => dz.classList.remove('over'));
+  dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('over'); const f = [...e.dataTransfer.files].find(f => f.type.startsWith('image/')); if (f) setRefFile(f); });
+  $('genDlg').addEventListener('paste', e => { const it = [...(e.clipboardData ? e.clipboardData.items : [])].find(i => i.type.startsWith('image/')); if (it) { e.preventDefault(); setRefFile(it.getAsFile()); } });
+  $('gemGo').onclick = generateElement;
+  $('gemAddCanvas').onclick = addGeneratedToCanvas;
+  $('gemAddLib').onclick = async () => { const id = await saveGeneratedToLibrary(); if (id) gemStatus('Saved to Session Library as ' + id, 'ok'); };
+  $('gemDownload').onclick = () => { if (GEM.result) downloadDataUrl(GEM.result.dataUrl, slugify($('gemResultName').value || GEM.result.name) + '.png'); };
+  $('gemCopySnippet').onclick = () => {
+    updateCatalogSnippet();
+    const txt = $('gemSnippet').value;
+    navigator.clipboard.writeText(txt).then(() => gemStatus('catalog.json entry copied.', 'ok')).catch(() => { $('gemSnippet').select(); gemStatus('Select & copy the entry below.', ''); });
+  };
+  $('gemResultName').oninput = updateCatalogSnippet;
+  $('gemCategory').onchange = updateCatalogSnippet;
+  $('gemExportLib').onclick = () => {
+    const out = { schema: 'insignia-generated/v1', items: [...gen.items.values()] };
+    download(new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' }), 'insignia-generated-library.json');
+  };
+}
+
+/* ---------------- init ---------------- */
+async function init() {
+  document.querySelectorAll('dialog [data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+  $('btnSheets').onclick = () => { renderSheets(); $('sheetsDlg').showModal(); };
+  $('btnSpecs').onclick = openSpecs;
+  $('search').oninput = () => { state.query = $('search').value.trim(); renderLibrary(); };
+  buildToolbar(); bindProps(); bindTrace(); bindSpecs(); bindGenerate();
+  try { state.catalog = await loadCatalog(); }
+  catch (e) { banner('Could not load catalog.json: ' + esc(e.message)); return; }
+  state.elements = state.catalog.elements || [];
+  state.sheets = state.catalog.sheets || [];
+  for (const e of state.elements) state.byId.set(e.id, e);
+  for (const s of state.sheets) state.sheetGrid.set(s.file, gridDims(s.file));
+  await loadGeneratedLibrary();
+  buildCatTabs();
+  syncToolbar(); layoutStage();
+  await renderLibrary();
+  renderAll();
+  window.__studio = { state, addElement, recipe, loadRecipeObject, exportCanvas, getPiece, openTrace };
+}
+init();
+</script>
+</body>
+</html>
