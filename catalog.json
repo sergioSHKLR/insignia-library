@@ -17,7 +17,7 @@
   },
   "categories": {
     "shared-motifs": "Unified eagle model (poses, talons, use cases) and the 36-element master heraldic sheet",
-    "shoulder-patches": "Enlisted chevrons, rockers, stripes and cavity inserts",
+    "shoulder-patches": "Enlisted chevrons, rockers, stripes and cavity inserts; USN/USCG E-1–E-9 modular kit (kit = \"usn-uscg\")",
     "collar-devices": "Officer, warrant and enlisted collar/rank devices",
     "ribbon-devices": "Ribbon attachment devices",
     "medal-obverses": "Medal planchets and eagle obverse references (crops of shared-motif sheets)",
@@ -127,6 +127,20 @@
       "grid": "1x3",
       "title": "Circular & hexagonal medal planchets, heater shield frame",
       "origin": "pixel crop of house-style-elements-3x12.png row 12"
+    },
+    {
+      "file": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
+      "category": "shoulder-patches",
+      "grid": "3x3",
+      "title": "USN/USCG modular kit: group-rate stripes, 30° chevrons, CPO top arch, crow, USCG shield (9)",
+      "origin": "new render (MC-22, GenerateImage with style-reference.jpg)"
+    },
+    {
+      "file": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "category": "shoulder-patches",
+      "grid": "3x4",
+      "title": "USN/USCG rating specialty marks starter sheet (12)",
+      "origin": "new render (MC-22, GenerateImage with style-reference.jpg)"
     }
   ],
   "elements": [
@@ -882,6 +896,321 @@
         "label": "r2c3"
       },
       "uses": "1SG devices; service stripes / hash marks",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.stripe.single",
+      "name": "USN/USCG group-rate stripe, single 45° diagonal bar",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "groupRate",
+      "uses": "Single stripe module; E-2/E-3 Seaman, Fireman, Airman, Constructionman group-rate marks (left sleeve)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.stripe.e2",
+      "name": "USN/USCG E-2 group-rate marks, two parallel 45° stripes",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
+      "cell": {
+        "row": 1,
+        "col": 2,
+        "label": "r1c2"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "groupRate",
+      "uses": "E-2 Seaman / Fireman / Airman / Constructionman Apprentice",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.stripe.e3",
+      "name": "USN/USCG E-3 group-rate marks, three parallel 45° stripes",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
+      "cell": {
+        "row": 1,
+        "col": 3,
+        "label": "r1c3"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "groupRate",
+      "uses": "E-3 Seaman / Fireman / Airman / Constructionman",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.chevron.single",
+      "name": "USN/USCG single 30° downward chevron bar",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
+      "cell": {
+        "row": 2,
+        "col": 1,
+        "label": "r2c1"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "chevron",
+      "uses": "E-4 Petty Officer Third Class",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.chevron.e5",
+      "name": "USN/USCG two nested 30° downward chevrons",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
+      "cell": {
+        "row": 2,
+        "col": 2,
+        "label": "r2c2"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "chevron",
+      "uses": "E-5 Petty Officer Second Class",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.chevron.e6",
+      "name": "USN/USCG three nested 30° downward chevrons",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
+      "cell": {
+        "row": 2,
+        "col": 3,
+        "label": "r2c3"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "chevron",
+      "uses": "E-6 Petty Officer First Class; E-7–E-9 Chiefs (with top arch)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rocker.cpo",
+      "name": "USN/USCG Chief Petty Officer curved top arch (rocker)",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
+      "cell": {
+        "row": 3,
+        "col": 1,
+        "label": "r3c1"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "chevron",
+      "uses": "E-7 CPO, E-8 SCPO, E-9 MCPO top arch above the eagle",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.eagle.crow",
+      "name": "USN/USCG rating-badge crow, perched, wings 3 & 9, head to viewer left",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
+      "cell": {
+        "row": 3,
+        "col": 2,
+        "label": "r3c2"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "eagle",
+      "uses": "Eagle on USN/USCG rating badges E-4–E-9; flip horizontally for the opposite sleeve",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.shield.uscg",
+      "name": "USCG rating badge shield, standalone (1\" × 13/16\")",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
+      "cell": {
+        "row": 3,
+        "col": 3,
+        "label": "r3c3"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Coast Guard specialty mark on USCG rating badges",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.et",
+      "name": "USN rating specialty mark: Electronics Technician (ET) — helium atom, 3 orbital rings",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.bm",
+      "name": "USN rating specialty mark: Boatswain's Mate (BM) — two crossed fouled anchors",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 1,
+        "col": 2,
+        "label": "r1c2"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.qm",
+      "name": "USN rating specialty mark: Quartermaster (QM) — ship's helm",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 1,
+        "col": 3,
+        "label": "r1c3"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.gm",
+      "name": "USN rating specialty mark: Gunner's Mate (GM) — two crossed cannon barrels",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 2,
+        "col": 1,
+        "label": "r2c1"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.mm",
+      "name": "USN rating specialty mark: Machinist's Mate (MM) — 3-blade marine propeller",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 2,
+        "col": 2,
+        "label": "r2c2"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.hm",
+      "name": "USN rating specialty mark: Hospital Corpsman (HM) — winged caduceus",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 2,
+        "col": 3,
+        "label": "r2c3"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.yn",
+      "name": "USN rating specialty mark: Yeoman (YN) — two crossed quills",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 3,
+        "col": 1,
+        "label": "r3c1"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.it",
+      "name": "USN rating specialty mark: Information Systems Technician / Radioman (IT/RM) — four radiating lightning sparks",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 3,
+        "col": 2,
+        "label": "r3c2"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.ma",
+      "name": "USN rating specialty mark: Master-at-Arms (MA) — star within shield",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 3,
+        "col": 3,
+        "label": "r3c3"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.ad",
+      "name": "USN rating specialty mark: Aviation Machinist's Mate (AD) — winged 2-blade propeller",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 4,
+        "col": 1,
+        "label": "r4c1"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.em",
+      "name": "USN rating specialty mark: Electrician's Mate (EM) — globe",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 4,
+        "col": 2,
+        "label": "r4c2"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.os",
+      "name": "USN rating specialty mark: Operations Specialist / Radarman (OS/RD) — radar scope with lightning arrow",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 4,
+        "col": 3,
+        "label": "r4c3"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
       "status": "rendered_for_tracing"
     },
     {

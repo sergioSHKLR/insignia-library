@@ -178,7 +178,7 @@ header h1{white-space:nowrap}
 </head>
 <body>
 <header>
-  <h1><span>Insignia Library</span> · Canvas Assembly Studio <span id="studioVer" style="font-size:11px;font-family:monospace;color:#C9A449;border:1px solid rgba(201,164,73,.45);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle;font-weight:600">v.1a 12/26</span></h1>
+  <h1><span>Insignia Library</span> · Canvas Assembly Studio <span id="studioVer" style="font-size:11px;font-family:monospace;color:#C9A449;border:1px solid rgba(201,164,73,.45);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle;font-weight:600">v.1b 12/26</span></h1>
   <span class="sub">House-style raster pieces · assemble on a predetermined canvas · tracing reference</span>
   <span class="spacer"></span>
   <span class="tokens"><span class="sw" style="background:#C9A449"></span>fill #C9A449 <span class="sw" style="background:#1B150A"></span>stroke #1B150A</span>
@@ -192,6 +192,7 @@ header h1{white-space:nowrap}
 <div id="toolbar">
   <div class="tb"><label for="presetSel">Canvas</label><select id="presetSel"></select></div>
   <div class="tb" id="customDims" hidden><input type="number" id="customW" step="0.125" min="0.25" style="width:64px" title="Width (in)"> × <input type="number" id="customH" step="0.125" min="0.25" style="width:64px" title="Height (in)"> in</div>
+  <div class="tb"><label for="starterSel">Starter Kit</label><select id="starterSel" title="Load a USN / USCG enlisted starter assembly built from individual, editable kit layers"><option value="">Assemble…</option></select></div>
   <div class="tb"><label for="bgSel">Background</label><select id="bgSel">
     <option value="white">White</option>
     <option value="navy">Navy Blue #0C1B33</option>
@@ -485,7 +486,7 @@ header h1{white-space:nowrap}
   },
   "categories": {
     "shared-motifs": "Unified eagle model (poses, talons, use cases) and the 36-element master heraldic sheet",
-    "shoulder-patches": "Enlisted chevrons, rockers, stripes and cavity inserts",
+    "shoulder-patches": "Enlisted chevrons, rockers, stripes and cavity inserts; USN/USCG E-1–E-9 modular kit (kit = \"usn-uscg\")",
     "collar-devices": "Officer, warrant and enlisted collar/rank devices",
     "ribbon-devices": "Ribbon attachment devices",
     "medal-obverses": "Medal planchets and eagle obverse references (crops of shared-motif sheets)",
@@ -595,6 +596,20 @@ header h1{white-space:nowrap}
       "grid": "1x3",
       "title": "Circular & hexagonal medal planchets, heater shield frame",
       "origin": "pixel crop of house-style-elements-3x12.png row 12"
+    },
+    {
+      "file": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
+      "category": "shoulder-patches",
+      "grid": "3x3",
+      "title": "USN/USCG modular kit: group-rate stripes, 30° chevrons, CPO top arch, crow, USCG shield (9)",
+      "origin": "new render (MC-22, GenerateImage with style-reference.jpg)"
+    },
+    {
+      "file": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "category": "shoulder-patches",
+      "grid": "3x4",
+      "title": "USN/USCG rating specialty marks starter sheet (12)",
+      "origin": "new render (MC-22, GenerateImage with style-reference.jpg)"
     }
   ],
   "elements": [
@@ -1350,6 +1365,321 @@ header h1{white-space:nowrap}
         "label": "r2c3"
       },
       "uses": "1SG devices; service stripes / hash marks",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.stripe.single",
+      "name": "USN/USCG group-rate stripe, single 45° diagonal bar",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "groupRate",
+      "uses": "Single stripe module; E-2/E-3 Seaman, Fireman, Airman, Constructionman group-rate marks (left sleeve)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.stripe.e2",
+      "name": "USN/USCG E-2 group-rate marks, two parallel 45° stripes",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
+      "cell": {
+        "row": 1,
+        "col": 2,
+        "label": "r1c2"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "groupRate",
+      "uses": "E-2 Seaman / Fireman / Airman / Constructionman Apprentice",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.stripe.e3",
+      "name": "USN/USCG E-3 group-rate marks, three parallel 45° stripes",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
+      "cell": {
+        "row": 1,
+        "col": 3,
+        "label": "r1c3"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "groupRate",
+      "uses": "E-3 Seaman / Fireman / Airman / Constructionman",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.chevron.single",
+      "name": "USN/USCG single 30° downward chevron bar",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
+      "cell": {
+        "row": 2,
+        "col": 1,
+        "label": "r2c1"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "chevron",
+      "uses": "E-4 Petty Officer Third Class",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.chevron.e5",
+      "name": "USN/USCG two nested 30° downward chevrons",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
+      "cell": {
+        "row": 2,
+        "col": 2,
+        "label": "r2c2"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "chevron",
+      "uses": "E-5 Petty Officer Second Class",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.chevron.e6",
+      "name": "USN/USCG three nested 30° downward chevrons",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
+      "cell": {
+        "row": 2,
+        "col": 3,
+        "label": "r2c3"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "chevron",
+      "uses": "E-6 Petty Officer First Class; E-7–E-9 Chiefs (with top arch)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rocker.cpo",
+      "name": "USN/USCG Chief Petty Officer curved top arch (rocker)",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
+      "cell": {
+        "row": 3,
+        "col": 1,
+        "label": "r3c1"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "chevron",
+      "uses": "E-7 CPO, E-8 SCPO, E-9 MCPO top arch above the eagle",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.eagle.crow",
+      "name": "USN/USCG rating-badge crow, perched, wings 3 & 9, head to viewer left",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
+      "cell": {
+        "row": 3,
+        "col": 2,
+        "label": "r3c2"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "eagle",
+      "uses": "Eagle on USN/USCG rating badges E-4–E-9; flip horizontally for the opposite sleeve",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.shield.uscg",
+      "name": "USCG rating badge shield, standalone (1\" × 13/16\")",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
+      "cell": {
+        "row": 3,
+        "col": 3,
+        "label": "r3c3"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Coast Guard specialty mark on USCG rating badges",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.et",
+      "name": "USN rating specialty mark: Electronics Technician (ET) — helium atom, 3 orbital rings",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.bm",
+      "name": "USN rating specialty mark: Boatswain's Mate (BM) — two crossed fouled anchors",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 1,
+        "col": 2,
+        "label": "r1c2"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.qm",
+      "name": "USN rating specialty mark: Quartermaster (QM) — ship's helm",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 1,
+        "col": 3,
+        "label": "r1c3"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.gm",
+      "name": "USN rating specialty mark: Gunner's Mate (GM) — two crossed cannon barrels",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 2,
+        "col": 1,
+        "label": "r2c1"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.mm",
+      "name": "USN rating specialty mark: Machinist's Mate (MM) — 3-blade marine propeller",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 2,
+        "col": 2,
+        "label": "r2c2"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.hm",
+      "name": "USN rating specialty mark: Hospital Corpsman (HM) — winged caduceus",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 2,
+        "col": 3,
+        "label": "r2c3"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.yn",
+      "name": "USN rating specialty mark: Yeoman (YN) — two crossed quills",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 3,
+        "col": 1,
+        "label": "r3c1"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.it",
+      "name": "USN rating specialty mark: Information Systems Technician / Radioman (IT/RM) — four radiating lightning sparks",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 3,
+        "col": 2,
+        "label": "r3c2"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.ma",
+      "name": "USN rating specialty mark: Master-at-Arms (MA) — star within shield",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 3,
+        "col": 3,
+        "label": "r3c3"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.ad",
+      "name": "USN rating specialty mark: Aviation Machinist's Mate (AD) — winged 2-blade propeller",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 4,
+        "col": 1,
+        "label": "r4c1"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.em",
+      "name": "USN rating specialty mark: Electrician's Mate (EM) — globe",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 4,
+        "col": 2,
+        "label": "r4c2"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "usn_uscg.rating.os",
+      "name": "USN rating specialty mark: Operations Specialist / Radarman (OS/RD) — radar scope with lightning arrow",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
+      "cell": {
+        "row": 4,
+        "col": 3,
+        "label": "r4c3"
+      },
+      "kit": "usn-uscg",
+      "finish_class": "ratingMark",
+      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
       "status": "rendered_for_tracing"
     },
     {
@@ -3341,6 +3671,7 @@ const CATS = [
   ['all', 'All'],
   ['shared-motifs', 'Shared Motifs'],
   ['shoulder-patches', 'Shoulder Patches & Chevrons'],
+  ['kit:usn-uscg', 'USN/USCG Kit'],
   ['collar-devices', 'Collar Devices'],
   ['ribbon-devices', 'Ribbon Devices'],
   ['medal-obverses', 'Medal Obverses'],
@@ -3539,6 +3870,7 @@ const FINISH_CONTEXTS = {
   ribbon:    { label: 'Finishes for Ribbon Device',    ids: ['original', 'gold', 'silver', 'bronze'] },
   collar:    { label: 'Finishes for Collar Device',    ids: ['original', 'gold', 'silver', 'subdued-black'] },
   medal:     { label: 'Finishes for Medal Obverse',    ids: ['original', 'gold', 'bronze', 'silver', 'purple'] },
+  ratingMark: { label: 'Finishes for USN/USCG Rating Mark', ids: ['original', 'white', 'gold', 'navy', 'crimson'] },
   motif:     { label: 'Finishes for Shared Motif',     ids: ['original', 'gold', 'silver', 'bronze', 'white', 'navy', 'crimson', 'subdued-black'] },
   generated: { label: 'Finishes for Generated Element', ids: ['original', 'gold', 'silver', 'bronze', 'white', 'navy', 'crimson', 'subdued-black'] },
 };
@@ -3548,6 +3880,11 @@ function finishContextFor(el, elementId) {
   const name = String((el && el.name) || '').toLowerCase();
   const hay = id + ' ' + name;
   if (id === 'house.collar.usmc-ega') return 'collar';
+  if (el && el.finish_class && FINISH_CONTEXTS[el.finish_class]) return el.finish_class;
+  if (id.startsWith('usn_uscg.stripe.')) return 'groupRate';
+  if (id.startsWith('usn_uscg.chevron.') || id.startsWith('usn_uscg.rocker.')) return 'chevron';
+  if (id.startsWith('usn_uscg.eagle.')) return 'eagle';
+  if (id.startsWith('usn_uscg.shield.') || id.startsWith('usn_uscg.rating.')) return 'ratingMark';
   if (hay.includes('eagle')) return 'eagle';
   if (/group[- ]rate|seaman|fireman|airman|constructionman/.test(hay) || (/diagonal[- ]stripe/.test(hay) && !/service[- ]stripe/.test(hay))) return 'groupRate';
   if ((el && el.generated) || id.startsWith('gen.')) return 'generated';
@@ -4231,7 +4568,7 @@ function bindTriage() {
 /* ---------------- library panel ---------------- */
 function buildCatTabs() {
   const counts = { all: state.elements.length };
-  for (const e of state.elements) counts[e.category] = (counts[e.category] || 0) + 1;
+  for (const e of state.elements) { counts[e.category] = (counts[e.category] || 0) + 1; if (e.kit) counts['kit:' + e.kit] = (counts['kit:' + e.kit] || 0) + 1; }
   for (const [host, key] of [[$('catTabs'), 'cat'], [$('sheetTabs'), 'sheetCat']]) {
     host.innerHTML = '';
     for (const [id, label] of CATS) {
@@ -4287,7 +4624,7 @@ async function spriteThumb(e) {
 
 async function renderLibrary() {
   const list = $('libList');
-  const items = state.elements.filter(e => (state.cat === 'all' || e.category === state.cat) && matches(e, state.query) && (!triageState.filter || !!triageOf(e.id)));
+  const items = state.elements.filter(e => (state.cat === 'all' || e.category === state.cat || (state.cat.startsWith('kit:') && e.kit === state.cat.slice(4))) && matches(e, state.query) && (!triageState.filter || !!triageOf(e.id)));
   $('libCount').textContent = '(' + items.length + ')';
   list.innerHTML = '';
   if (!items.length) { list.innerHTML = '<div class="muted">No elements match.</div>'; return; }
@@ -4737,7 +5074,7 @@ function recipe() {
   const d = canvasDims();
   const o = {
     schema: 'insignia-assembly/v1',
-    studioVersion: 'v.1a 12/26',
+    studioVersion: 'v.1b 12/26',
     library: 'sergioSHKLR/insignia-library',
     preset: state.preset,
     canvas: { width_in: d.wIn, height_in: d.hIn, unit: 'W', W_in: d.wIn, height_W: r4(d.hIn / d.wIn), origin: 'center; +x right, +y up', background: state.bg },
@@ -4800,7 +5137,7 @@ function renderSheets() {
   const grid = $('sheetGrid');
   grid.innerHTML = '';
   for (const s of state.sheets) {
-    if (state.sheetCat !== 'all' && s.category !== state.sheetCat) continue;
+    if (state.sheetCat !== 'all' && s.category !== state.sheetCat && !(state.sheetCat.startsWith('kit:') && /usn-uscg-(structural-kit|rating-marks)/.test(s.file))) continue;
     const g = state.sheetGrid.get(s.file);
     const card = document.createElement('div'); card.className = 'sheetCard';
     card.innerHTML = '<h3>' + esc(s.title) + '</h3><div class="meta">' + esc(s.file) + ' · ' + g.cols + ' cols × ' + g.rows + ' rows · ' + esc(CAT_LABEL[s.category] || s.category) + ' · ' + esc(s.origin || '') + '</div>';
@@ -5338,12 +5675,129 @@ function bindGenerate() {
 }
 
 /* ---------------- init ---------------- */
+
+/* ---------------- USN / USCG E-1–E-9 starter assemblies (v.1b) ----------------
+   Each starter loads individual, editable kit layers (stripes, chevrons, top arch,
+   crow, rating mark / USCG shield, stars) on the 3.25" × 4.50" Rating Badge canvas.
+   Positions are normalized to W = canvas width, origin at centre, +Y up. */
+const STARTER_FINISH = {
+  white:   { enabled: true, preset: 'white',   fill: '#F4F4F0', stroke: '#1B150A' },
+  scarlet: { enabled: true, preset: 'crimson', fill: '#9E1B32', stroke: '#1B150A' },
+  gold:    { enabled: true, preset: 'gold',    fill: '#C9A449', stroke: '#1B150A' },
+};
+const STARTERS = [
+  { id: 'usn-e1', label: 'USN E-1 (Blank — no stripes)', branch: 'USN', stripes: 0 },
+  { id: 'usn-e2', label: 'USN E-2 (2 Stripes — Seaman Apprentice)', branch: 'USN', stripes: 2 },
+  { id: 'usn-e3', label: 'USN E-3 (3 Stripes — Seaman)', branch: 'USN', stripes: 3 },
+  { id: 'usn-e4', label: 'USN E-4 (PO3 — 1 Chevron + Rating + Crow)', branch: 'USN', chevrons: 1 },
+  { id: 'usn-e5', label: 'USN E-5 (PO2 — 2 Chevrons + Rating + Crow)', branch: 'USN', chevrons: 2 },
+  { id: 'usn-e6', label: 'USN E-6 (PO1 — 3 Chevrons + Rating + Crow)', branch: 'USN', chevrons: 3 },
+  { id: 'usn-e7', label: 'USN E-7 (CPO — 3 Chevrons + Arch + Rating + Crow)', branch: 'USN', chevrons: 3, cpo: true },
+  { id: 'usn-e8', label: 'USN E-8 (SCPO — CPO + 1 Star)', branch: 'USN', chevrons: 3, cpo: true, stars: 1 },
+  { id: 'usn-e9', label: 'USN E-9 (MCPO — CPO + 2 Stars)', branch: 'USN', chevrons: 3, cpo: true, stars: 2 },
+  { id: 'uscg-e4', label: 'USCG E-4 (PO3 — 1 Chevron + USCG Shield + Crow)', branch: 'USCG', chevrons: 1 },
+  { id: 'uscg-e5', label: 'USCG E-5 (PO2 — 2 Chevrons + USCG Shield + Crow)', branch: 'USCG', chevrons: 2 },
+  { id: 'uscg-e6', label: 'USCG E-6 (PO1 — 3 Chevrons + USCG Shield + Crow)', branch: 'USCG', chevrons: 3 },
+  { id: 'uscg-e7', label: 'USCG E-7 (CPO — 3 Chevrons + Arch + USCG Shield + Crow)', branch: 'USCG', chevrons: 3, cpo: true },
+  { id: 'uscg-e8', label: 'USCG E-8 (SCPO — CPO + 1 Star)', branch: 'USCG', chevrons: 3, cpo: true, stars: 1 },
+  { id: 'uscg-e9', label: 'USCG E-9 (MCPO — CPO + 2 Stars)', branch: 'USCG', chevrons: 3, cpo: true, stars: 2 },
+];
+function starterLayer(elementId, x, y, scale, finish) {
+  const l = newLayer(elementId);
+  l.x = x; l.y = y; l.scale = scale;
+  if (finish) l.recolor = { ...STARTER_FINISH[finish] };
+  return l;
+}
+async function pieceAspect(l) {
+  try { const p = await getPiece(l.elementId, l.trim, l.knockout, l.knockoutThreshold, l.recolor, l.autoTrim !== false); return p.height / p.width; }
+  catch (e) { return 1; }
+}
+async function loadStarter(id) {
+  const st = STARTERS.find(s => s.id === id);
+  if (!st) return;
+  const need = ['usn_uscg.stripe.e2', 'usn_uscg.chevron.single', 'usn_uscg.eagle.crow', 'house.star.5pt'];
+  if (need.some(n => !state.byId.has(n))) { alert('USN/USCG kit elements are not in the catalog.'); return; }
+  pushUndo();
+  state.preset = 'rating-badge-mens';
+  state.bg = 'navy';
+  const L = [];
+  const a = aspect();
+  if (!st.chevrons) {
+    if (st.stripes === 2) L.push(starterLayer('usn_uscg.stripe.e2', 0, 0, 0.55, 'white'));
+    if (st.stripes === 3) L.push(starterLayer('usn_uscg.stripe.e3', 0, 0, 0.55, 'white'));
+  } else {
+    const chief = !!st.cpo;
+    const chevId = st.chevrons === 1 ? 'usn_uscg.chevron.single' : st.chevrons === 2 ? 'usn_uscg.chevron.e5' : 'usn_uscg.chevron.e6';
+    const chevScale = 0.80;
+    const chev = starterLayer(chevId, 0, 0, chevScale, chief ? 'gold' : 'scarlet');
+    const chevH = chevScale * await pieceAspect(chev);
+    const eagleScale = 0.60;
+    const eagle = starterLayer('usn_uscg.eagle.crow', 0, 0, eagleScale, 'white');
+    const eagleH = eagleScale * await pieceAspect(eagle);
+    const markId = st.branch === 'USCG' ? 'usn_uscg.shield.uscg' : 'usn_uscg.rating.et';
+    const markScale = st.branch === 'USCG' ? 0.22 : 0.24;
+    const mark = starterLayer(markId, 0, 0, markScale, 'white');
+    const markH = markScale * await pieceAspect(mark);
+    let rocker = null, rockerH = 0;
+    if (chief) { rocker = starterLayer('usn_uscg.rocker.cpo', 0, 0, chevScale, 'gold'); rockerH = chevScale * await pieceAspect(rocker); }
+    const stars = [];
+    for (let i = 0; i < (st.stars || 0); i++) stars.push(starterLayer('house.star.5pt', 0, 0, 0.15, chief ? 'gold' : 'white'));
+    const starH = stars.length ? 0.15 * await pieceAspect(stars[0]) : 0;
+
+    // Stack from the bottom: chevrons; eagle perched just above the chevron tips; for chiefs the
+    // top arch caps the eagle (its ends reach down toward the top chevron ends); stars above.
+    const gap = 0.015, cap = 0.03;
+    // E-4: specialty mark nests in the open V. E-5+: it sits in a gap between the eagle's feet and the top chevron.
+    const midGap = st.chevrons === 1 ? gap : markH + 2 * gap;
+    const total = chevH + midGap + eagleH + (rocker ? rockerH + cap : 0) + (stars.length ? gap + starH : 0);
+    const bottom = -total / 2;
+    chev.y = bottom + chevH / 2;
+    const chevTop = bottom + chevH;
+    eagle.y = chevTop + midGap + eagleH / 2;
+    const eagleTop = chevTop + midGap + eagleH;
+    let topMost = eagleTop;
+    if (rocker) {
+      rocker.y = eagleTop + cap + rockerH / 2;
+      topMost = rocker.y + rockerH / 2;
+    }
+    // specialty mark sits in the cavity: below the eagle's feet, above the chevron apex
+    const markGap = 0.012;
+    if (st.chevrons === 1) mark.y = chevTop - chevH * 0.40;          // nested in the open V
+    else mark.y = chevTop + markGap + markH / 2;                     // between eagle and top chevron
+    if (stars.length === 1) { stars[0].x = 0; stars[0].y = topMost + gap + starH / 2; }
+    if (stars.length === 2) { stars[0].x = -0.3075; stars[1].x = 0.3075; stars.forEach(s => s.y = topMost + gap + starH / 2); }
+    // Fit the whole assembly inside the artboard height with a small margin, scaling about the centre.
+    const limit = a - 0.06;
+    if (total > limit) {
+      const k = limit / total;
+      for (const l of [chev, mark, eagle, rocker, ...stars]) if (l) { l.x *= k; l.y *= k; l.scale *= k; }
+    }
+    L.push(chev);
+    if (rocker) L.push(rocker);
+    L.push(mark, eagle, ...stars);
+    void a;
+  }
+  state.layers = L;
+  state.selected = null;
+  syncToolbar();
+  await Promise.all(L.map(refreshPiece));
+  layoutStage();
+  renderAll();
+  flash('Loaded ' + st.label);
+}
+function buildStarterSelect() {
+  const sel = $('starterSel');
+  if (!sel) return;
+  for (const st of STARTERS) { const o = document.createElement('option'); o.value = st.id; o.textContent = st.label; sel.appendChild(o); }
+  sel.onchange = async () => { const v = sel.value; if (v) await loadStarter(v); sel.value = ''; };
+}
+
 async function init() {
   document.querySelectorAll('dialog [data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
   $('btnSheets').onclick = () => { renderSheets(); $('sheetsDlg').showModal(); };
   $('btnSpecs').onclick = openSpecs;
   $('search').oninput = () => { state.query = $('search').value.trim(); renderLibrary(); };
-  buildToolbar(); bindProps(); bindFinishUI(); bindTriage(); bindImportFile(); bindTrace(); bindSpecs(); bindGenerate();
+  buildToolbar(); buildStarterSelect(); bindProps(); bindFinishUI(); bindTriage(); bindImportFile(); bindTrace(); bindSpecs(); bindGenerate();
   try { state.catalog = await loadCatalog(); }
   catch (e) { banner('Could not load catalog.json: ' + esc(e.message)); return; }
   state.elements = state.catalog.elements || [];
@@ -5355,7 +5809,7 @@ async function init() {
   syncToolbar(); layoutStage();
   await renderLibrary();
   renderAll();
-  window.__studio = { state, addElement, recipe, loadRecipeObject, exportCanvas, getPiece, openTrace, buildSvgExport };
+  window.__studio = { state, addElement, loadStarter, STARTERS, recipe, loadRecipeObject, exportCanvas, getPiece, openTrace, buildSvgExport };
 }
 init();
 </script>
