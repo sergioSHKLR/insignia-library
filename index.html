@@ -265,11 +265,16 @@ header h1{white-space:nowrap}
       </div>
       <div class="rsec" id="finishSec">
         <h2><span>Finish · Fill &amp; Stroke</span><span id="finishState" class="mono"></span></h2>
+        <div class="muted" id="finishContext" style="font-size:11px;margin-top:2px"></div>
         <div class="finishes" id="finishPresets"></div>
+        <div class="muted" id="finishOffList" style="font-size:11px;margin-top:4px" hidden></div>
+        <details id="customFinish" style="margin-top:8px">
+          <summary style="cursor:pointer;font-size:12px">Custom override</summary>
         <div class="colorRow">
           <div class="fld"><label>Fill</label><div class="crow"><input type="color" id="pFill" value="#c9a449"><span class="hex" id="pFillHex">#C9A449</span></div></div>
           <div class="fld"><label>Stroke</label><div class="crow"><input type="color" id="pStroke" value="#1b150a"><span class="hex" id="pStrokeHex">#1B150A</span></div></div>
         </div>
+        </details>
         <div class="muted" style="font-size:11px;margin-top:6px">Recolor maps the dark linework to Stroke and the flat fill to Fill, blending anti-aliased edge pixels smoothly. <b>Original</b> keeps the exact source colors (e.g. multi-color shields).</div>
       </div>
       <div class="rsec">
@@ -1738,19 +1743,63 @@ const FINISHES_LAYER = {
   original: { label: 'Original', fill: null, stroke: null },
   gold:     { label: 'Gold',    fill: '#C9A449', stroke: '#1B150A' },
   silver:   { label: 'Silver',  fill: '#D4D7DC', stroke: '#1E232A' },
-  bronze:   { label: 'Bronze',  fill: '#9C6B3C', stroke: '#1F140B' },
-  crimson:  { label: 'Crimson', fill: '#9E1B32', stroke: '#1B150A' },
-  navy:     { label: 'Navy',    fill: '#1C2E4A', stroke: '#0D1420' },
+  bronze:   { label: 'Antique Bronze', fill: '#8C5E34', stroke: '#1F140B' },
   white:    { label: 'White',   fill: '#F4F4F0', stroke: '#1B150A' },
-  black:    { label: 'Black',   fill: '#1A1A1A', stroke: '#000000' },
+  navy:     { label: 'Navy Blue', fill: '#1C2E4A', stroke: '#0D1420' },
+  crimson:  { label: 'Scarlet / Red', fill: '#9E1B32', stroke: '#1B150A' },
+  'subdued-black': { label: 'Subdued Black', fill: '#242424', stroke: '#000000' },
+  'silver-gray':   { label: 'Silver-Gray · USAF', fill: '#B8C0C8', stroke: '#1C2E4A' },
+  platinum:        { label: 'Platinum · USSF', fill: '#E4E7EC', stroke: '#121826' },
+  'army-gold':     { label: 'Army Gold', fill: '#D4AF37', stroke: '#1E2D1E' },
+  'olive-drab':    { label: 'Olive Drab', fill: '#6B6E4B', stroke: '#1A1D12' },
+  'forest-green':  { label: 'Forest Green · USMC', fill: '#2E4A36', stroke: '#111C14' },
+  khaki:           { label: 'Khaki / Tan', fill: '#C2AD82', stroke: '#2A2316' },
+  'kelly-green':   { label: 'Kelly Green · Airman', fill: '#1F8A4C', stroke: '#0D2B18' },
+  'light-blue':    { label: 'Light Blue · Constructionman', fill: '#4EA3D8', stroke: '#122A3B' },
+  purple:          { label: 'Purple Enamel', fill: '#5E2A7E', stroke: '#1B150A' },
   custom:   { label: 'Custom',  fill: null, stroke: null },
 };
+/* Legacy recipe preset names -> current dictionary ids. */
+const FINISH_ALIASES = { black: 'subdued-black' };
+
+/* Context-aware authentic finish lists, keyed by element class. */
+const FINISH_CONTEXTS = {
+  eagle:     { label: 'Finishes for Eagle',            ids: ['original', 'gold', 'silver', 'bronze', 'white', 'navy'] },
+  groupRate: { label: 'Finishes for Group-Rate Stripe', ids: ['original', 'white', 'crimson', 'kelly-green', 'light-blue', 'navy'] },
+  chevron:   { label: 'Finishes for Chevron',          ids: ['original', 'gold', 'crimson', 'white', 'navy', 'silver-gray', 'platinum', 'army-gold', 'olive-drab', 'forest-green', 'khaki'] },
+  ribbon:    { label: 'Finishes for Ribbon Device',    ids: ['original', 'gold', 'silver', 'bronze'] },
+  collar:    { label: 'Finishes for Collar Device',    ids: ['original', 'gold', 'silver', 'subdued-black'] },
+  medal:     { label: 'Finishes for Medal Obverse',    ids: ['original', 'gold', 'bronze', 'silver', 'purple'] },
+  motif:     { label: 'Finishes for Shared Motif',     ids: ['original', 'gold', 'silver', 'bronze', 'white', 'navy', 'crimson', 'subdued-black'] },
+  generated: { label: 'Finishes for Generated Element', ids: ['original', 'gold', 'silver', 'bronze', 'white', 'navy', 'crimson', 'subdued-black'] },
+};
+/* Classify a layer's element. Priority: eagle > group-rate stripe > generated > category. */
+function finishContextFor(el, elementId) {
+  const id = String((el && el.id) || elementId || '').toLowerCase();
+  const name = String((el && el.name) || '').toLowerCase();
+  const hay = id + ' ' + name;
+  if (hay.includes('eagle')) return 'eagle';
+  if (/group[- ]rate|seaman|fireman|airman|constructionman/.test(hay) || (/diagonal[- ]stripe/.test(hay) && !/service[- ]stripe/.test(hay))) return 'groupRate';
+  if ((el && el.generated) || id.startsWith('gen.')) return 'generated';
+  const cat = el && el.category;
+  if (cat === 'shoulder-patches') return 'chevron';
+  if (cat === 'ribbon-devices') return 'ribbon';
+  if (cat === 'collar-devices') return 'collar';
+  if (cat === 'medal-obverses') return 'medal';
+  return 'motif';
+}
+function layerFinishContext(l) {
+  if (!l) return null;
+  return finishContextFor(state.byId.get(l.elementId), l.elementId);
+}
 function defaultRecolor() { return { enabled: false, preset: 'original', fill: '#C9A449', stroke: '#1B150A' }; }
 function normRecolor(r) {
   const d = defaultRecolor();
   if (!r || typeof r !== 'object') return d;
   const hex = (v, fb) => (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v.trim())) ? v.trim().toUpperCase() : fb;
-  const preset = (typeof r.preset === 'string' && r.preset in FINISHES_LAYER) ? r.preset : (r.enabled ? 'custom' : 'original');
+  let p0 = typeof r.preset === 'string' ? r.preset : null;
+  if (p0 && FINISH_ALIASES[p0]) p0 = FINISH_ALIASES[p0];
+  const preset = (p0 && p0 in FINISHES_LAYER) ? p0 : (r.enabled ? 'custom' : 'original');
   return { enabled: !!r.enabled && preset !== 'original', preset: r.enabled ? preset : 'original', fill: hex(r.fill, d.fill), stroke: hex(r.stroke, d.stroke) };
 }
 function hexRgb(hex) { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
@@ -2317,31 +2366,46 @@ function syncProps() {
   const el = state.byId.get(l.elementId);
   $('elemSpec').innerHTML = el ? specHtml(el) : '';
 }
-function buildFinishUI() {
+let finishUIKey = null;
+function buildFinishUI(ctxKey, l) {
   const host = $('finishPresets');
   host.innerHTML = '';
-  for (const [key, f] of Object.entries(FINISHES_LAYER)) {
-    if (key === 'custom') continue;
+  const ctx = FINISH_CONTEXTS[ctxKey] || FINISH_CONTEXTS.motif;
+  const ids = ctx.ids.slice();
+  $('finishContext').textContent = l ? ctx.label + ' · only historically valid finishes' : 'Select a layer to see its valid finishes';
+  for (const key of ids) {
+    const f = FINISHES_LAYER[key]; if (!f) continue;
     const b = document.createElement('button');
     b.dataset.finish = key;
+    b.disabled = !l;
     const fill = f.fill || '#C9A449', stroke = f.stroke || '#1B150A';
     b.innerHTML = key === 'original'
       ? '<span class="sw2"><i style="flex:1;background:linear-gradient(90deg,#C9A449 50%,#1B150A 50%)"></i></span>Original'
       : '<span class="sw2"><i style="flex:2;background:' + fill + '"></i><i style="flex:1;background:' + stroke + '"></i></span>' + f.label;
     b.title = key === 'original' ? 'Exact source sheet colors' : f.label + ': fill ' + fill + ', stroke ' + stroke;
     b.onclick = async () => {
-      const l = selLayer(); if (!l) return;
+      const cur = selLayer(); if (!cur) return;
       pushUndo();
-      if (key === 'original') l.recolor = Object.assign(defaultRecolor(), { fill: l.recolor.fill, stroke: l.recolor.stroke });
-      else l.recolor = { enabled: true, preset: key, fill: f.fill, stroke: f.stroke };
-      await refreshPiece(l); renderAll();
+      if (key === 'original') cur.recolor = Object.assign(defaultRecolor(), { fill: cur.recolor.fill, stroke: cur.recolor.stroke });
+      else cur.recolor = { enabled: true, preset: key, fill: f.fill, stroke: f.stroke };
+      await refreshPiece(cur); renderAll();
     };
     host.appendChild(b);
   }
 }
 function syncFinishUI(l) {
   const rc = l ? (l.recolor || defaultRecolor()) : defaultRecolor();
-  document.querySelectorAll('#finishPresets button').forEach(b => b.classList.toggle('on', !!l && (rc.enabled ? b.dataset.finish === rc.preset : b.dataset.finish === 'original')));
+  const ctxKey = l ? layerFinishContext(l) : 'motif';
+  const uiKey = (l ? l.uid : '-') + '|' + ctxKey;
+  if (uiKey !== finishUIKey) { finishUIKey = uiKey; buildFinishUI(ctxKey, l); }
+  document.querySelectorAll('#finishPresets button').forEach(b => { b.disabled = !l; b.classList.toggle('on', !!l && (rc.enabled ? b.dataset.finish === rc.preset : b.dataset.finish === 'original')); });
+  const off = $('finishOffList');
+  const allowed = (FINISH_CONTEXTS[ctxKey] || FINISH_CONTEXTS.motif).ids;
+  if (l && rc.enabled && rc.preset !== 'custom' && !allowed.includes(rc.preset)) {
+    off.hidden = false;
+    off.textContent = 'Current finish “' + (FINISHES_LAYER[rc.preset] || {}).label + '” is outside this element’s authentic list (kept from a saved recipe).';
+  } else { off.hidden = true; off.textContent = ''; }
+  $('pFill').disabled = !l; $('pStroke').disabled = !l;
   $('pFill').value = rc.fill.toLowerCase(); $('pFillHex').textContent = rc.fill.toUpperCase();
   $('pStroke').value = rc.stroke.toLowerCase(); $('pStrokeHex').textContent = rc.stroke.toUpperCase();
   $('finishState').textContent = l ? (rc.enabled ? (FINISHES_LAYER[rc.preset] || FINISHES_LAYER.custom).label : 'Original') : '';
