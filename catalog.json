@@ -1,0 +1,1178 @@
+{
+  "library": "sergioSHKLR/insignia-library",
+  "version": "0.1.0",
+  "generated": "2026-12-22",
+  "style": {
+    "fill": "#C9A449",
+    "stroke": "#1B150A",
+    "rules": [
+      "flat fill",
+      "uniform bold dark-ink outline",
+      "no gradients",
+      "no shading",
+      "no text (except literal device letters V/C/M and numeral 2)",
+      "raster PNG/JPG for hand tracing",
+      "no AI-drawn SVG"
+    ]
+  },
+  "categories": {
+    "shared-motifs": "Unified eagle model (poses, talons, use cases) and the 36-element master heraldic sheet",
+    "shoulder-patches": "Enlisted chevrons, rockers, stripes and cavity inserts",
+    "collar-devices": "Officer, warrant and enlisted collar/rank devices",
+    "ribbon-devices": "Ribbon attachment devices",
+    "medal-obverses": "Medal planchets and eagle obverse references (crops of shared-motif sheets)"
+  },
+  "modular_contracts": {
+    "house.eagle": {
+      "head_facing": [
+        "left",
+        "right"
+      ],
+      "wings": [
+        "horizontal_3_9",
+        "raised_10_2"
+      ],
+      "chest_shield": [
+        "none",
+        "union_plain_chief",
+        "union_stars_and_stripes"
+      ],
+      "talons": [
+        "parallel_6",
+        "splayed_5_7"
+      ],
+      "talon_props": {
+        "center_6": "single centered prop (parallel_6)",
+        "left_7": "prop in 7 o'clock claw (splayed_5_7)",
+        "right_5": "prop in 5 o'clock claw (splayed_5_7)"
+      },
+      "spec": "specs/phase0-usn-uscg-rating-badges.md#7-modular-houseeagle-composable-specification"
+    }
+  },
+  "sheets": [
+    {
+      "file": "shared-motifs/eagle-4-poses.jpg",
+      "category": "shared-motifs",
+      "grid": "2x2",
+      "title": "Unified eagle, 4 poses",
+      "origin": "existing render"
+    },
+    {
+      "file": "shared-motifs/eagle-4-use-cases.jpg",
+      "category": "shared-motifs",
+      "grid": "2x2",
+      "title": "Unified eagle, 4 use cases (recolored per context)",
+      "origin": "existing render"
+    },
+    {
+      "file": "shared-motifs/eagle-talon-articulation.jpg",
+      "category": "shared-motifs",
+      "grid": "1x2",
+      "title": "Eagle talon articulation: splayed 5&7 vs parallel 6",
+      "origin": "existing render"
+    },
+    {
+      "file": "shared-motifs/house-style-elements-3x12.png",
+      "category": "shared-motifs",
+      "grid": "3x12",
+      "title": "Master heraldic elements sheet (36)",
+      "origin": "existing render"
+    },
+    {
+      "file": "shared-motifs/style-reference.jpg",
+      "category": "shared-motifs",
+      "grid": "3x3",
+      "title": "Sergio's style reference (flat gold, uniform dark linework)",
+      "origin": "user-supplied reference"
+    },
+    {
+      "file": "shoulder-patches/enlisted-chevrons-angled-and-curved-2x3.jpg",
+      "category": "shoulder-patches",
+      "grid": "2x3",
+      "title": "Enlisted chevrons & rockers, angled and curved",
+      "origin": "existing render"
+    },
+    {
+      "file": "shoulder-patches/chevrons-missing-2x3.png",
+      "category": "shoulder-patches",
+      "grid": "2x3",
+      "title": "Remaining enlisted chevron / stripe / cavity shapes",
+      "origin": "new render"
+    },
+    {
+      "file": "collar-devices/collar-devices-3x3.png",
+      "category": "collar-devices",
+      "grid": "3x3",
+      "title": "Collar & rank devices",
+      "origin": "new render"
+    },
+    {
+      "file": "ribbon-devices/ribbon-devices-3x3.png",
+      "category": "ribbon-devices",
+      "grid": "3x3",
+      "title": "Ribbon devices",
+      "origin": "new render"
+    },
+    {
+      "file": "medal-obverses/eagle-circular-medal-obverse.png",
+      "category": "medal-obverses",
+      "grid": "1x1",
+      "title": "Circular bronze medal obverse with house eagle",
+      "origin": "pixel crop of eagle-4-use-cases.jpg"
+    },
+    {
+      "file": "medal-obverses/medal-planchets-and-shield-frame.png",
+      "category": "medal-obverses",
+      "grid": "1x3",
+      "title": "Circular & hexagonal medal planchets, heater shield frame",
+      "origin": "pixel crop of house-style-elements-3x12.png row 12"
+    }
+  ],
+  "elements": [
+    {
+      "id": "house.eagle.wings-3-9.perched",
+      "name": "Eagle, wings 3 & 9, perched on bar, no shield",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/eagle-4-poses.jpg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "uses": "USN/USCG rating badges (head left); O-6 collar/shoulder (mirrored pair); officer cap crests",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.eagle.wings-raised.open-talons",
+      "name": "Eagle, wings raised, open talons, no shield",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/eagle-4-poses.jpg",
+      "cell": {
+        "row": 1,
+        "col": 2,
+        "label": "r1c2"
+      },
+      "uses": "Army Specialist E-4; medal obverses on a prop (NDSM, AFEM, Good Conduct); EGA; narrow patches",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.eagle.wings-3-9.breast-shield",
+      "name": "Eagle, wings 3 & 9, Union breast shield, open talons",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/eagle-4-poses.jpg",
+      "cell": {
+        "row": 2,
+        "col": 1,
+        "label": "r2c1"
+      },
+      "uses": "Hexagonal/wide medal obverses (ARCOM); wide SSI & HQ patches; SEAC badge center",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.eagle.wings-raised.breast-shield",
+      "name": "Eagle, wings raised, Union breast shield & talon props",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/eagle-4-poses.jpg",
+      "cell": {
+        "row": 2,
+        "col": 2,
+        "label": "r2c2"
+      },
+      "uses": "Circular Great Seal medal obverses; Army/USAF officer cap devices; tall heater-shield patches",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.eagle.usecase.usn-rating-badge",
+      "name": "USN rating badge context (silver fill, navy stroke, gold chevrons)",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/eagle-4-use-cases.jpg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "uses": "USN/USCG service dress blue rating badges",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.eagle.usecase.o6-captain",
+      "name": "O-6 Captain/Colonel collar rank context (silver)",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/eagle-4-use-cases.jpg",
+      "cell": {
+        "row": 1,
+        "col": 2,
+        "label": "r1c2"
+      },
+      "uses": "Officer collar & shoulder rank",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.eagle.usecase.army-specialist",
+      "name": "Army Specialist E-4 context (gold on dark green)",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/eagle-4-use-cases.jpg",
+      "cell": {
+        "row": 2,
+        "col": 1,
+        "label": "r2c1"
+      },
+      "uses": "Army Specialist sleeve insignia",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.eagle.usecase.medal-obverse",
+      "name": "Circular bronze medal obverse context",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/eagle-4-use-cases.jpg",
+      "cell": {
+        "row": 2,
+        "col": 2,
+        "label": "r2c2"
+      },
+      "uses": "Medal obverses",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.eagle.talons.splayed-5-7",
+      "name": "Splayed talons at 5 & 7 o'clock",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/eagle-talon-articulation.jpg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "uses": "Wide perches, rocker arcs, O-6 crossed arrows/olive, globes",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.eagle.talons.parallel-6",
+      "name": "Parallel talons at 6 o'clock",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/eagle-talon-articulation.jpg",
+      "cell": {
+        "row": 1,
+        "col": 2,
+        "label": "r1c2"
+      },
+      "uses": "Narrow perches: sword hilts, anchor stocks, compact medal obverses",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.star.5pt",
+      "name": "Flat 5-pointed star",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "uses": "Patches, E-8/E-9, USAF center star",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.star.5pt-faceted",
+      "name": "Faceted 5-pointed star",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 1,
+        "col": 2,
+        "label": "r1c2"
+      },
+      "uses": "Flag officer collar, service stars, medal obverses",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.shield.union",
+      "name": "US Union shield (stars & stripes)",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 1,
+        "col": 3,
+        "label": "r1c3"
+      },
+      "uses": "Eagle breast shield, USCG rating shield, medal centers",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.oak-leaf",
+      "name": "Oak leaf",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 2,
+        "col": 1,
+        "label": "r2c1"
+      },
+      "uses": "O-4/O-5 collar, wreaths",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.laurel.half-wreath",
+      "name": "Laurel half-wreath",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 2,
+        "col": 2,
+        "label": "r2c2"
+      },
+      "uses": "CSM/SMA, medal rims, skill badges",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.olive-branch",
+      "name": "Olive branch",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 2,
+        "col": 3,
+        "label": "r2c3"
+      },
+      "uses": "Eagle talons, medal obverses",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.anchor.fouled",
+      "name": "Fouled anchor",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 3,
+        "col": 1,
+        "label": "r3c1"
+      },
+      "uses": "USN/USCG Chief collar, rating marks, Navy medals",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.arrows.bundle",
+      "name": "Arrow bundle",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 3,
+        "col": 2,
+        "label": "r3c2"
+      },
+      "uses": "Eagle talons",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.scroll.ribbon",
+      "name": "Curved ribbon scroll",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 3,
+        "col": 3,
+        "label": "r3c3"
+      },
+      "uses": "Mottoes, tabs, medal legends",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.rifles.crossed",
+      "name": "Crossed rifles",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 4,
+        "col": 1,
+        "label": "r4c1"
+      },
+      "uses": "USMC E-3–E-9, Infantry",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.sword.broadsword",
+      "name": "Upright broadsword",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 4,
+        "col": 2,
+        "label": "r4c2"
+      },
+      "uses": "Medal obverses, branch insignia",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.sabers.crossed",
+      "name": "Crossed cavalry sabers",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 4,
+        "col": 3,
+        "label": "r4c3"
+      },
+      "uses": "Officer branch insignia",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.cannons.crossed",
+      "name": "Crossed cannons",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 5,
+        "col": 1,
+        "label": "r5c1"
+      },
+      "uses": "Artillery branch insignia",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.torch",
+      "name": "Classical torch",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 5,
+        "col": 2,
+        "label": "r5c2"
+      },
+      "uses": "Education, branch insignia",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.lightning",
+      "name": "Diagonal lightning bolt",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 5,
+        "col": 3,
+        "label": "r5c3"
+      },
+      "uses": "Signal, electronics",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.bomb.flaming",
+      "name": "Flaming ordnance bomb",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 6,
+        "col": 1,
+        "label": "r6c1"
+      },
+      "uses": "Ordnance branch insignia",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.globe",
+      "name": "Lat/long globe",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 6,
+        "col": 2,
+        "label": "r6c2"
+      },
+      "uses": "EGA, global commands",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.aviation-wings",
+      "name": "Stylized aviation wings",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 6,
+        "col": 3,
+        "label": "r6c3"
+      },
+      "uses": "Aviation badges",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.anchor.unfouled",
+      "name": "Unfouled anchor",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 7,
+        "col": 1,
+        "label": "r7c1"
+      },
+      "uses": "Maritime marks",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.helm",
+      "name": "Ship's helm",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 7,
+        "col": 2,
+        "label": "r7c2"
+      },
+      "uses": "Quartermaster/navigation marks",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.compass-rose",
+      "name": "8-point compass rose / sunburst",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 7,
+        "col": 3,
+        "label": "r7c3"
+      },
+      "uses": "Navigation, intelligence",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.caduceus",
+      "name": "Medical caduceus",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 8,
+        "col": 1,
+        "label": "r8c1"
+      },
+      "uses": "Medical branch",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.cross.maltese",
+      "name": "Maltese cross",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 8,
+        "col": 2,
+        "label": "r8c2"
+      },
+      "uses": "Chaplain/medical/fire marks",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.castle",
+      "name": "Three-turret castle",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 8,
+        "col": 3,
+        "label": "r8c3"
+      },
+      "uses": "Engineer branch",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.keys.crossed",
+      "name": "Crossed keys",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 9,
+        "col": 1,
+        "label": "r9c1"
+      },
+      "uses": "Logistics/quartermaster",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.propeller",
+      "name": "Three-blade propeller",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 9,
+        "col": 2,
+        "label": "r9c2"
+      },
+      "uses": "Aviation/engineering",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.rope-ring",
+      "name": "Rope / cable ring border",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 9,
+        "col": 3,
+        "label": "r9c3"
+      },
+      "uses": "Navy/USCG medals and patches",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.palm-frond",
+      "name": "Palm frond",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 10,
+        "col": 1,
+        "label": "r10c1"
+      },
+      "uses": "Campaign devices",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.oak-leaf-cluster",
+      "name": "Oak leaf & acorn cluster",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 10,
+        "col": 2,
+        "label": "r10c2"
+      },
+      "uses": "Ribbon devices",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.stars.3-arc",
+      "name": "3-star arc cluster",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 10,
+        "col": 3,
+        "label": "r10c3"
+      },
+      "uses": "MCPON/MCPOCG, flag devices",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.chevron.v-30deg",
+      "name": "30° V-chevron",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 11,
+        "col": 1,
+        "label": "r11c1"
+      },
+      "uses": "USN/USCG rating badges",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.rocker.arc",
+      "name": "Curved rocker arc",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 11,
+        "col": 2,
+        "label": "r11c2"
+      },
+      "uses": "CPO and NCO rockers",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.bar.officer",
+      "name": "Beveled officer bar",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 11,
+        "col": 3,
+        "label": "r11c3"
+      },
+      "uses": "O-1/O-2 collar rank",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.planchet.circular",
+      "name": "Circular medal planchet",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 12,
+        "col": 1,
+        "label": "r12c1"
+      },
+      "uses": "Medal obverses",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.planchet.hexagonal",
+      "name": "Hexagonal medal planchet",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 12,
+        "col": 2,
+        "label": "r12c2"
+      },
+      "uses": "Medal obverses (ARCOM)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.frame.heater-shield",
+      "name": "Heater shield frame",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/house-style-elements-3x12.png",
+      "cell": {
+        "row": 12,
+        "col": 3,
+        "label": "r12c3"
+      },
+      "uses": "Shoulder sleeve insignia",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.chevron.usa-usmc.upward-stack",
+      "name": "Army/USMC upward chevron stack",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/enlisted-chevrons-angled-and-curved-2x3.jpg",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "uses": "Army & Marine NCO sleeve rank",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.chevron.usa-usmc.chevrons-rocker",
+      "name": "Upward chevrons joined to lower concave rocker",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/enlisted-chevrons-angled-and-curved-2x3.jpg",
+      "cell": {
+        "row": 1,
+        "col": 2,
+        "label": "r1c2"
+      },
+      "uses": "Army/USMC NCO rocker ranks",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.chevron.usn-uscg.downward-stack",
+      "name": "USN/USCG downward 30° chevron stack",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/enlisted-chevrons-angled-and-curved-2x3.jpg",
+      "cell": {
+        "row": 1,
+        "col": 3,
+        "label": "r1c3"
+      },
+      "uses": "Navy & Coast Guard petty officer rating badges",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.chevron.usn-uscg.cpo-rocker",
+      "name": "Downward chevrons with convex upper CPO rocker",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/enlisted-chevrons-angled-and-curved-2x3.jpg",
+      "cell": {
+        "row": 2,
+        "col": 1,
+        "label": "r2c1"
+      },
+      "uses": "USN/USCG E-7–E-9",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.chevron.usaf.swept-wing-single",
+      "name": "USAF curved swept-wing chevron with center star circle",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/enlisted-chevrons-angled-and-curved-2x3.jpg",
+      "cell": {
+        "row": 2,
+        "col": 2,
+        "label": "r2c2"
+      },
+      "uses": "USAF enlisted sleeve rank",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.chevron.usaf.wing-stack-rooftop",
+      "name": "USAF wing stack with upper rooftop arch",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/enlisted-chevrons-angled-and-curved-2x3.jpg",
+      "cell": {
+        "row": 2,
+        "col": 3,
+        "label": "r2c3"
+      },
+      "uses": "USAF senior NCO rank",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.chevron.ussf.faceted-stack",
+      "name": "US Space Force enlisted chevron stack",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/chevrons-missing-2x3.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "uses": "USSF enlisted rank (render came out pointed, not flat-apex faceted; re-trace needed)",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.specialist.inverted-arch-rockers",
+      "name": "Army Specialist inverted-arch shield with 2 upper rockers (Spec-6)",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/chevrons-missing-2x3.png",
+      "cell": {
+        "row": 1,
+        "col": 2,
+        "label": "r1c2"
+      },
+      "uses": "Army Specialist E-4; historical Spec-5–Spec-7",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.stripes.group-rate-e3",
+      "name": "USN/USCG E-3 group rate marks (3 parallel 30° stripes)",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/chevrons-missing-2x3.png",
+      "cell": {
+        "row": 1,
+        "col": 3,
+        "label": "r1c3"
+      },
+      "uses": "Seaman/Airman/Fireman apprentice sleeve marks",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.chevron.usa-pfc-loop",
+      "name": "Army PFC (E-3) single chevron joined to lower rocker",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/chevrons-missing-2x3.png",
+      "cell": {
+        "row": 2,
+        "col": 1,
+        "label": "r2c1"
+      },
+      "uses": "Army PFC sleeve rank",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.chevron.usaf.single-wing-circle",
+      "name": "Single USAF curved swept-wing chevron with hollow center circle",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/chevrons-missing-2x3.png",
+      "cell": {
+        "row": 2,
+        "col": 2,
+        "label": "r2c2"
+      },
+      "uses": "USAF E-2 Airman",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.diamond.first-sergeant+house.stripe.service",
+      "name": "First Sergeant diamond beside single diagonal service stripe",
+      "category": "shoulder-patches",
+      "sheet": "shoulder-patches/chevrons-missing-2x3.png",
+      "cell": {
+        "row": 2,
+        "col": 3,
+        "label": "r2c3"
+      },
+      "uses": "1SG devices; service stripes / hash marks",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.collar.bar-single",
+      "name": "O-1/O-2 single beveled rank bar",
+      "category": "collar-devices",
+      "sheet": "collar-devices/collar-devices-3x3.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "uses": "Officer collar rank",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.collar.bars-twin",
+      "name": "O-3 twin joined captain's bars",
+      "category": "collar-devices",
+      "sheet": "collar-devices/collar-devices-3x3.png",
+      "cell": {
+        "row": 1,
+        "col": 2,
+        "label": "r1c2"
+      },
+      "uses": "Officer collar rank",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.collar.oak-leaf",
+      "name": "O-4/O-5 oak leaf collar device",
+      "category": "collar-devices",
+      "sheet": "collar-devices/collar-devices-3x3.png",
+      "cell": {
+        "row": 1,
+        "col": 3,
+        "label": "r1c3"
+      },
+      "uses": "Officer collar rank",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.collar.star-faceted",
+      "name": "O-7–O-10 faceted 5-point flag star",
+      "category": "collar-devices",
+      "sheet": "collar-devices/collar-devices-3x3.png",
+      "cell": {
+        "row": 2,
+        "col": 1,
+        "label": "r2c1"
+      },
+      "uses": "General/flag officer rank",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.collar.warrant-bar-2sq",
+      "name": "W-2 warrant officer bar with 2 recessed squares",
+      "category": "collar-devices",
+      "sheet": "collar-devices/collar-devices-3x3.png",
+      "cell": {
+        "row": 2,
+        "col": 2,
+        "label": "r2c2"
+      },
+      "uses": "Warrant officer rank",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.collar.chief-fouled-anchor",
+      "name": "USN/USCG Chief fouled anchor collar device",
+      "category": "collar-devices",
+      "sheet": "collar-devices/collar-devices-3x3.png",
+      "cell": {
+        "row": 2,
+        "col": 3,
+        "label": "r2c3"
+      },
+      "uses": "Chief Petty Officer collar",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.collar.usmc-ega",
+      "name": "USMC Eagle, Globe and Anchor",
+      "category": "collar-devices",
+      "sheet": "collar-devices/collar-devices-3x3.png",
+      "cell": {
+        "row": 3,
+        "col": 1,
+        "label": "r3c1"
+      },
+      "uses": "Marine collar/cover device",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.collar.army-enlisted-disk",
+      "name": "Circular US Army enlisted branch disk (plain double rim)",
+      "category": "collar-devices",
+      "sheet": "collar-devices/collar-devices-3x3.png",
+      "cell": {
+        "row": 3,
+        "col": 2,
+        "label": "r3c2"
+      },
+      "uses": "Army enlisted collar disk",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.collar.crossed-swords",
+      "name": "Crossed swords officer collar insignia",
+      "category": "collar-devices",
+      "sheet": "collar-devices/collar-devices-3x3.png",
+      "cell": {
+        "row": 3,
+        "col": 3,
+        "label": "r3c3"
+      },
+      "uses": "Branch/aide insignia",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.ribbon.service-star",
+      "name": "5-point faceted service star",
+      "category": "ribbon-devices",
+      "sheet": "ribbon-devices/ribbon-devices-3x3.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "uses": "Campaign/service stars on ribbons",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.ribbon.oak-leaf-cluster",
+      "name": "Single oak leaf cluster",
+      "category": "ribbon-devices",
+      "sheet": "ribbon-devices/ribbon-devices-3x3.png",
+      "cell": {
+        "row": 1,
+        "col": 2,
+        "label": "r1c2"
+      },
+      "uses": "Additional awards",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.ribbon.oak-leaves-pair",
+      "name": "Pair of oak leaves (render shows two leaves, not two clusters; verify before tracing as double cluster)",
+      "category": "ribbon-devices",
+      "sheet": "ribbon-devices/ribbon-devices-3x3.png",
+      "cell": {
+        "row": 1,
+        "col": 3,
+        "label": "r1c3"
+      },
+      "uses": "Additional awards",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.ribbon.device-v",
+      "name": "Letter V (Valor device)",
+      "category": "ribbon-devices",
+      "sheet": "ribbon-devices/ribbon-devices-3x3.png",
+      "cell": {
+        "row": 2,
+        "col": 1,
+        "label": "r2c1"
+      },
+      "uses": "Valor",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.ribbon.device-c",
+      "name": "Letter C (Combat device)",
+      "category": "ribbon-devices",
+      "sheet": "ribbon-devices/ribbon-devices-3x3.png",
+      "cell": {
+        "row": 2,
+        "col": 2,
+        "label": "r2c2"
+      },
+      "uses": "Combat distinguishing device",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.ribbon.device-m",
+      "name": "Letter M (Mobilization device)",
+      "category": "ribbon-devices",
+      "sheet": "ribbon-devices/ribbon-devices-3x3.png",
+      "cell": {
+        "row": 2,
+        "col": 3,
+        "label": "r2c3"
+      },
+      "uses": "Armed Forces Reserve Medal mobilization",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.ribbon.arrowhead",
+      "name": "Upright arrowhead device",
+      "category": "ribbon-devices",
+      "sheet": "ribbon-devices/ribbon-devices-3x3.png",
+      "cell": {
+        "row": 3,
+        "col": 1,
+        "label": "r3c1"
+      },
+      "uses": "Assault landing / airborne insertion",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.ribbon.numeral-2",
+      "name": "Numeral 2 (award numeral)",
+      "category": "ribbon-devices",
+      "sheet": "ribbon-devices/ribbon-devices-3x3.png",
+      "cell": {
+        "row": 3,
+        "col": 2,
+        "label": "r3c2"
+      },
+      "uses": "Air Force multiple awards",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.ribbon.clasp-bar",
+      "name": "Horizontal clasp bar with beveled border",
+      "category": "ribbon-devices",
+      "sheet": "ribbon-devices/ribbon-devices-3x3.png",
+      "cell": {
+        "row": 3,
+        "col": 3,
+        "label": "r3c3"
+      },
+      "uses": "Campaign / good conduct clasps",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.medal.obverse-circular-eagle",
+      "name": "Circular bronze medal obverse, raised-wing eagle with breast shield",
+      "category": "medal-obverses",
+      "sheet": "medal-obverses/eagle-circular-medal-obverse.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "uses": "Medal obverse reference",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.planchet.circular.crop",
+      "name": "Circular medal planchet",
+      "category": "medal-obverses",
+      "sheet": "medal-obverses/medal-planchets-and-shield-frame.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "r1c1"
+      },
+      "uses": "Medal obverse frame",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.planchet.hexagonal.crop",
+      "name": "Hexagonal medal planchet",
+      "category": "medal-obverses",
+      "sheet": "medal-obverses/medal-planchets-and-shield-frame.png",
+      "cell": {
+        "row": 1,
+        "col": 2,
+        "label": "r1c2"
+      },
+      "uses": "Medal obverse frame",
+      "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.frame.heater-shield.crop",
+      "name": "Heater shield frame",
+      "category": "medal-obverses",
+      "sheet": "medal-obverses/medal-planchets-and-shield-frame.png",
+      "cell": {
+        "row": 1,
+        "col": 3,
+        "label": "r1c3"
+      },
+      "uses": "SSI / plaque frame",
+      "status": "rendered_for_tracing"
+    }
+  ],
+  "notes": [
+    "All art is raster for Sergio to trace; traced SVGs are authored by hand downstream, never generated.",
+    "USSF cell (shoulder-patches/chevrons-missing-2x3.png r1c1) rendered as pointed chevrons after one regeneration; treat as a placeholder shape.",
+    "Ribbon double oak leaf cluster (ribbon-devices r1c3) rendered as two separate leaves."
+  ]
+}
