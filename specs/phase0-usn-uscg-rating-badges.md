@@ -235,6 +235,8 @@ All US military eagle uses across rating badges, collar ranks, shoulder patches,
 {
   "symbol": "house.eagle",
   "head_facing": "left",
+  "head_angle_deg": 0,
+  "beak_angle_deg": 0,
   "wings": "horizontal_3_9",
   "chest_shield": "union_stars_and_stripes",
   "talons": "splayed_5_7",
@@ -249,6 +251,8 @@ All US military eagle uses across rating badges, collar ranks, shoulder patches,
 | Slot | Allowed Values | Anchor / Geometry (`W = 1.000`) | Typical Uses |
 |---|---|---|---|
 | `head_facing` | `"left"` \| `"right"` | Horizontal mirror around `x = 0` | `"left"` for rating badges & Great Seal; mirrored pair for O-6 collar/shoulder rank |
+| `head_angle_deg` | `-15` to `+25` (default `0`, level profile) | Neck pivot `(0, +0.16)`, rotates head/neck group around pivot (positive = tilted up toward sky) | `0°` level for USN/USCG rating crow & O-6; `+10°` to `+20°` raised for heraldic seals/crests |
+| `beak_angle_deg` | `0` (closed) to `30` (open; default `0`) | Jaw hinge inside head group; `0°` closed hooked beak, `15°–25°` open (lower mandible rotated down) | `0°` closed for O-6 & USN/USCG crow; `15°–25°` open for Great Seal / scroll-holding crests |
 | `wings` | `"horizontal_3_9"` \| `"raised_10_2"` | Shoulder pivot `(±0.11, +0.02)` | `3 & 9` for USN/USCG rating badges, O-6, ARCOM; `10 & 2` for circular medals, Army Specialist, EGA |
 | `chest_shield` | `"none"` \| `"union_plain_chief"` \| `"union_stars_and_stripes"` | Centered at `x = 0`, top at `y = +0.01`, size `0.21 W × 0.25 W` (top `25%` chief with 0 or 13 stars; lower `75%` vertical stripes) | `"none"` for rating badges & O-6; `"union_plain_chief"` for ARCOM/small medals; `"union_stars_and_stripes"` for Great Seal medals, USCG/Joint crests, large patches |
 | `talons` | `"parallel_6"` \| `"splayed_5_7"` | Hip pivot `y = -0.22`; `parallel_6` claws at `(±0.085, -0.37)`; `splayed_5_7` claws at `(±0.18, -0.35)` | `parallel_6` grips **1 single centered prop** (`center_6`: perch bar, sword, anchor stock, globe); `splayed_5_7` holds **2 independent props** (`left_7` + `right_5`: olive branch + arrows, lightning + sword, etc.) |
