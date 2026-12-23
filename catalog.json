@@ -17,7 +17,9 @@
   },
   "categories": {
     "shared-motifs": "Unified eagle model (poses, talons, use cases) and the 36-element master heraldic sheet",
-    "shoulder-patches": "Enlisted chevrons, rockers, stripes and cavity inserts; USN/USCG E-1–E-9 modular kit (kit = \"usn-uscg\")",
+    "shoulder-patches": "Enlisted chevrons, rockers, stripes and cavity inserts",
+    "navy-whites": "Navy Whites enlisted insignia E-2–E-9: transparent PNGs with only the colored group-rate stripes (E-2/E-3) or Navy Blue eagle, chevrons, Chief arch and stars (E-4–E-9); no backing, no rating marks. Original house-style geometry using the house perched eagle; nametag chevrons were proportion reference only.",
+    "uscg-whites": "USCG enlisted insignia E-2-E-9 generated from the approved Navy Whites v7 geometry: transparent PNGs; group-rate stripes (E-2/E-3: Seaman Navy Blue, Fireman Scarlet, Airman Green; no Constructionman); Navy Blue eagle with white feather outline; Scarlet chevrons (E-4-E-6); Gold chevrons, Chief arch and stars (E-7-E-9); Coast Guard shield (Navy Blue with white stripes) centered between the eagle and the top chevron on E-4 to E-6 and inside the Chief arch on E-7 to E-9; no backing, no rating marks.",
     "collar-devices": "Officer, warrant and enlisted collar/rank devices",
     "ribbon-devices": "Ribbon attachment devices",
     "medal-obverses": "Medal planchets and eagle obverse references (crops of shared-motif sheets)",
@@ -129,25 +131,291 @@
       "origin": "pixel crop of house-style-elements-3x12.png row 12"
     },
     {
-      "file": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
-      "category": "shoulder-patches",
-      "grid": "3x3",
-      "title": "USN/USCG modular kit: group-rate stripes, 30° chevrons, CPO top arch, crow, USCG shield (9)",
-      "origin": "new render (MC-22, GenerateImage with style-reference.jpg)"
-    },
-    {
-      "file": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
-      "category": "shoulder-patches",
-      "grid": "3x4",
-      "title": "USN/USCG rating specialty marks starter sheet (12)",
-      "origin": "new render (MC-22, GenerateImage with style-reference.jpg)"
-    },
-    {
       "file": "shared-motifs/navy-comm-arrow-single.png",
       "category": "shared-motifs",
       "grid": "1x1",
       "title": "Single Arrow (Navy Commendation)",
       "origin": "new render (GenerateImage with style-reference.jpg)"
+    },
+    {
+      "file": "shared-motifs/eagle-navy-crow-branch-alpha.png",
+      "category": "shared-motifs",
+      "grid": "1x1",
+      "title": "Navy crow master: raised wings, beak up 45 deg, talons down at 6 o'clock on a branch (transparent)",
+      "origin": "house-style render for Navy Whites v7 / USCG enlisted set (v.1c)",
+      "format": "png",
+      "width": 915,
+      "height": 918
+    },
+    {
+      "file": "shared-motifs/eagle-navy-crow-branch.png",
+      "category": "shared-motifs",
+      "grid": "1x1",
+      "title": "Navy crow master on white background (preview of the transparent master)",
+      "origin": "house-style render for Navy Whites v7 / USCG enlisted set (v.1c)",
+      "format": "png",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "file": "navy-whites/usn-whites-e2-seaman.png",
+      "category": "navy-whites",
+      "grid": "1x1",
+      "title": "Navy Whites E-2 Seaman Apprentice: 2 Navy Blue diagonal stripes",
+      "origin": "Navy Whites original house-style raster (v.1c)",
+      "format": "png",
+      "width": 832,
+      "height": 1130
+    },
+    {
+      "file": "navy-whites/usn-whites-e2-fireman.png",
+      "category": "navy-whites",
+      "grid": "1x1",
+      "title": "Navy Whites E-2 Fireman Apprentice: 2 Scarlet Red diagonal stripes",
+      "origin": "Navy Whites original house-style raster (v.1c)",
+      "format": "png",
+      "width": 832,
+      "height": 1130
+    },
+    {
+      "file": "navy-whites/usn-whites-e2-airman.png",
+      "category": "navy-whites",
+      "grid": "1x1",
+      "title": "Navy Whites E-2 Airman Apprentice: 2 Kelly Green diagonal stripes",
+      "origin": "Navy Whites original house-style raster (v.1c)",
+      "format": "png",
+      "width": 832,
+      "height": 1130
+    },
+    {
+      "file": "navy-whites/usn-whites-e2-constructionman.png",
+      "category": "navy-whites",
+      "grid": "1x1",
+      "title": "Navy Whites E-2 Constructionman Apprentice: 2 Light Blue diagonal stripes",
+      "origin": "Navy Whites original house-style raster (v.1c)",
+      "format": "png",
+      "width": 832,
+      "height": 1130
+    },
+    {
+      "file": "navy-whites/usn-whites-e3-seaman.png",
+      "category": "navy-whites",
+      "grid": "1x1",
+      "title": "Navy Whites E-3 Seaman: 3 Navy Blue diagonal stripes",
+      "origin": "Navy Whites original house-style raster (v.1c)",
+      "format": "png",
+      "width": 843,
+      "height": 1328
+    },
+    {
+      "file": "navy-whites/usn-whites-e3-fireman.png",
+      "category": "navy-whites",
+      "grid": "1x1",
+      "title": "Navy Whites E-3 Fireman: 3 Scarlet Red diagonal stripes",
+      "origin": "Navy Whites original house-style raster (v.1c)",
+      "format": "png",
+      "width": 843,
+      "height": 1328
+    },
+    {
+      "file": "navy-whites/usn-whites-e3-airman.png",
+      "category": "navy-whites",
+      "grid": "1x1",
+      "title": "Navy Whites E-3 Airman: 3 Kelly Green diagonal stripes",
+      "origin": "Navy Whites original house-style raster (v.1c)",
+      "format": "png",
+      "width": 843,
+      "height": 1328
+    },
+    {
+      "file": "navy-whites/usn-whites-e3-constructionman.png",
+      "category": "navy-whites",
+      "grid": "1x1",
+      "title": "Navy Whites E-3 Constructionman: 3 Light Blue diagonal stripes",
+      "origin": "Navy Whites original house-style raster (v.1c)",
+      "format": "png",
+      "width": 843,
+      "height": 1328
+    },
+    {
+      "file": "navy-whites/usn-whites-e4-po3.png",
+      "category": "navy-whites",
+      "grid": "1x1",
+      "title": "Navy Whites E-4 Petty Officer Third Class: Navy Blue eagle + 1 chevron",
+      "origin": "Navy Whites original house-style raster (v.1c)",
+      "format": "png",
+      "width": 1287,
+      "height": 1526
+    },
+    {
+      "file": "navy-whites/usn-whites-e5-po2.png",
+      "category": "navy-whites",
+      "grid": "1x1",
+      "title": "Navy Whites E-5 Petty Officer Second Class: Navy Blue eagle + 2 chevrons",
+      "origin": "Navy Whites original house-style raster (v.1c)",
+      "format": "png",
+      "width": 1305,
+      "height": 1854
+    },
+    {
+      "file": "navy-whites/usn-whites-e6-po1.png",
+      "category": "navy-whites",
+      "grid": "1x1",
+      "title": "Navy Whites E-6 Petty Officer First Class: Navy Blue eagle + 3 chevrons",
+      "origin": "Navy Whites original house-style raster (v.1c)",
+      "format": "png",
+      "width": 1325,
+      "height": 2179
+    },
+    {
+      "file": "navy-whites/usn-whites-e7-cpo.png",
+      "category": "navy-whites",
+      "grid": "1x1",
+      "title": "Navy Whites E-7 Chief Petty Officer: Navy Blue eagle + Chief arch + 3 chevrons",
+      "origin": "Navy Whites original house-style raster (v.1c)",
+      "format": "png",
+      "width": 1325,
+      "height": 2179
+    },
+    {
+      "file": "navy-whites/usn-whites-e8-scpo.png",
+      "category": "navy-whites",
+      "grid": "1x1",
+      "title": "Navy Whites E-8 Senior Chief Petty Officer: 1 star + Navy Blue eagle + Chief arch + 3 chevrons",
+      "origin": "Navy Whites original house-style raster (v.1c)",
+      "format": "png",
+      "width": 1345,
+      "height": 2529
+    },
+    {
+      "file": "navy-whites/usn-whites-e9-mcpo.png",
+      "category": "navy-whites",
+      "grid": "1x1",
+      "title": "Navy Whites E-9 Master Chief Petty Officer: 2 stars + Navy Blue eagle + Chief arch + 3 chevrons",
+      "origin": "Navy Whites original house-style raster (v.1c)",
+      "format": "png",
+      "width": 1345,
+      "height": 2529
+    },
+    {
+      "file": "uscg-whites/uscg-whites-e2-seaman.png",
+      "category": "uscg-whites",
+      "grid": "1x1",
+      "title": "USCG E-2 Seaman Apprentice: 2 Navy Blue diagonal stripes",
+      "origin": "USCG enlisted house-style raster from approved Navy Whites v7 (v.1c)",
+      "format": "png",
+      "width": 832,
+      "height": 1130
+    },
+    {
+      "file": "uscg-whites/uscg-whites-e2-fireman.png",
+      "category": "uscg-whites",
+      "grid": "1x1",
+      "title": "USCG E-2 Fireman Apprentice: 2 Scarlet Red diagonal stripes",
+      "origin": "USCG enlisted house-style raster from approved Navy Whites v7 (v.1c)",
+      "format": "png",
+      "width": 832,
+      "height": 1130
+    },
+    {
+      "file": "uscg-whites/uscg-whites-e2-airman.png",
+      "category": "uscg-whites",
+      "grid": "1x1",
+      "title": "USCG E-2 Airman Apprentice: 2 Kelly Green diagonal stripes",
+      "origin": "USCG enlisted house-style raster from approved Navy Whites v7 (v.1c)",
+      "format": "png",
+      "width": 832,
+      "height": 1130
+    },
+    {
+      "file": "uscg-whites/uscg-whites-e3-seaman.png",
+      "category": "uscg-whites",
+      "grid": "1x1",
+      "title": "USCG E-3 Seaman: 3 Navy Blue diagonal stripes",
+      "origin": "USCG enlisted house-style raster from approved Navy Whites v7 (v.1c)",
+      "format": "png",
+      "width": 843,
+      "height": 1328
+    },
+    {
+      "file": "uscg-whites/uscg-whites-e3-fireman.png",
+      "category": "uscg-whites",
+      "grid": "1x1",
+      "title": "USCG E-3 Fireman: 3 Scarlet Red diagonal stripes",
+      "origin": "USCG enlisted house-style raster from approved Navy Whites v7 (v.1c)",
+      "format": "png",
+      "width": 843,
+      "height": 1328
+    },
+    {
+      "file": "uscg-whites/uscg-whites-e3-airman.png",
+      "category": "uscg-whites",
+      "grid": "1x1",
+      "title": "USCG E-3 Airman: 3 Kelly Green diagonal stripes",
+      "origin": "USCG enlisted house-style raster from approved Navy Whites v7 (v.1c)",
+      "format": "png",
+      "width": 843,
+      "height": 1328
+    },
+    {
+      "file": "uscg-whites/uscg-whites-e4-po3.png",
+      "category": "uscg-whites",
+      "grid": "1x1",
+      "title": "USCG E-4 Petty Officer Third Class: Navy Blue eagle + Coast Guard shield + 1 Scarlet chevron",
+      "origin": "USCG enlisted house-style raster from approved Navy Whites v7 (v.1c)",
+      "format": "png",
+      "width": 1287,
+      "height": 1526
+    },
+    {
+      "file": "uscg-whites/uscg-whites-e5-po2.png",
+      "category": "uscg-whites",
+      "grid": "1x1",
+      "title": "USCG E-5 Petty Officer Second Class: Navy Blue eagle + Coast Guard shield + 2 Scarlet chevrons",
+      "origin": "USCG enlisted house-style raster from approved Navy Whites v7 (v.1c)",
+      "format": "png",
+      "width": 1305,
+      "height": 1854
+    },
+    {
+      "file": "uscg-whites/uscg-whites-e6-po1.png",
+      "category": "uscg-whites",
+      "grid": "1x1",
+      "title": "USCG E-6 Petty Officer First Class: Navy Blue eagle + Coast Guard shield + 3 Scarlet chevrons",
+      "origin": "USCG enlisted house-style raster from approved Navy Whites v7 (v.1c)",
+      "format": "png",
+      "width": 1325,
+      "height": 2179
+    },
+    {
+      "file": "uscg-whites/uscg-whites-e7-cpo.png",
+      "category": "uscg-whites",
+      "grid": "1x1",
+      "title": "USCG E-7 Chief Petty Officer: Navy Blue eagle + Coast Guard shield + Gold Chief arch + 3 Gold chevrons",
+      "origin": "USCG enlisted house-style raster from approved Navy Whites v7 (v.1c)",
+      "format": "png",
+      "width": 1325,
+      "height": 2179
+    },
+    {
+      "file": "uscg-whites/uscg-whites-e8-scpo.png",
+      "category": "uscg-whites",
+      "grid": "1x1",
+      "title": "USCG E-8 Senior Chief Petty Officer: 1 Gold star + Navy Blue eagle + Coast Guard shield + Gold Chief arch + 3 Gold chevrons",
+      "origin": "USCG enlisted house-style raster from approved Navy Whites v7 (v.1c)",
+      "format": "png",
+      "width": 1345,
+      "height": 2529
+    },
+    {
+      "file": "uscg-whites/uscg-whites-e9-mcpo.png",
+      "category": "uscg-whites",
+      "grid": "1x1",
+      "title": "USCG E-9 Master Chief Petty Officer: 2 Gold stars + Navy Blue eagle + Coast Guard shield + Gold Chief arch + 3 Gold chevrons",
+      "origin": "USCG enlisted house-style raster from approved Navy Whites v7 (v.1c)",
+      "format": "png",
+      "width": 1345,
+      "height": 2529
     }
   ],
   "elements": [
@@ -903,321 +1171,6 @@
         "label": "r2c3"
       },
       "uses": "1SG devices; service stripes / hash marks",
-      "status": "rendered_for_tracing"
-    },
-    {
-      "id": "usn_uscg.stripe.single",
-      "name": "USN/USCG group-rate stripe, single 45° diagonal bar",
-      "category": "shoulder-patches",
-      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "r1c1"
-      },
-      "kit": "usn-uscg",
-      "finish_class": "groupRate",
-      "uses": "Single stripe module; E-2/E-3 Seaman, Fireman, Airman, Constructionman group-rate marks (left sleeve)",
-      "status": "rendered_for_tracing"
-    },
-    {
-      "id": "usn_uscg.stripe.e2",
-      "name": "USN/USCG E-2 group-rate marks, two parallel 45° stripes",
-      "category": "shoulder-patches",
-      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
-      "cell": {
-        "row": 1,
-        "col": 2,
-        "label": "r1c2"
-      },
-      "kit": "usn-uscg",
-      "finish_class": "groupRate",
-      "uses": "E-2 Seaman / Fireman / Airman / Constructionman Apprentice",
-      "status": "rendered_for_tracing"
-    },
-    {
-      "id": "usn_uscg.stripe.e3",
-      "name": "USN/USCG E-3 group-rate marks, three parallel 45° stripes",
-      "category": "shoulder-patches",
-      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
-      "cell": {
-        "row": 1,
-        "col": 3,
-        "label": "r1c3"
-      },
-      "kit": "usn-uscg",
-      "finish_class": "groupRate",
-      "uses": "E-3 Seaman / Fireman / Airman / Constructionman",
-      "status": "rendered_for_tracing"
-    },
-    {
-      "id": "usn_uscg.chevron.single",
-      "name": "USN/USCG single 30° downward chevron bar",
-      "category": "shoulder-patches",
-      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
-      "cell": {
-        "row": 2,
-        "col": 1,
-        "label": "r2c1"
-      },
-      "kit": "usn-uscg",
-      "finish_class": "chevron",
-      "uses": "E-4 Petty Officer Third Class",
-      "status": "rendered_for_tracing"
-    },
-    {
-      "id": "usn_uscg.chevron.e5",
-      "name": "USN/USCG two nested 30° downward chevrons",
-      "category": "shoulder-patches",
-      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
-      "cell": {
-        "row": 2,
-        "col": 2,
-        "label": "r2c2"
-      },
-      "kit": "usn-uscg",
-      "finish_class": "chevron",
-      "uses": "E-5 Petty Officer Second Class",
-      "status": "rendered_for_tracing"
-    },
-    {
-      "id": "usn_uscg.chevron.e6",
-      "name": "USN/USCG three nested 30° downward chevrons",
-      "category": "shoulder-patches",
-      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
-      "cell": {
-        "row": 2,
-        "col": 3,
-        "label": "r2c3"
-      },
-      "kit": "usn-uscg",
-      "finish_class": "chevron",
-      "uses": "E-6 Petty Officer First Class; E-7–E-9 Chiefs (with top arch)",
-      "status": "rendered_for_tracing"
-    },
-    {
-      "id": "usn_uscg.rocker.cpo",
-      "name": "USN/USCG Chief Petty Officer curved top arch (rocker)",
-      "category": "shoulder-patches",
-      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
-      "cell": {
-        "row": 3,
-        "col": 1,
-        "label": "r3c1"
-      },
-      "kit": "usn-uscg",
-      "finish_class": "chevron",
-      "uses": "E-7 CPO, E-8 SCPO, E-9 MCPO top arch above the eagle",
-      "status": "rendered_for_tracing"
-    },
-    {
-      "id": "usn_uscg.eagle.crow",
-      "name": "USN/USCG rating-badge crow, perched, wings 3 & 9, head to viewer left",
-      "category": "shoulder-patches",
-      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
-      "cell": {
-        "row": 3,
-        "col": 2,
-        "label": "r3c2"
-      },
-      "kit": "usn-uscg",
-      "finish_class": "eagle",
-      "uses": "Eagle on USN/USCG rating badges E-4–E-9; flip horizontally for the opposite sleeve",
-      "status": "rendered_for_tracing"
-    },
-    {
-      "id": "usn_uscg.shield.uscg",
-      "name": "USCG rating badge shield, standalone (1\" × 13/16\")",
-      "category": "shoulder-patches",
-      "sheet": "shoulder-patches/usn-uscg-structural-kit-3x3.png",
-      "cell": {
-        "row": 3,
-        "col": 3,
-        "label": "r3c3"
-      },
-      "kit": "usn-uscg",
-      "finish_class": "ratingMark",
-      "uses": "Coast Guard specialty mark on USCG rating badges",
-      "status": "rendered_for_tracing"
-    },
-    {
-      "id": "usn_uscg.rating.et",
-      "name": "USN rating specialty mark: Electronics Technician (ET) — helium atom, 3 orbital rings",
-      "category": "shoulder-patches",
-      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "r1c1"
-      },
-      "kit": "usn-uscg",
-      "finish_class": "ratingMark",
-      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
-      "status": "rendered_for_tracing"
-    },
-    {
-      "id": "usn_uscg.rating.bm",
-      "name": "USN rating specialty mark: Boatswain's Mate (BM) — two crossed fouled anchors",
-      "category": "shoulder-patches",
-      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
-      "cell": {
-        "row": 1,
-        "col": 2,
-        "label": "r1c2"
-      },
-      "kit": "usn-uscg",
-      "finish_class": "ratingMark",
-      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
-      "status": "rendered_for_tracing"
-    },
-    {
-      "id": "usn_uscg.rating.qm",
-      "name": "USN rating specialty mark: Quartermaster (QM) — ship's helm",
-      "category": "shoulder-patches",
-      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
-      "cell": {
-        "row": 1,
-        "col": 3,
-        "label": "r1c3"
-      },
-      "kit": "usn-uscg",
-      "finish_class": "ratingMark",
-      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
-      "status": "rendered_for_tracing"
-    },
-    {
-      "id": "usn_uscg.rating.gm",
-      "name": "USN rating specialty mark: Gunner's Mate (GM) — two crossed cannon barrels",
-      "category": "shoulder-patches",
-      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
-      "cell": {
-        "row": 2,
-        "col": 1,
-        "label": "r2c1"
-      },
-      "kit": "usn-uscg",
-      "finish_class": "ratingMark",
-      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
-      "status": "rendered_for_tracing"
-    },
-    {
-      "id": "usn_uscg.rating.mm",
-      "name": "USN rating specialty mark: Machinist's Mate (MM) — 3-blade marine propeller",
-      "category": "shoulder-patches",
-      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
-      "cell": {
-        "row": 2,
-        "col": 2,
-        "label": "r2c2"
-      },
-      "kit": "usn-uscg",
-      "finish_class": "ratingMark",
-      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
-      "status": "rendered_for_tracing"
-    },
-    {
-      "id": "usn_uscg.rating.hm",
-      "name": "USN rating specialty mark: Hospital Corpsman (HM) — winged caduceus",
-      "category": "shoulder-patches",
-      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
-      "cell": {
-        "row": 2,
-        "col": 3,
-        "label": "r2c3"
-      },
-      "kit": "usn-uscg",
-      "finish_class": "ratingMark",
-      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
-      "status": "rendered_for_tracing"
-    },
-    {
-      "id": "usn_uscg.rating.yn",
-      "name": "USN rating specialty mark: Yeoman (YN) — two crossed quills",
-      "category": "shoulder-patches",
-      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
-      "cell": {
-        "row": 3,
-        "col": 1,
-        "label": "r3c1"
-      },
-      "kit": "usn-uscg",
-      "finish_class": "ratingMark",
-      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
-      "status": "rendered_for_tracing"
-    },
-    {
-      "id": "usn_uscg.rating.it",
-      "name": "USN rating specialty mark: Information Systems Technician / Radioman (IT/RM) — four radiating lightning sparks",
-      "category": "shoulder-patches",
-      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
-      "cell": {
-        "row": 3,
-        "col": 2,
-        "label": "r3c2"
-      },
-      "kit": "usn-uscg",
-      "finish_class": "ratingMark",
-      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
-      "status": "rendered_for_tracing"
-    },
-    {
-      "id": "usn_uscg.rating.ma",
-      "name": "USN rating specialty mark: Master-at-Arms (MA) — star within shield",
-      "category": "shoulder-patches",
-      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
-      "cell": {
-        "row": 3,
-        "col": 3,
-        "label": "r3c3"
-      },
-      "kit": "usn-uscg",
-      "finish_class": "ratingMark",
-      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
-      "status": "rendered_for_tracing"
-    },
-    {
-      "id": "usn_uscg.rating.ad",
-      "name": "USN rating specialty mark: Aviation Machinist's Mate (AD) — winged 2-blade propeller",
-      "category": "shoulder-patches",
-      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
-      "cell": {
-        "row": 4,
-        "col": 1,
-        "label": "r4c1"
-      },
-      "kit": "usn-uscg",
-      "finish_class": "ratingMark",
-      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
-      "status": "rendered_for_tracing"
-    },
-    {
-      "id": "usn_uscg.rating.em",
-      "name": "USN rating specialty mark: Electrician's Mate (EM) — globe",
-      "category": "shoulder-patches",
-      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
-      "cell": {
-        "row": 4,
-        "col": 2,
-        "label": "r4c2"
-      },
-      "kit": "usn-uscg",
-      "finish_class": "ratingMark",
-      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
-      "status": "rendered_for_tracing"
-    },
-    {
-      "id": "usn_uscg.rating.os",
-      "name": "USN rating specialty mark: Operations Specialist / Radarman (OS/RD) — radar scope with lightning arrow",
-      "category": "shoulder-patches",
-      "sheet": "shoulder-patches/usn-uscg-rating-marks-3x4.png",
-      "cell": {
-        "row": 4,
-        "col": 3,
-        "label": "r4c3"
-      },
-      "kit": "usn-uscg",
-      "finish_class": "ratingMark",
-      "uses": "Specialty mark between eagle and chevrons on USN rating badges (E-4–E-9)",
       "status": "rendered_for_tracing"
     },
     {
@@ -2083,262 +2036,6 @@
       "status": "imported_svg"
     },
     {
-      "id": "nametag.uscg.e-4",
-      "name": "U.S. Coast Guard E-4 enlisted rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/uscg_e-4.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Coast Guard E-4 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.uscg.e-5",
-      "name": "U.S. Coast Guard E-5 enlisted rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/uscg_e-5.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Coast Guard E-5 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.uscg.e-6",
-      "name": "U.S. Coast Guard E-6 enlisted rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/uscg_e-6.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Coast Guard E-6 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.uscg.e-7",
-      "name": "U.S. Coast Guard E-7 enlisted rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/uscg_e-7.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Coast Guard E-7 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.uscg.e-8",
-      "name": "U.S. Coast Guard E-8 enlisted rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/uscg_e-8.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Coast Guard E-8 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.uscg.e-9",
-      "name": "U.S. Coast Guard E-9 enlisted rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/uscg_e-9.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Coast Guard E-9 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.uscg.o-1",
-      "name": "U.S. Coast Guard O-1 officer rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/uscg_o-1.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Coast Guard O-1 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.uscg.o-10",
-      "name": "U.S. Coast Guard O-10 officer rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/uscg_o-10.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Coast Guard O-10 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.uscg.o-2",
-      "name": "U.S. Coast Guard O-2 officer rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/uscg_o-2.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Coast Guard O-2 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.uscg.o-3",
-      "name": "U.S. Coast Guard O-3 officer rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/uscg_o-3.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Coast Guard O-3 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.uscg.o-4",
-      "name": "U.S. Coast Guard O-4 officer rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/uscg_o-4.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Coast Guard O-4 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.uscg.o-5",
-      "name": "U.S. Coast Guard O-5 officer rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/uscg_o-5.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Coast Guard O-5 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.uscg.o-6",
-      "name": "U.S. Coast Guard O-6 officer rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/uscg_o-6.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Coast Guard O-6 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.uscg.o-7",
-      "name": "U.S. Coast Guard O-7 officer rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/uscg_o-7.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Coast Guard O-7 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.uscg.o-8",
-      "name": "U.S. Coast Guard O-8 officer rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/uscg_o-8.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Coast Guard O-8 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.uscg.o-9",
-      "name": "U.S. Coast Guard O-9 officer rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/uscg_o-9.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Coast Guard O-9 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
       "id": "nametag.usmc.e-2",
       "name": "U.S. Marine Corps E-2 enlisted rank insignia (nametag SVG)",
       "category": "imported-svgs",
@@ -2624,262 +2321,6 @@
       "format": "svg",
       "source": "sergioSHKLR/nametag",
       "uses": "U.S. Marine Corps O-9 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.usn.e-4",
-      "name": "U.S. Navy E-4 enlisted rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/usn_e-4.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Navy E-4 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.usn.e-5",
-      "name": "U.S. Navy E-5 enlisted rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/usn_e-5.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Navy E-5 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.usn.e-6",
-      "name": "U.S. Navy E-6 enlisted rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/usn_e-6.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Navy E-6 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.usn.e-7",
-      "name": "U.S. Navy E-7 enlisted rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/usn_e-7.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Navy E-7 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.usn.e-8",
-      "name": "U.S. Navy E-8 enlisted rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/usn_e-8.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Navy E-8 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.usn.e-9",
-      "name": "U.S. Navy E-9 enlisted rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/usn_e-9.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Navy E-9 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.usn.o-1",
-      "name": "U.S. Navy O-1 officer rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/usn_o-1.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Navy O-1 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.usn.o-10",
-      "name": "U.S. Navy O-10 officer rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/usn_o-10.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Navy O-10 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.usn.o-2",
-      "name": "U.S. Navy O-2 officer rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/usn_o-2.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Navy O-2 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.usn.o-3",
-      "name": "U.S. Navy O-3 officer rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/usn_o-3.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Navy O-3 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.usn.o-4",
-      "name": "U.S. Navy O-4 officer rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/usn_o-4.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Navy O-4 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.usn.o-5",
-      "name": "U.S. Navy O-5 officer rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/usn_o-5.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Navy O-5 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.usn.o-6",
-      "name": "U.S. Navy O-6 officer rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/usn_o-6.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Navy O-6 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.usn.o-7",
-      "name": "U.S. Navy O-7 officer rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/usn_o-7.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Navy O-7 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.usn.o-8",
-      "name": "U.S. Navy O-8 officer rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/usn_o-8.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Navy O-8 rank insignia, imported from the nametag repo",
-      "status": "imported_svg"
-    },
-    {
-      "id": "nametag.usn.o-9",
-      "name": "U.S. Navy O-9 officer rank insignia (nametag SVG)",
-      "category": "imported-svgs",
-      "sheet": "imported-svgs/usn_o-9.svg",
-      "cell": {
-        "row": 1,
-        "col": 1,
-        "label": "svg"
-      },
-      "grid": "1x1",
-      "format": "svg",
-      "source": "sergioSHKLR/nametag",
-      "uses": "U.S. Navy O-9 rank insignia, imported from the nametag repo",
       "status": "imported_svg"
     },
     {
@@ -3295,6 +2736,524 @@
       "grid": "1x1",
       "uses": "Single arrow as clutched in the eagle's talons on the Navy & Marine Corps Commendation Medal obverse",
       "status": "rendered_for_tracing"
+    },
+    {
+      "id": "house.eagle.navy-crow.branch",
+      "name": "Navy crow: raised wings, beak up 45 deg, talons down at 6 o'clock gripping a branch (transparent)",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/eagle-navy-crow-branch-alpha.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "source": "house-style Navy crow master; Navy Whites v7 shortens the tail feathers below the branch by 40% and adds the uniform white feather outline at badge build time",
+      "uses": "USN/USCG enlisted rating badges (Navy Whites and USCG sets)",
+      "status": "rendered",
+      "width": 915,
+      "height": 918
+    },
+    {
+      "id": "house.eagle.navy-crow.branch-white-bg",
+      "name": "Navy crow on branch, white background preview",
+      "category": "shared-motifs",
+      "sheet": "shared-motifs/eagle-navy-crow-branch.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "source": "preview copy of house.eagle.navy-crow.branch on white",
+      "uses": "Reference preview of the Navy crow master",
+      "status": "rendered",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "navy_whites.e2.seaman",
+      "name": "Navy Whites E-2 Seaman Apprentice: 2 Navy Blue diagonal stripes",
+      "category": "navy-whites",
+      "sheet": "navy-whites/usn-whites-e2-seaman.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "source": "original house-style render: flat 45° diagonal stripes, transparent background",
+      "uses": "U.S. Navy dress white uniform enlisted insignia, transparent background",
+      "status": "rendered",
+      "finish_class": "groupRate",
+      "width": 832,
+      "height": 1130
+    },
+    {
+      "id": "navy_whites.e2.fireman",
+      "name": "Navy Whites E-2 Fireman Apprentice: 2 Scarlet Red diagonal stripes",
+      "category": "navy-whites",
+      "sheet": "navy-whites/usn-whites-e2-fireman.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "source": "original house-style render: flat 45° diagonal stripes, transparent background",
+      "uses": "U.S. Navy dress white uniform enlisted insignia, transparent background",
+      "status": "rendered",
+      "finish_class": "groupRate",
+      "width": 832,
+      "height": 1130
+    },
+    {
+      "id": "navy_whites.e2.airman",
+      "name": "Navy Whites E-2 Airman Apprentice: 2 Kelly Green diagonal stripes",
+      "category": "navy-whites",
+      "sheet": "navy-whites/usn-whites-e2-airman.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "source": "original house-style render: flat 45° diagonal stripes, transparent background",
+      "uses": "U.S. Navy dress white uniform enlisted insignia, transparent background",
+      "status": "rendered",
+      "finish_class": "groupRate",
+      "width": 832,
+      "height": 1130
+    },
+    {
+      "id": "navy_whites.e2.constructionman",
+      "name": "Navy Whites E-2 Constructionman Apprentice: 2 Light Blue diagonal stripes",
+      "category": "navy-whites",
+      "sheet": "navy-whites/usn-whites-e2-constructionman.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "source": "original house-style render: flat 45° diagonal stripes, transparent background",
+      "uses": "U.S. Navy dress white uniform enlisted insignia, transparent background",
+      "status": "rendered",
+      "finish_class": "groupRate",
+      "width": 832,
+      "height": 1130
+    },
+    {
+      "id": "navy_whites.e3.seaman",
+      "name": "Navy Whites E-3 Seaman: 3 Navy Blue diagonal stripes",
+      "category": "navy-whites",
+      "sheet": "navy-whites/usn-whites-e3-seaman.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "source": "original house-style render: flat 45° diagonal stripes, transparent background",
+      "uses": "U.S. Navy dress white uniform enlisted insignia, transparent background",
+      "status": "rendered",
+      "finish_class": "groupRate",
+      "width": 843,
+      "height": 1328
+    },
+    {
+      "id": "navy_whites.e3.fireman",
+      "name": "Navy Whites E-3 Fireman: 3 Scarlet Red diagonal stripes",
+      "category": "navy-whites",
+      "sheet": "navy-whites/usn-whites-e3-fireman.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "source": "original house-style render: flat 45° diagonal stripes, transparent background",
+      "uses": "U.S. Navy dress white uniform enlisted insignia, transparent background",
+      "status": "rendered",
+      "finish_class": "groupRate",
+      "width": 843,
+      "height": 1328
+    },
+    {
+      "id": "navy_whites.e3.airman",
+      "name": "Navy Whites E-3 Airman: 3 Kelly Green diagonal stripes",
+      "category": "navy-whites",
+      "sheet": "navy-whites/usn-whites-e3-airman.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "source": "original house-style render: flat 45° diagonal stripes, transparent background",
+      "uses": "U.S. Navy dress white uniform enlisted insignia, transparent background",
+      "status": "rendered",
+      "finish_class": "groupRate",
+      "width": 843,
+      "height": 1328
+    },
+    {
+      "id": "navy_whites.e3.constructionman",
+      "name": "Navy Whites E-3 Constructionman: 3 Light Blue diagonal stripes",
+      "category": "navy-whites",
+      "sheet": "navy-whites/usn-whites-e3-constructionman.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "source": "original house-style render: flat 45° diagonal stripes, transparent background",
+      "uses": "U.S. Navy dress white uniform enlisted insignia, transparent background",
+      "status": "rendered",
+      "finish_class": "groupRate",
+      "width": 843,
+      "height": 1328
+    },
+    {
+      "id": "navy_whites.e4.po3",
+      "name": "Navy Whites E-4 Petty Officer Third Class: Navy Blue eagle + 1 chevron",
+      "category": "navy-whites",
+      "sheet": "navy-whites/usn-whites-e4-po3.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "source": "approved Navy Whites v7 house-style render: raised-wing crow with beak up 45 deg, talons down at 6 o'clock gripping a branch, tail feathers shortened 40%, uniform thin white outline around every feather; branch centreline on the middle of the Chief arch band (E-7 to E-9), same eagle position with or without arch",
+      "uses": "U.S. Navy dress white uniform enlisted insignia, transparent background",
+      "status": "rendered",
+      "width": 1287,
+      "height": 1526
+    },
+    {
+      "id": "navy_whites.e5.po2",
+      "name": "Navy Whites E-5 Petty Officer Second Class: Navy Blue eagle + 2 chevrons",
+      "category": "navy-whites",
+      "sheet": "navy-whites/usn-whites-e5-po2.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "source": "approved Navy Whites v7 house-style render: raised-wing crow with beak up 45 deg, talons down at 6 o'clock gripping a branch, tail feathers shortened 40%, uniform thin white outline around every feather; branch centreline on the middle of the Chief arch band (E-7 to E-9), same eagle position with or without arch",
+      "uses": "U.S. Navy dress white uniform enlisted insignia, transparent background",
+      "status": "rendered",
+      "width": 1305,
+      "height": 1854
+    },
+    {
+      "id": "navy_whites.e6.po1",
+      "name": "Navy Whites E-6 Petty Officer First Class: Navy Blue eagle + 3 chevrons",
+      "category": "navy-whites",
+      "sheet": "navy-whites/usn-whites-e6-po1.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "source": "approved Navy Whites v7 house-style render: raised-wing crow with beak up 45 deg, talons down at 6 o'clock gripping a branch, tail feathers shortened 40%, uniform thin white outline around every feather; branch centreline on the middle of the Chief arch band (E-7 to E-9), same eagle position with or without arch",
+      "uses": "U.S. Navy dress white uniform enlisted insignia, transparent background",
+      "status": "rendered",
+      "width": 1325,
+      "height": 2179
+    },
+    {
+      "id": "navy_whites.e7.cpo",
+      "name": "Navy Whites E-7 Chief Petty Officer: Navy Blue eagle + Chief arch + 3 chevrons",
+      "category": "navy-whites",
+      "sheet": "navy-whites/usn-whites-e7-cpo.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "source": "approved Navy Whites v7 house-style render: raised-wing crow with beak up 45 deg, talons down at 6 o'clock gripping a branch, tail feathers shortened 40%, uniform thin white outline around every feather; branch centreline on the middle of the Chief arch band (E-7 to E-9), same eagle position with or without arch",
+      "uses": "U.S. Navy dress white uniform enlisted insignia, transparent background",
+      "status": "rendered",
+      "width": 1325,
+      "height": 2179
+    },
+    {
+      "id": "navy_whites.e8.scpo",
+      "name": "Navy Whites E-8 Senior Chief Petty Officer: 1 star + Navy Blue eagle + Chief arch + 3 chevrons",
+      "category": "navy-whites",
+      "sheet": "navy-whites/usn-whites-e8-scpo.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "source": "approved Navy Whites v7 house-style render: raised-wing crow with beak up 45 deg, talons down at 6 o'clock gripping a branch, tail feathers shortened 40%, uniform thin white outline around every feather; branch centreline on the middle of the Chief arch band (E-7 to E-9), same eagle position with or without arch",
+      "uses": "U.S. Navy dress white uniform enlisted insignia, transparent background",
+      "status": "rendered",
+      "width": 1345,
+      "height": 2529
+    },
+    {
+      "id": "navy_whites.e9.mcpo",
+      "name": "Navy Whites E-9 Master Chief Petty Officer: 2 stars + Navy Blue eagle + Chief arch + 3 chevrons",
+      "category": "navy-whites",
+      "sheet": "navy-whites/usn-whites-e9-mcpo.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "source": "approved Navy Whites v7 house-style render: raised-wing crow with beak up 45 deg, talons down at 6 o'clock gripping a branch, tail feathers shortened 40%, uniform thin white outline around every feather; branch centreline on the middle of the Chief arch band (E-7 to E-9), same eagle position with or without arch",
+      "uses": "U.S. Navy dress white uniform enlisted insignia, transparent background",
+      "status": "rendered",
+      "width": 1345,
+      "height": 2529
+    },
+    {
+      "id": "uscg.e2.seaman",
+      "name": "USCG E-2 Seaman Apprentice: 2 Navy Blue diagonal stripes",
+      "category": "uscg-whites",
+      "sheet": "uscg-whites/uscg-whites-e2-seaman.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "width": 832,
+      "height": 1130,
+      "source": "original house-style render: flat 45 deg diagonal stripes, transparent background (same stripes as Navy Whites v7)",
+      "uses": "U.S. Coast Guard enlisted insignia, transparent background",
+      "status": "rendered",
+      "finish_class": "groupRate"
+    },
+    {
+      "id": "uscg.e2.fireman",
+      "name": "USCG E-2 Fireman Apprentice: 2 Scarlet Red diagonal stripes",
+      "category": "uscg-whites",
+      "sheet": "uscg-whites/uscg-whites-e2-fireman.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "width": 832,
+      "height": 1130,
+      "source": "original house-style render: flat 45 deg diagonal stripes, transparent background (same stripes as Navy Whites v7)",
+      "uses": "U.S. Coast Guard enlisted insignia, transparent background",
+      "status": "rendered",
+      "finish_class": "groupRate"
+    },
+    {
+      "id": "uscg.e2.airman",
+      "name": "USCG E-2 Airman Apprentice: 2 Kelly Green diagonal stripes",
+      "category": "uscg-whites",
+      "sheet": "uscg-whites/uscg-whites-e2-airman.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "width": 832,
+      "height": 1130,
+      "source": "original house-style render: flat 45 deg diagonal stripes, transparent background (same stripes as Navy Whites v7)",
+      "uses": "U.S. Coast Guard enlisted insignia, transparent background",
+      "status": "rendered",
+      "finish_class": "groupRate"
+    },
+    {
+      "id": "uscg.e3.seaman",
+      "name": "USCG E-3 Seaman: 3 Navy Blue diagonal stripes",
+      "category": "uscg-whites",
+      "sheet": "uscg-whites/uscg-whites-e3-seaman.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "width": 843,
+      "height": 1328,
+      "source": "original house-style render: flat 45 deg diagonal stripes, transparent background (same stripes as Navy Whites v7)",
+      "uses": "U.S. Coast Guard enlisted insignia, transparent background",
+      "status": "rendered",
+      "finish_class": "groupRate"
+    },
+    {
+      "id": "uscg.e3.fireman",
+      "name": "USCG E-3 Fireman: 3 Scarlet Red diagonal stripes",
+      "category": "uscg-whites",
+      "sheet": "uscg-whites/uscg-whites-e3-fireman.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "width": 843,
+      "height": 1328,
+      "source": "original house-style render: flat 45 deg diagonal stripes, transparent background (same stripes as Navy Whites v7)",
+      "uses": "U.S. Coast Guard enlisted insignia, transparent background",
+      "status": "rendered",
+      "finish_class": "groupRate"
+    },
+    {
+      "id": "uscg.e3.airman",
+      "name": "USCG E-3 Airman: 3 Kelly Green diagonal stripes",
+      "category": "uscg-whites",
+      "sheet": "uscg-whites/uscg-whites-e3-airman.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "width": 843,
+      "height": 1328,
+      "source": "original house-style render: flat 45 deg diagonal stripes, transparent background (same stripes as Navy Whites v7)",
+      "uses": "U.S. Coast Guard enlisted insignia, transparent background",
+      "status": "rendered",
+      "finish_class": "groupRate"
+    },
+    {
+      "id": "uscg.e4.po3",
+      "name": "USCG E-4 Petty Officer Third Class: Navy Blue eagle + Coast Guard shield + 1 Scarlet chevron",
+      "category": "uscg-whites",
+      "sheet": "uscg-whites/uscg-whites-e4-po3.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "width": 1287,
+      "height": 1526,
+      "source": "approved Navy Whites v7 house-style render: raised-wing crow with beak up 45 deg, talons down at 6 o'clock gripping a branch, tail feathers shortened 40%, uniform thin white outline around every feather; branch centreline on the middle of the Chief arch band (E-7 to E-9), same eagle position with or without arch; chevrons Scarlet Red #C8102E; plus the Coast Guard shield centered between the eagle and the top chevron (E-4 to E-6) or inside the Chief arch (E-7 to E-9)",
+      "uses": "U.S. Coast Guard enlisted insignia, transparent background",
+      "status": "rendered"
+    },
+    {
+      "id": "uscg.e5.po2",
+      "name": "USCG E-5 Petty Officer Second Class: Navy Blue eagle + Coast Guard shield + 2 Scarlet chevrons",
+      "category": "uscg-whites",
+      "sheet": "uscg-whites/uscg-whites-e5-po2.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "width": 1305,
+      "height": 1854,
+      "source": "approved Navy Whites v7 house-style render: raised-wing crow with beak up 45 deg, talons down at 6 o'clock gripping a branch, tail feathers shortened 40%, uniform thin white outline around every feather; branch centreline on the middle of the Chief arch band (E-7 to E-9), same eagle position with or without arch; chevrons Scarlet Red #C8102E; plus the Coast Guard shield centered between the eagle and the top chevron (E-4 to E-6) or inside the Chief arch (E-7 to E-9)",
+      "uses": "U.S. Coast Guard enlisted insignia, transparent background",
+      "status": "rendered"
+    },
+    {
+      "id": "uscg.e6.po1",
+      "name": "USCG E-6 Petty Officer First Class: Navy Blue eagle + Coast Guard shield + 3 Scarlet chevrons",
+      "category": "uscg-whites",
+      "sheet": "uscg-whites/uscg-whites-e6-po1.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "width": 1325,
+      "height": 2179,
+      "source": "approved Navy Whites v7 house-style render: raised-wing crow with beak up 45 deg, talons down at 6 o'clock gripping a branch, tail feathers shortened 40%, uniform thin white outline around every feather; branch centreline on the middle of the Chief arch band (E-7 to E-9), same eagle position with or without arch; chevrons Scarlet Red #C8102E; plus the Coast Guard shield centered between the eagle and the top chevron (E-4 to E-6) or inside the Chief arch (E-7 to E-9)",
+      "uses": "U.S. Coast Guard enlisted insignia, transparent background",
+      "status": "rendered"
+    },
+    {
+      "id": "uscg.e7.cpo",
+      "name": "USCG E-7 Chief Petty Officer: Navy Blue eagle + Coast Guard shield + Gold Chief arch + 3 Gold chevrons",
+      "category": "uscg-whites",
+      "sheet": "uscg-whites/uscg-whites-e7-cpo.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "width": 1325,
+      "height": 2179,
+      "source": "approved Navy Whites v7 house-style render: raised-wing crow with beak up 45 deg, talons down at 6 o'clock gripping a branch, tail feathers shortened 40%, uniform thin white outline around every feather; branch centreline on the middle of the Chief arch band (E-7 to E-9), same eagle position with or without arch; chevrons and Chief arch Gold #C9A449; plus the Coast Guard shield centered between the eagle and the top chevron (E-4 to E-6) or inside the Chief arch (E-7 to E-9)",
+      "uses": "U.S. Coast Guard enlisted insignia, transparent background",
+      "status": "rendered"
+    },
+    {
+      "id": "uscg.e8.scpo",
+      "name": "USCG E-8 Senior Chief Petty Officer: 1 Gold star + Navy Blue eagle + Coast Guard shield + Gold Chief arch + 3 Gold chevrons",
+      "category": "uscg-whites",
+      "sheet": "uscg-whites/uscg-whites-e8-scpo.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "width": 1345,
+      "height": 2529,
+      "source": "approved Navy Whites v7 house-style render: raised-wing crow with beak up 45 deg, talons down at 6 o'clock gripping a branch, tail feathers shortened 40%, uniform thin white outline around every feather; branch centreline on the middle of the Chief arch band (E-7 to E-9), same eagle position with or without arch; chevrons, Chief arch and star Gold #C9A449; plus the Coast Guard shield centered between the eagle and the top chevron (E-4 to E-6) or inside the Chief arch (E-7 to E-9)",
+      "uses": "U.S. Coast Guard enlisted insignia, transparent background",
+      "status": "rendered"
+    },
+    {
+      "id": "uscg.e9.mcpo",
+      "name": "USCG E-9 Master Chief Petty Officer: 2 Gold stars + Navy Blue eagle + Coast Guard shield + Gold Chief arch + 3 Gold chevrons",
+      "category": "uscg-whites",
+      "sheet": "uscg-whites/uscg-whites-e9-mcpo.png",
+      "cell": {
+        "row": 1,
+        "col": 1,
+        "label": "png"
+      },
+      "grid": "1x1",
+      "format": "png",
+      "width": 1345,
+      "height": 2529,
+      "source": "approved Navy Whites v7 house-style render: raised-wing crow with beak up 45 deg, talons down at 6 o'clock gripping a branch, tail feathers shortened 40%, uniform thin white outline around every feather; branch centreline on the middle of the Chief arch band (E-7 to E-9), same eagle position with or without arch; chevrons, Chief arch and stars Gold #C9A449; plus the Coast Guard shield centered between the eagle and the top chevron (E-4 to E-6) or inside the Chief arch (E-7 to E-9)",
+      "uses": "U.S. Coast Guard enlisted insignia, transparent background",
+      "status": "rendered"
     }
   ],
   "notes": [
