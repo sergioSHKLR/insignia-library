@@ -17,6 +17,11 @@ Shared, traceable raster library of common US military heraldic elements for the
 |---|---|
 | `shared-motifs/` | Unified eagle 4 poses, 4 use cases, talon articulation, 36-element 3×12 master sheet, style reference |
 | `shoulder-patches/` | Enlisted chevrons & rockers (angled and curved), remaining chevron/stripe/cavity shapes |
+| `navy-whites/` | Navy Whites enlisted insignia E-2 to E-9 (transparent PNGs) |
+| `uscg-whites/` | USCG enlisted insignia E-2 to E-9 with Coast Guard shield on E-4 to E-9 (transparent PNGs) |
+| `officers/` | Commissioned officer rank insignia O-1 to O-11 (transparent PNGs, house style) |
+| `warrants/` | Warrant officer rank insignia: USA W-1 to W-5, USMC W-1 to W-5, USN W-1 to W-5, USCG W-2 to W-4 (transparent PNGs, house style) |
+| `imported-svgs/` | Rank insignia SVGs imported from `sergioSHKLR/nametag` |
 | `collar-devices/` | Officer bars, oak leaf, flag star, warrant bar, Chief fouled anchor, USMC EGA, Army enlisted disk, crossed swords |
 | `ribbon-devices/` | Service star, oak leaf clusters, V / C / M devices, arrowhead, numeral, clasp bar |
 | `medal-obverses/` | Pixel crops of existing renders: circular & hexagonal planchets + heater shield frame; circular eagle medal obverse |
